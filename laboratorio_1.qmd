@@ -1,7 +1,10 @@
 ---
-title: "Laboratorio 1 - Regresión lineal múltiple"
-subtitle: "Métodos Estadísticos en Recursos Naturales (AGP3138)"
-author: "Mariana dos Santos Moreno"
+title: "Regresión lineal múltiple del precio de las viviendas de Boston"
+subtitle: "Laboratorio 1 del curso AGP3138 Métodos Estadísticos en Recursos Naturales, impartido por el Prof. Horacio Gilabert"
+author:
+  - name: Mariana dos Santos Moreno
+    url: https://github.com/runaweay
+    affiliation: Doctorado en Ciencias de la Agricultura y la Naturaleza, PUC Chile
 date: last-modified
 ---
 
@@ -10,33 +13,47 @@ date: last-modified
 source(here::here("R", "quarto_helpers.R"))
 ```
 
-::: callout-note
-## Pregunta
+## 🌄 Contexto
+
+La regresión lineal múltiple explica una variable a partir de varias otras, pero sus conclusiones dependen de que se cumplan los supuestos del modelo, como la normalidad y la homocedasticidad de los residuos [@kutner2005; @james2013]. Este laboratorio aplica el modelo al precio de las viviendas de Boston y revisa esos supuestos.
+
+::: {.callout-warning}
+## Datos del curso
+
+Los datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
+:::
+
+::: {.callout-note}
+## 🙋🏻 Pregunta
 
 Qué variables explican el precio de una vivienda en Boston?
 :::
 
-::: column-margin
-Glosario
+::: {.column-margin}
+**Glosario**
 
-- RM - número promedio de habitaciones.
-- LSTAT - porcentaje de población de bajo estatus.
-- VIF - factor de inflación de la varianza.
+- **RM** - número promedio de habitaciones.
+- **LSTAT** - porcentaje de población de bajo estatus.
+- **VIF** - factor de inflación de la varianza.
 :::
 
-# 📄 Contexto
+## 🧪 Metodología
 
-La base tiene 506 viviendas y 14 variables [@harrison1978]. En la exploración, las variables más asociadas al precio (`Price`) fueron el número de habitaciones (RM, r ≈ 0,69) y el porcentaje de población de bajo estatus (LSTAT, r ≈ −0,74).
+**Datos** - la base tiene 506 viviendas y 14 variables [@harrison1978]. En la exploración, las variables más asociadas al precio (`Price`) fueron el número de habitaciones (RM, r ≈ 0,69) y el porcentaje de población de bajo estatus (LSTAT, r ≈ −0,74).
 
-# 🧪 Método
+**Análisis** - se ajustaron tres modelos, `lm1` (RM + LSTAT), `lm2` (RM + LSTAT + NOX + TAX) y `lm3` (RM × LSTAT). Se compararon por R² ajustado, AIC, BIC y ANOVA, y luego se diagnosticó el elegido [@kutner2005; @james2013].
 
-Se ajustaron tres modelos, `lm1` (RM + LSTAT), `lm2` (RM + LSTAT + NOX + TAX) y `lm3` (RM × LSTAT). Se compararon por R² ajustado, AIC, BIC y ANOVA, y luego se diagnosticó el elegido [@kutner2005; @james2013]. El código está en `R/01_lab1_regresion_lineal.R`.
+**Herramientas** - R [@rcore2026], con `R/01_lab1_regresion_lineal.R`.
 
-# 🔢 Resultados
+## 🔢 Resultados
+
+### La interacción entre habitaciones y estatus explica el 74% del precio
+
+Comparar los tres modelos muestra si conviene que el efecto de las habitaciones dependa del estatus del barrio.
 
 ```{r}
 #| label: tbl-modelos
-#| tbl-cap: "Comparación de los tres modelos"
+#| tbl-cap: "Comparación de los tres modelos."
 tab("lab01_comparacion_modelos") |>
   mutate(across(c(r2, r2_adj), ~ f2(.x, 3)), across(c(AIC, BIC), ~ f2(.x, 1))) |>
   kable(col.names = c("Modelo", "R²", "R² ajustado", "AIC", "BIC"))
@@ -44,17 +61,22 @@ tab("lab01_comparacion_modelos") |>
 
 El modelo `lm3` explica cerca del 74% de la variación (@tbl-modelos), con Price = -29,12 + 9,70 × RM + 2,19 × LSTAT − 0,48 × RM × LSTAT. Sumar habitaciones aumenta más el precio donde LSTAT es bajo (@fig-interaccion).
 
-![Efecto de la interacción entre RM y LSTAT sobre el precio, figura del informe entregado. Elaboración de \@runaweay.](img/informes/lab01_interaccion_rm_lstat.png){#fig-interaccion fig-alt="Tres rectas del precio en función de RM para valores bajos, medios y altos de LSTAT; la pendiente es mayor cuando LSTAT es bajo." width="70%"}
+![Efecto de la interacción entre RM y LSTAT sobre el precio. Elaboración: \@runaweay.](img/informes/lab01_interaccion_rm_lstat.png){#fig-interaccion fig-alt="Tres rectas del precio en función de RM para valores bajos, medios y altos de LSTAT; la pendiente es mayor cuando LSTAT es bajo." width="70%"}
 
-La validación muestra que los residuos no son normales (Shapiro-Wilk, p \< 0,001), son heterocedásticos (ncvTest, p \< 0,01) y están autocorrelacionados (Durbin-Watson). El VIF es alto por la interacción, hay *outliers* y el sesgo es prácticamente cero. Aun así, los valores ajustados siguen de cerca a los observados (@fig-ajuste).
+### El modelo ajusta bien, pero no cumple los supuestos
 
-![Precio observado frente al precio ajustado por `lm3`. Elaboración de \@runaweay.](outputs/figures/lab01/observado_vs_ajustado.png){#fig-ajuste fig-alt="Nube de puntos alrededor de la diagonal, con más dispersión en precios altos." width="70%"}
+Un buen ajuste no garantiza que la inferencia sea válida, por eso se revisaron los residuos. Los residuos no son normales (Shapiro-Wilk, p \< 0,001), son heterocedásticos (ncvTest, p \< 0,01) y están autocorrelacionados (Durbin-Watson). El VIF es alto por la interacción, hay *outliers* y el sesgo es prácticamente cero. Aun así, los valores ajustados siguen de cerca a los observados (@fig-ajuste).
 
-# 📝 Conclusión
+![Precio observado frente al precio ajustado por `lm3`. Elaboración: \@runaweay.](outputs/figures/lab01/observado_vs_ajustado.png){#fig-ajuste fig-alt="Nube de puntos alrededor de la diagonal, con más dispersión en precios altos." width="70%"}
 
-La interacción mejora mucho el ajuste, aunque el incumplimiento de los supuestos limita la inferencia, de modo que convendría transformar `Price` o usar modelos robustos. `CHAS` fue significativa (ANOVA, p \< 0,001), pero se dejó fuera para mantener un modelo parsimonioso.
+## 📝 Conclusiones
 
-# 🗒️ Referencias
+- La interacción mejora mucho el ajuste, aunque el incumplimiento de los supuestos limita la inferencia, de modo que convendría transformar `Price` o usar modelos robustos.
+- `CHAS` fue significativa (ANOVA, p \< 0,001), pero se dejó fuera para mantener un modelo parsimonioso.
+
+El código está en el [repositorio](https://github.com/runaweay/statistics_1st-semester).
+
+## 📚 Referencias
 
 ::: {#refs}
 :::

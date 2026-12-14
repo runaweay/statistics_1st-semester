@@ -1,7 +1,10 @@
 ---
-title: "Laboratorio 4 - Clasificación supervisada"
-subtitle: "Métodos Estadísticos en Recursos Naturales (AGP3138)"
-author: "Mariana dos Santos Moreno"
+title: "Regresión logística y Random Forest para clasificar diabetes"
+subtitle: "Laboratorio 4 del curso AGP3138 Métodos Estadísticos en Recursos Naturales, impartido por el Prof. Horacio Gilabert"
+author:
+  - name: Mariana dos Santos Moreno
+    url: https://github.com/runaweay
+    affiliation: Doctorado en Ciencias de la Agricultura y la Naturaleza, PUC Chile
 date: last-modified
 ---
 
@@ -10,50 +13,69 @@ date: last-modified
 source(here::here("R", "quarto_helpers.R"))
 ```
 
-::: callout-note
-## Pregunta
+## 🌄 Contexto
+
+Clasificar consiste en asignar cada observación a una clase a partir de sus variables. Los modelos interpretables, como la regresión logística, compiten con algoritmos de aprendizaje automático, como el Random Forest, que suelen predecir bien pero se explican peor [@breiman2001cultures]. Este laboratorio compara ambos enfoques en un mismo problema.
+
+::: {.callout-warning}
+## Datos del curso
+
+Los datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
+:::
+
+::: {.callout-note}
+## 🙋🏻 Pregunta
 
 Qué método clasifica mejor a mujeres con y sin diabetes, una regresión logística o un Random Forest?
 :::
 
-::: column-margin
-Glosario
+::: {.column-margin}
+**Glosario**
 
-- GLUC - glucosa plasmática.
-- DBF - función de pedigrí de diabetes.
-- OOB - error *out-of-bag*.
+- **GLUC** - glucosa plasmática.
+- **DBF** - función de pedigrí de diabetes.
+- **OOB** - error *out-of-bag*.
 :::
 
-# 📄 Contexto
+## 🧪 Metodología
 
-La base tiene 768 mujeres Pima de Arizona [@smith1988], 65% sin diabetes y 35% con diabetes.
+**Datos** - la base tiene 768 mujeres Pima de Arizona [@smith1988], 65% sin diabetes y 35% con diabetes. Por indicación del laboratorio, los ceros fisiológicos se mantuvieron sin imputar.
 
-# 🧪 Método
+**Análisis** - los datos se dividieron en una partición 70/30 estratificada con `caret` [@kuhn2008]. Se ajustaron una regresión logística (VIF \< 2) y un Random Forest con 500 árboles [@breiman2001rf; @liaw2002], y se compararon en la muestra de prueba por accuracy, sensibilidad, especificidad y AUC [@robin2011].
 
-Los datos se dividieron en una partición 70/30 estratificada con `caret` [@kuhn2008]. Se ajustaron una regresión logística (VIF \< 2) y un Random Forest con 500 árboles [@breiman2001rf; @liaw2002], y se compararon en la muestra de prueba por accuracy, sensibilidad, especificidad y AUC [@robin2011]. Por indicación del laboratorio, los ceros fisiológicos se mantuvieron sin imputar. El código está en `R/04_lab4_clasificacion.R`.
+**Herramientas** - R [@rcore2026], con `R/04_lab4_clasificacion.R`.
 
-# 🔢 Resultados
+## 🔢 Resultados
+
+### Los dos modelos clasifican casi igual
+
+Los dos modelos se evaluaron en el 30% de los datos que no usaron para ajustarse.
 
 ```{r}
 #| label: tbl-desempeno
-#| tbl-cap: "Desempeño de los dos modelos en la muestra de prueba"
+#| tbl-cap: "Desempeño de los dos modelos en la muestra de prueba."
 tab("lab04_comparacion_modelos") |> mutate(across(-modelo, ~ f2(.x, 3))) |>
   kable(col.names = c("Modelo", "Accuracy", "Sensibilidad", "Especificidad", "AUC"))
 ```
 
-La glucosa fue el predictor principal en ambos modelos, seguida por el IMC, la edad y la función de pedigrí (@fig-importancia), y en la logística la función de pedigrí tuvo el mayor odds ratio (3,2). El error OOB del Random Forest (23,6%) es similar al que reportó @breiman2001rf para esta base.
-
-![Importancia de las variables en el Random Forest. Elaboración de \@runaweay.](outputs/figures/lab04/importancia_rf.png){#fig-importancia fig-alt="Barras horizontales; GLUC tiene la mayor importancia, seguida por BMI, EDAD y DBF." width="65%"}
-
 Las curvas ROC de los dos modelos casi se superponen (@fig-roc4 y @tbl-desempeno).
 
-![Curvas ROC de la regresión logística y del Random Forest en la muestra de prueba. Elaboración de \@runaweay.](outputs/figures/lab04/curvas_roc.png){#fig-roc4 fig-alt="Dos curvas ROC, azul para la logística y roja para el Random Forest, casi superpuestas." width="70%"}
+![Curvas ROC de la regresión logística y del Random Forest en la muestra de prueba. Elaboración: \@runaweay.](outputs/figures/lab04/curvas_roc.png){#fig-roc4 fig-alt="Dos curvas ROC, azul para la logística y roja para el Random Forest, casi superpuestas." width="70%"}
 
-# 📝 Conclusión
+### La glucosa es el principal predictor
 
-Los dos modelos tienen un desempeño casi igual. El informe reportó una accuracy de 0,776 para la logística y al recalcular da 0,770, sin cambiar la conclusión. Se prefiere la logística, visto que su AUC es levemente mayor y sus odds ratios se interpretan directamente.
+La importancia de las variables indica cuánto aporta cada una a la clasificación. La glucosa fue el predictor principal en ambos modelos, seguida por el IMC, la edad y la función de pedigrí (@fig-importancia), y en la logística la función de pedigrí tuvo el mayor odds ratio (3,2). El error OOB del Random Forest (23,6%) es similar al que reportó @breiman2001rf para esta base.
 
-# 🗒️ Referencias
+![Importancia de las variables en el Random Forest. Elaboración: \@runaweay.](outputs/figures/lab04/importancia_rf.png){#fig-importancia fig-alt="Barras horizontales; GLUC tiene la mayor importancia, seguida por BMI, EDAD y DBF." width="65%"}
+
+## 📝 Conclusiones
+
+- Los dos modelos tienen un desempeño casi igual. El informe reportó una accuracy de 0,776 para la logística y al recalcular da 0,770, sin cambiar la conclusión.
+- Se prefiere la logística, visto que su AUC es levemente mayor y sus odds ratios se interpretan directamente.
+
+El código está en el [repositorio](https://github.com/runaweay/statistics_1st-semester).
+
+## 📚 Referencias
 
 ::: {#refs}
 :::

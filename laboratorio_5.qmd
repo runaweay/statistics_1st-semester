@@ -1,51 +1,73 @@
 ---
-title: "Laboratorio 5 - Aprendizaje no supervisado"
-subtitle: "Métodos Estadísticos en Recursos Naturales (AGP3138)"
-author: "Mariana dos Santos Moreno"
+title: "Agrupamiento no supervisado de vinos según su composición química"
+subtitle: "Laboratorio 5 del curso AGP3138 Métodos Estadísticos en Recursos Naturales, impartido por el Prof. Horacio Gilabert"
+author:
+  - name: Mariana dos Santos Moreno
+    url: https://github.com/runaweay
+    affiliation: Doctorado en Ciencias de la Agricultura y la Naturaleza, PUC Chile
 date: last-modified
 ---
 
-::: callout-note
-## Pregunta
+## 🌄 Contexto
+
+En el aprendizaje no supervisado no hay una clase conocida, y el objetivo es encontrar grupos de observaciones parecidas [@james2013]. Como cada algoritmo puede producir grupos distintos, conviene comparar varios métodos y comprobar si un modelo supervisado reconoce los mismos grupos.
+
+::: {.callout-warning}
+## Datos del curso
+
+Los datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
+:::
+
+::: {.callout-note}
+## 🙋🏻 Pregunta
 
 Existen grupos naturales entre 178 vinos descritos por 13 variables químicas? Y son consistentes entre métodos?
 :::
 
-::: column-margin
-Glosario
+::: {.column-margin}
+**Glosario**
 
-- Ward.D2 - agrupamiento jerárquico que minimiza la varianza interna.
-- Silhouette - índice de cohesión y separación de los grupos.
-- FLAVON - flavonoides.
+- **Ward.D2** - agrupamiento jerárquico que minimiza la varianza interna.
+- **Silhouette** - índice de cohesión y separación de los grupos.
+- **FLAVON** - flavonoides.
 :::
 
-# 📄 Contexto
+## 🧪 Metodología
 
-La base Wine de la UCI [@aeberhard1991] reúne vinos de una misma región de Italia, caracterizados por su composición química.
+**Datos** - la base Wine de la UCI [@aeberhard1991], con 178 vinos de una misma región de Italia descritos por 13 variables químicas.
 
-# 🧪 Método
+**Análisis** - las variables se estandarizaron (Z). Se aplicaron Ward.D2 con distancia euclidiana [@murtagh2014] y K-means [@hartigan1979], y el número de grupos se eligió con el método del codo y el índice de silhouette. Los grupos se visualizaron con PCA [@le2008] y se validaron con un Random Forest (70/30). El flujo de trabajo se adaptó de @lapenta2022.
 
-Las variables se estandarizaron (Z). Se aplicaron Ward.D2 con distancia euclidiana [@murtagh2014] y K-means [@hartigan1979], y el número de grupos se eligió con el método del codo y el índice de silhouette. Los grupos se visualizaron con PCA [@le2008] y se validaron con un Random Forest (70/30). El flujo de trabajo se adaptó de @lapenta2022 y el código está en `R/05_lab5_no_supervisado.R`.
+**Herramientas** - R [@rcore2026], con `R/05_lab5_no_supervisado.R`.
 
-# 🔢 Resultados
+## 🔢 Resultados
 
-El dendrograma separa las muestras en tres grupos (@fig-dendrograma), lo mismo que indican el codo y el silhouette, cuyo máximo (0,28) ocurre con k = 3.
+### Los vinos forman tres grupos
 
-![Dendrograma de Ward con los tres grupos marcados. Elaboración de \@runaweay.](outputs/figures/lab05/dendrograma.png){#fig-dendrograma fig-alt="Dendrograma con tres grandes ramas, cada una encerrada en un rectángulo de color." width="80%"}
+El dendrograma muestra cómo se unen las muestras según su parecido. Separa los vinos en tres grupos (@fig-dendrograma), lo mismo que indican el codo y el silhouette, cuyo máximo (0,28) ocurre con k = 3.
 
-Ward y K-means asignan casi igual las muestras, y en el PCA los tres grupos de K-means quedan bien separados (@fig-pca). El grupo 1 tiene más alcohol, flavonoides y prolina; el grupo 2, menos alcohol, color y prolina; el grupo 3, más ácido málico e intensidad de color.
+![Dendrograma de Ward con los tres grupos marcados. Elaboración: \@runaweay.](outputs/figures/lab05/dendrograma.png){#fig-dendrograma fig-alt="Dendrograma con tres grandes ramas, cada una encerrada en un rectángulo de color." width="80%"}
 
-![Muestras de vino en las dos primeras componentes principales, coloreadas según el grupo de K-means. Elaboración de \@runaweay.](outputs/figures/lab05/pca_kmeans.png){#fig-pca fig-alt="Tres nubes de puntos con elipses, separadas en las dos primeras componentes principales." width="70%"}
+### Ward y K-means coinciden
 
-El Random Forest reconoce los grupos con 94% de accuracy. Las variables más importantes son FLAVON, ALCOH, OD_280, PROLINA e INT.COL (@fig-importancia5).
+Si dos algoritmos distintos encuentran los mismos grupos, la estructura es más confiable. Ward y K-means asignan casi igual las muestras, y en el PCA los tres grupos de K-means quedan bien separados (@fig-pca). El grupo 1 tiene más alcohol, flavonoides y prolina; el grupo 2, menos alcohol, color y prolina; el grupo 3, más ácido málico e intensidad de color.
 
-![Importancia de las variables químicas en el Random Forest. Elaboración de \@runaweay.](outputs/figures/lab05/importancia_rf.png){#fig-importancia5 fig-alt="Barras horizontales; FLAVON y ALCOH tienen la mayor importancia y CENIZ la menor." width="60%"}
+![Muestras de vino en las dos primeras componentes principales, coloreadas según el grupo de K-means. Elaboración: \@runaweay.](outputs/figures/lab05/pca_kmeans.png){#fig-pca fig-alt="Tres nubes de puntos con elipses, separadas en las dos primeras componentes principales." width="70%"}
 
-# 📝 Conclusión
+### Un Random Forest reconoce los grupos
 
-La estructura de tres grupos es robusta, puesto que no depende del algoritmo y un modelo supervisado la reproduce.
+Un modelo supervisado entrenado con los grupos permite comprobar si son reproducibles. El Random Forest los reconoce con 94% de accuracy, y las variables más importantes son FLAVON, ALCOH, OD_280, PROLINA e INT.COL (@fig-importancia5).
 
-# 🗒️ Referencias
+![Importancia de las variables químicas en el Random Forest. Elaboración: \@runaweay.](outputs/figures/lab05/importancia_rf.png){#fig-importancia5 fig-alt="Barras horizontales; FLAVON y ALCOH tienen la mayor importancia y CENIZ la menor." width="60%"}
+
+## 📝 Conclusiones
+
+- La estructura de tres grupos es robusta, puesto que no depende del algoritmo.
+- Un modelo supervisado reproduce los grupos, con los flavonoides y el alcohol como variables principales.
+
+El código está en el [repositorio](https://github.com/runaweay/statistics_1st-semester).
+
+## 📚 Referencias
 
 ::: {#refs}
 :::
