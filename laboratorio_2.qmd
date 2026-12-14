@@ -11,13 +11,13 @@ source(here::here("R", "quarto_helpers.R"))
 aic2 <- tab("lab02_aic_modelos")
 ```
 
-::: {.callout-note}
+::: callout-note
 ## Pregunta
 
 Incorporar la estructura jerárquica del inventario (árboles dentro de parcelas y parcelas dentro de rodales) mejora el modelo entre DAP y altura?
 :::
 
-::: {.column-margin}
+::: column-margin
 Glosario
 
 - DAP - diámetro a la altura del pecho.
@@ -25,15 +25,15 @@ Glosario
 - REML y ML - métodos de estimación.
 :::
 
-# Contexto
+# 📄 Contexto
 
 La relación entre DAP y altura sirve para estimar la altura en inventarios forestales. Los árboles están anidados en parcelas y las parcelas en rodales, por lo que las observaciones no son independientes.
 
-# Método
+# 🧪 Método
 
 El modelo es log(h) = β~0~ + β~1~ × 1/√d, ajustado con 30 rodales de al menos 5 parcelas elegidos al azar (`set.seed(123)`). Se ajustaron 9 estructuras de efectos aleatorios con `lme4` [@bates2015] y se compararon por AIC. Como extra, se probó una correlación de simetría compuesta con `nlme`. El código está en `R/02_lab2_modelos_mixtos.R`.
 
-# Resultados
+# 🔢 Resultados
 
 ```{r}
 #| label: tbl-aic
@@ -48,17 +48,17 @@ aic2 |> mutate(estructura = estructura[modelo], across(c(b0, b1), ~ f2(.x, 3)), 
 
 El mejor modelo es el (h), con intercepto aleatorio por rodal y pendiente aleatoria por parcela (@tbl-aic). Su AIC es `r f2(aic2$AIC[1], 1)`, frente a `r f2(aic2$AIC[aic2$modelo == "a"], 1)` del modelo sin estructura. Las rectas cambian de un rodal a otro (@fig-rodales), lo que justifica los efectos aleatorios. La correlación de simetría compuesta no mejoró el ajuste, ya que su AIC fue mayor.
 
-![Relación linealizada entre DAP y altura en seis rodales elegidos al azar. Elaboración de \@runaweay.](outputs/figures/lab02/variabilidad_rodales.png){#fig-rodales fig-alt="Puntos y rectas de log(altura) en función de 1 sobre raíz de DAP, con una recta de color distinto por rodal y pendientes e interceptos diferentes." width=75%}
+![Relación linealizada entre DAP y altura en seis rodales elegidos al azar. Elaboración de \@runaweay.](outputs/figures/lab02/variabilidad_rodales.png){#fig-rodales fig-alt="Puntos y rectas de log(altura) en función de 1 sobre raíz de DAP, con una recta de color distinto por rodal y pendientes e interceptos diferentes." width="75%"}
 
 Los residuos del modelo (h) no muestran patrones claros frente a los valores ajustados, aunque sus colas se apartan de la normal (@fig-diagnostico), algo que conviene tener en cuenta al interpretar los errores estándar.
 
-![Diagnóstico de los residuos del modelo (h). Elaboración de \@runaweay.](outputs/figures/lab02/diagnostico_modelo_h.png){#fig-diagnostico fig-alt="A la izquierda, gráfico Q-Q con colas que se alejan de la línea; a la derecha, residuos frente a valores ajustados distribuidos alrededor de cero." width=85%}
+![Diagnóstico de los residuos del modelo (h). Elaboración de \@runaweay.](outputs/figures/lab02/diagnostico_modelo_h.png){#fig-diagnostico fig-alt="A la izquierda, gráfico Q-Q con colas que se alejan de la línea; a la derecha, residuos frente a valores ajustados distribuidos alrededor de cero." width="85%"}
 
-# Conclusión
+# 📝 Conclusión
 
 Ignorar la jerarquía subestima la variabilidad. Los rodales difieren en la altura media y las parcelas en la forma de la relación entre DAP y altura.
 
-# Referencias
+# 🗒️ Referencias
 
 ::: {#refs}
 :::
