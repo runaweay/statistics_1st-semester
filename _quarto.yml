@@ -3,11 +3,54 @@ project:
   output-dir: docs
   render:
     - index.qmd
+    - lab1.qmd
+    - lab2.qmd
+    - lab3.qmd
+    - lab4.qmd
+    - lab5.qmd
+    - trabajo_final.qmd
   resources:
     - img/
     - outputs/figures/
 
 website:
-  title: "MERN · AGP3138"
+  title: "MERN - AGP3138"
   repo-url: https://github.com/runaweay/statistics_1st-semester
   repo-actions: [source]
+  page-navigation: true
+  navbar:
+    left:
+      - text: "Inicio"
+        href: index.qmd
+      - text: "Lab 1"
+        href: lab1.qmd
+      - text: "Lab 2"
+        href: lab2.qmd
+      - text: "Lab 3"
+        href: lab3.qmd
+      - text: "Lab 4"
+        href: lab4.qmd
+      - text: "Lab 5"
+        href: lab5.qmd
+      - text: "Trabajo final"
+        href: trabajo_final.qmd
+  page-footer:
+    center: "Mariana dos Santos Moreno (\\@runaweay) - PUC Chile, 2026"
+
+lang: es
+bibliography: references.bib
+
+format:
+  html:
+    theme: cosmo
+    css: assets/styles.css
+    toc: true
+    toc-depth: 2
+    toc-location: left
+    number-sections: true
+    lightbox: true
+
+execute:
+  echo: false
+  warning: false
+  message: false

@@ -1,0 +1,5 @@
+# Funciones usadas por las páginas Quarto (leen las tablas de outputs/)
+suppressPackageStartupMessages({ library(tidyverse); library(knitr) })
+tab  <- function(x) read_csv(here::here("outputs", "tables", paste0(x, ".csv")), show_col_types = FALSE)
+f2   <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",")
+pval <- function(p) ifelse(p < 0.001, "< 0,001", f2(p, 3))

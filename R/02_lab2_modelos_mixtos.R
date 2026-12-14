@@ -2,7 +2,7 @@
 # Lab 2 — Modelos mixtos: relación DAP–altura en un inventario forestal
 # Datos: arbolesInventario.xlsx (crudo, entregado en el curso) ->
 #        30 rodales con ≥ 5 parcelas (data/processed/lab02_modelos_mixtos/)
-# Modelo base: log(h) = β0 + β1 · 1/√d   (h = altura [m], d = DAP [cm])
+# Modelo base: log(h) = β0 + β1 × 1/√d   (h = altura [m], d = DAP [cm])
 # =============================================================================
 
 source(here::here("R", "00_setup.R"))

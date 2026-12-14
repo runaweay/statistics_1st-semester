@@ -8,7 +8,7 @@
 
 <meta name="author" content="Mariana dos Santos Moreno">
 
-<title>Métodos Estadísticos en Recursos Naturales – MERN · AGP3138</title>
+<title>Métodos Estadísticos en Recursos Naturales – MERN - AGP3138</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -80,6 +80,7 @@ div.csl-indent {
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="site_libs/quarto-search/fuse.min.js"></script>
@@ -95,15 +96,12 @@ div.csl-indent {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-7f537555e85d979099ed792706140d7e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
-<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
@@ -127,13 +125,63 @@ div.csl-indent {
 }</script>
 
 
+<link rel="stylesheet" href="assets/styles.css">
 </head>
 
-<body class="floating quarto-light">
+<body class="floating nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">MERN - AGP3138</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./lab1.html"> 
+<span class="menu-text">Lab 1</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./lab2.html"> 
+<span class="menu-text">Lab 2</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./lab3.html"> 
+<span class="menu-text">Lab 3</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./lab4.html"> 
+<span class="menu-text">Lab 4</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./lab5.html"> 
+<span class="menu-text">Lab 5</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./trabajo_final.html"> 
+<span class="menu-text">Trabajo final</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <nav id="TOC" role="doc-toc" class="toc-active">
@@ -144,24 +192,11 @@ div.csl-indent {
   <ul class="collapse">
   <li><a href="#origen-de-los-datos" id="toc-origen-de-los-datos" class="nav-link" data-scroll-target="#origen-de-los-datos"><span class="header-section-number">1.1</span> Origen de los datos</a></li>
   </ul></li>
-  <li><a href="#lab1" id="toc-lab1" class="nav-link" data-scroll-target="#lab1"><span class="header-section-number">2</span> Lab 1 · Regresión lineal múltiple</a></li>
-  <li><a href="#lab2" id="toc-lab2" class="nav-link" data-scroll-target="#lab2"><span class="header-section-number">3</span> Lab 2 · Modelos mixtos</a></li>
-  <li><a href="#lab3" id="toc-lab3" class="nav-link" data-scroll-target="#lab3"><span class="header-section-number">4</span> Lab 3 · GLM binomial</a></li>
-  <li><a href="#lab4" id="toc-lab4" class="nav-link" data-scroll-target="#lab4"><span class="header-section-number">5</span> Lab 4 · Clasificación supervisada</a></li>
-  <li><a href="#lab5" id="toc-lab5" class="nav-link" data-scroll-target="#lab5"><span class="header-section-number">6</span> Lab 5 · Aprendizaje no supervisado</a></li>
-  <li><a href="#tf" id="toc-tf" class="nav-link" data-scroll-target="#tf"><span class="header-section-number">7</span> Trabajo final · Cultivos de cobertura y suelo</a>
-  <ul class="collapse">
-  <li><a href="#contexto" id="toc-contexto" class="nav-link" data-scroll-target="#contexto"><span class="header-section-number">7.1</span> Contexto</a></li>
-  <li><a href="#diseño-y-datos" id="toc-diseño-y-datos" class="nav-link" data-scroll-target="#diseño-y-datos"><span class="header-section-number">7.2</span> Diseño y datos</a></li>
-  <li><a href="#métodos" id="toc-métodos" class="nav-link" data-scroll-target="#métodos"><span class="header-section-number">7.3</span> Métodos</a></li>
-  <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados"><span class="header-section-number">7.4</span> Resultados</a></li>
-  <li><a href="#conclusiones" id="toc-conclusiones" class="nav-link" data-scroll-target="#conclusiones"><span class="header-section-number">7.5</span> Conclusiones</a></li>
-  </ul></li>
-  <li><a href="#conclusiones-generales" id="toc-conclusiones-generales" class="nav-link" data-scroll-target="#conclusiones-generales"><span class="header-section-number">8</span> Conclusiones generales</a></li>
-  <li><a href="#repro" id="toc-repro" class="nav-link" data-scroll-target="#repro"><span class="header-section-number">9</span> Reproducibilidad</a></li>
-  <li><a href="#declaración-de-uso-de-inteligencia-artificial" id="toc-declaración-de-uso-de-inteligencia-artificial" class="nav-link" data-scroll-target="#declaración-de-uso-de-inteligencia-artificial"><span class="header-section-number">10</span> Declaración de uso de inteligencia artificial</a></li>
-  <li><a href="#créditos" id="toc-créditos" class="nav-link" data-scroll-target="#créditos"><span class="header-section-number">11</span> Créditos</a></li>
-  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias"><span class="header-section-number">12</span> Referencias</a></li>
+  <li><a href="#conclusiones-generales" id="toc-conclusiones-generales" class="nav-link" data-scroll-target="#conclusiones-generales"><span class="header-section-number">2</span> Conclusiones generales</a></li>
+  <li><a href="#repro" id="toc-repro" class="nav-link" data-scroll-target="#repro"><span class="header-section-number">3</span> Reproducibilidad</a></li>
+  <li><a href="#declaración-de-uso-de-inteligencia-artificial" id="toc-declaración-de-uso-de-inteligencia-artificial" class="nav-link" data-scroll-target="#declaración-de-uso-de-inteligencia-artificial"><span class="header-section-number">4</span> Declaración de uso de inteligencia artificial</a></li>
+  <li><a href="#créditos" id="toc-créditos" class="nav-link" data-scroll-target="#créditos"><span class="header-section-number">5</span> Créditos</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias"><span class="header-section-number">6</span> Referencias</a></li>
   </ul>
 <div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/runaweay/statistics_1st-semester/blob/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Ver el código</a></li></ul></div></nav>
 </nav>
@@ -175,7 +210,7 @@ div.csl-indent {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Métodos Estadísticos en Recursos Naturales</h1>
-<p class="subtitle lead">Laboratorios y trabajo final · AGP3138 · PUC Chile · 1.<sup>er</sup> semestre 2026</p>
+<p class="subtitle lead">Laboratorios y trabajo final - AGP3138 - PUC Chile - primer semestre 2026</p>
 </div>
 
 
@@ -206,8 +241,8 @@ div.csl-indent {
 
 <section id="sobre-este-proyecto" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Sobre este proyecto</h1>
-<p>Reúne los cinco laboratorios y el trabajo final del curso <strong>Métodos Estadísticos en Recursos Naturales (AGP3138)</strong>, Facultad de Agronomía y Sistemas Naturales, PUC Chile, impartido por el <strong>Prof.&nbsp;Horacio Gilabert</strong>, con <strong>David Morales</strong>. Lo cursé en el primer semestre de mi doctorado; aquí lo reorganicé como proyecto reproducible.</p>
-<p>El hilo del curso es la diferencia entre <strong>ajustar</strong> un modelo y <strong>validarlo</strong> <span class="citation" data-cites="breiman2001cultures">(<a href="#ref-breiman2001cultures" role="doc-biblioref">Breiman 2001b</a>)</span>: cada laboratorio termina verificando supuestos o evaluando la predicción en datos que el modelo no vio.</p>
+<p>Este sitio reúne los cinco laboratorios y el trabajo final del curso Métodos Estadísticos en Recursos Naturales (AGP3138), de la Facultad de Agronomía y Sistemas Naturales de la PUC Chile. El curso lo impartió el Prof.&nbsp;Horacio Gilabert, con David Morales. Lo cursé en el primer semestre de mi doctorado y aquí lo reorganicé como proyecto reproducible.</p>
+<p>El hilo del curso es la diferencia entre ajustar un modelo y validarlo <span class="citation" data-cites="breiman2001cultures">(<a href="#ref-breiman2001cultures" role="doc-biblioref">Breiman 2001</a>)</span>, de modo que cada laboratorio termina verificando supuestos o evaluando la predicción en datos que el modelo no vio. Cada laboratorio tiene su propia pestaña en el menú superior.</p>
 <table class="table-striped caption-top table">
 <caption>Resumen del curso</caption>
 <thead>
@@ -220,741 +255,103 @@ div.csl-indent {
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="#lab1">Lab 1</a></td>
+<td><a href="./lab1.html">Lab 1</a></td>
 <td>Regresión lineal múltiple</td>
 <td>Viviendas de Boston (n = 506)</td>
 <td>Supuestos (normalidad, homocedasticidad, autocorrelación, VIF, <em>outliers</em>) y métricas de error</td>
 </tr>
 <tr class="even">
-<td><a href="#lab2">Lab 2</a></td>
+<td><a href="./lab2.html">Lab 2</a></td>
 <td>Modelos mixtos</td>
 <td>Inventario forestal, 30 rodales</td>
-<td>AIC entre 9 estructuras aleatorias; residuos del modelo final</td>
+<td>AIC entre 9 estructuras aleatorias y residuos del modelo final</td>
 </tr>
 <tr class="odd">
-<td><a href="#lab3">Lab 3</a></td>
+<td><a href="./lab3.html">Lab 3</a></td>
 <td>GLM binomial</td>
-<td>Celdas con/sin infección fúngica</td>
-<td>Sobredispersión; 70/30, matriz de confusión, κ, ROC</td>
+<td>Celdas con y sin infección fúngica</td>
+<td>Sobredispersión; partición 70/30, matriz de confusión, κ y ROC</td>
 </tr>
 <tr class="even">
-<td><a href="#lab4">Lab 4</a></td>
+<td><a href="./lab4.html">Lab 4</a></td>
 <td>Clasificación supervisada</td>
-<td>Diabetes, mujeres Pima (n = 768)</td>
-<td>70/30 estratificado; accuracy, sensibilidad, especificidad, AUC</td>
+<td>Diabetes en mujeres Pima (n = 768)</td>
+<td>Partición 70/30 estratificada; accuracy, sensibilidad, especificidad y AUC</td>
 </tr>
 <tr class="odd">
-<td><a href="#lab5">Lab 5</a></td>
+<td><a href="./lab5.html">Lab 5</a></td>
 <td>Clustering</td>
 <td>Vinos (n = 178, 13 variables)</td>
-<td>Codo + silhouette; concordancia Ward/K-means; Random Forest 70/30</td>
+<td>Codo y silhouette; concordancia Ward y K-means; Random Forest 70/30</td>
 </tr>
 <tr class="even">
-<td><a href="#tf">Trabajo final</a></td>
-<td>Modelos mixtos, PCA, regresión</td>
-<td>Ensayo de cultivos de cobertura, Pirque</td>
-<td>Supuestos de residuos; análisis de sensibilidad con datos sin promediar</td>
+<td><a href="./trabajo_final.html">Trabajo final</a></td>
+<td>Modelos mixtos, PCA y regresión</td>
+<td>Ensayo de cultivos de cobertura en Pirque</td>
+<td>Supuestos de los residuos y análisis de sensibilidad con datos sin promediar</td>
 </tr>
 </tbody>
 </table>
 <section id="origen-de-los-datos" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="origen-de-los-datos"><span class="header-section-number">1.1</span> Origen de los datos</h2>
-<p>Ningún conjunto de datos es simulado. Los de los laboratorios son bases de datos reales entregadas por el curso; los del trabajo final se midieron en terreno.</p>
+<p>Ningún conjunto de datos es simulado. Los laboratorios usan bases reales entregadas por el curso, mientras que el trabajo final usa mediciones de terreno.</p>
 <ul>
-<li><strong>Lab 1:</strong> Boston Housing <span class="citation" data-cites="harrison1978">(<a href="#ref-harrison1978" role="doc-biblioref">Harrison y Rubinfeld 1978</a>)</span>.</li>
-<li><strong>Lab 2:</strong> inventario forestal entregado por el curso (<code>arbolesInventario.xlsx</code>).</li>
-<li><strong>Lab 3:</strong> base espacial entregada por el curso (<code>Dataset2_500x500.xlsx</code>), sobre el hongo <em>Cordyceps castedini</em>.</li>
-<li><strong>Lab 4:</strong> Pima Indians Diabetes <span class="citation" data-cites="smith1988">(<a href="#ref-smith1988" role="doc-biblioref">Smith et&nbsp;al. 1988</a>)</span>.</li>
-<li><strong>Lab 5:</strong> Wine, UCI <span class="citation" data-cites="aeberhard1991">(<a href="#ref-aeberhard1991" role="doc-biblioref">Aeberhard y Forina 1991</a>)</span>.</li>
-<li><strong>Trabajo final:</strong> ensayo del campo Mina Chica, Estación Experimental de Pirque (Fundación AgroUC), mayo 2025–marzo 2026. Mediciones del equipo del ensayo; análisis en coautoría con <strong>Tomás Guajardo Rodríguez</strong>. Estos datos no son públicos: el repositorio incluye los scripts y los resultados, pero no las planillas.</li>
+<li>Lab 1, con la base Boston Housing <span class="citation" data-cites="harrison1978">(<a href="#ref-harrison1978" role="doc-biblioref">Harrison y Rubinfeld 1978</a>)</span>.</li>
+<li>Lab 2, con un inventario forestal entregado por el curso (<code>arbolesInventario.xlsx</code>).</li>
+<li>Lab 3, con una base espacial entregada por el curso (<code>Dataset2_500x500.xlsx</code>) sobre el hongo <em>Cordyceps castedini</em>.</li>
+<li>Lab 4, con la base Pima Indians Diabetes <span class="citation" data-cites="smith1988">(<a href="#ref-smith1988" role="doc-biblioref">Smith et&nbsp;al. 1988</a>)</span>.</li>
+<li>Lab 5, con la base Wine de la UCI <span class="citation" data-cites="aeberhard1991">(<a href="#ref-aeberhard1991" role="doc-biblioref">Aeberhard y Forina 1991</a>)</span>.</li>
+<li>Trabajo final, con el ensayo del campo Mina Chica, Estación Experimental de Pirque (Fundación AgroUC), entre mayo de 2025 y marzo de 2026. Las mediciones son del equipo del ensayo y el análisis lo hice con Tomás Guajardo Rodríguez. Estos datos no son públicos, por lo que el repositorio incluye los scripts y los resultados, pero no las planillas.</li>
 </ul>
 <p>Los datos crudos (<code>data/raw/</code>) están separados de los procesados (<code>data/processed/</code>). Las figuras se regeneran con los scripts, salvo la interacción del Lab 1, que viene del informe entregado (<code>reports/</code>).</p>
 </section>
 </section>
-<section id="lab1" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Lab 1 · Regresión lineal múltiple</h1>
-<p><strong>Contexto.</strong> ¿Qué variables explican el precio de una vivienda (<code>Price</code>)? En la exploración, las más asociadas fueron el número de habitaciones (<code>RM</code>, r ≈ 0,69) y el porcentaje de población de bajo estatus (<code>LSTAT</code>, r ≈ −0,74).</p>
-<p><strong>Método.</strong> Tres modelos: <code>lm1</code> (RM + LSTAT), <code>lm2</code> (+ NOX + TAX) y <code>lm3</code> (RM × LSTAT). Se compararon por R² ajustado, AIC, BIC y ANOVA, y se diagnosticó el elegido <span class="citation" data-cites="kutner2005 james2013">(<a href="#ref-kutner2005" role="doc-biblioref">Kutner et&nbsp;al. 2005</a>; <a href="#ref-james2013" role="doc-biblioref">James et&nbsp;al. 2013</a>)</span>. Script: <code>R/01_lab1_regresion_lineal.R</code>.</p>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<caption>Comparación de modelos</caption>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Modelo</th>
-<th style="text-align: left;">R²</th>
-<th style="text-align: left;">R² ajustado</th>
-<th style="text-align: left;">AIC</th>
-<th style="text-align: left;">BIC</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">lm1</td>
-<td style="text-align: left;">0.639</td>
-<td style="text-align: left;">0.637</td>
-<td style="text-align: left;">3173.5</td>
-<td style="text-align: left;">3190.4</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">lm2</td>
-<td style="text-align: left;">0.650</td>
-<td style="text-align: left;">0.647</td>
-<td style="text-align: left;">3161.4</td>
-<td style="text-align: left;">3186.8</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">lm3</td>
-<td style="text-align: left;">0.740</td>
-<td style="text-align: left;">0.739</td>
-<td style="text-align: left;">3008.4</td>
-<td style="text-align: left;">3029.5</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="quarto-layout-panel" data-layout-ncol="2">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><a href="img/informes/lab01_interaccion_rm_lstat.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="img/informes/lab01_interaccion_rm_lstat.png" class="img-fluid"></a></p>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><a href="outputs/figures/lab01/observado_vs_ajustado.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="outputs/figures/lab01/observado_vs_ajustado.png" class="img-fluid"></a></p>
-</div>
-</div>
-</div>
-<p><strong>Resultados.</strong> <code>lm3</code> explica ≈ 74 % de la variación: Price = −29,12 + 9,70·RM + 2,19·LSTAT − 0,48·RM·LSTAT. El efecto de sumar habitaciones es mayor donde LSTAT es bajo. <strong>Validación:</strong> los residuos no son normales (Shapiro-Wilk, p &lt; 0,001), son heterocedásticos (ncvTest, p &lt; 0,01) y autocorrelacionados (Durbin-Watson). El VIF es alto por la interacción y hay <em>outliers</em>. El sesgo es ≈ 0.</p>
-<p><strong>Conclusión.</strong> La interacción mejora mucho el ajuste, pero el incumplimiento de supuestos limita la inferencia; convendría transformar <code>Price</code> o usar modelos robustos. <code>CHAS</code> fue significativa (ANOVA, p &lt; 0,001) y se dejó fuera para mantener un modelo parsimonioso.</p>
-</section>
-<section id="lab2" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Lab 2 · Modelos mixtos</h1>
-<p><strong>Contexto.</strong> La relación DAP–altura se usa para estimar la altura en inventarios forestales. Los árboles están anidados en parcelas, y las parcelas en rodales: las observaciones no son independientes.</p>
-<p><strong>Método.</strong> Modelo log(h) = β<sub>0</sub> + β<sub>1</sub>·(1/√d), con 30 rodales de ≥ 5 parcelas elegidos al azar (<code>set.seed(123)</code>). Se ajustaron 9 estructuras de efectos aleatorios con <code>lme4</code> <span class="citation" data-cites="bates2015">(<a href="#ref-bates2015" role="doc-biblioref">Bates et&nbsp;al. 2015</a>)</span> y se compararon por AIC. Como extra, se probó una correlación de simetría compuesta con <code>nlme</code>. Script: <code>R/02_lab2_modelos_mixtos.R</code>.</p>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<caption>Modelos ordenados por AIC (recalculado con el script)</caption>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Modelo</th>
-<th style="text-align: left;">Efectos aleatorios</th>
-<th style="text-align: right;">β0</th>
-<th style="text-align: right;">β1</th>
-<th style="text-align: right;">AIC</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">h</td>
-<td style="text-align: left;">β0 | rodal + β1 | parcela</td>
-<td style="text-align: right;">3.964</td>
-<td style="text-align: right;">-4.479</td>
-<td style="text-align: right;">-35494.7</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">g</td>
-<td style="text-align: left;">β0 + β1 | parcela</td>
-<td style="text-align: right;">4.025</td>
-<td style="text-align: right;">-4.248</td>
-<td style="text-align: right;">-35436.5</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">i</td>
-<td style="text-align: left;">β0 | parcela + β1 | rodal</td>
-<td style="text-align: right;">4.054</td>
-<td style="text-align: right;">-4.656</td>
-<td style="text-align: right;">-34519.9</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">e</td>
-<td style="text-align: left;">β0 | parcela</td>
-<td style="text-align: right;">4.170</td>
-<td style="text-align: right;">-5.140</td>
-<td style="text-align: right;">-31612.0</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">f</td>
-<td style="text-align: left;">β1 | parcela</td>
-<td style="text-align: right;">4.187</td>
-<td style="text-align: right;">-5.210</td>
-<td style="text-align: right;">-30567.2</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">d</td>
-<td style="text-align: left;">β0 + β1 | rodal</td>
-<td style="text-align: right;">3.917</td>
-<td style="text-align: right;">-4.161</td>
-<td style="text-align: right;">-30155.2</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">b</td>
-<td style="text-align: left;">β0 | rodal</td>
-<td style="text-align: right;">4.097</td>
-<td style="text-align: right;">-5.102</td>
-<td style="text-align: right;">-28509.7</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">c</td>
-<td style="text-align: left;">β1 | rodal</td>
-<td style="text-align: right;">4.178</td>
-<td style="text-align: right;">-5.450</td>
-<td style="text-align: right;">-27590.9</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">a</td>
-<td style="text-align: left;">Sin efectos aleatorios</td>
-<td style="text-align: right;">4.205</td>
-<td style="text-align: right;">-5.283</td>
-<td style="text-align: right;">-15797.8</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="quarto-layout-panel" data-layout-ncol="2">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><a href="outputs/figures/lab02/variabilidad_rodales.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="outputs/figures/lab02/variabilidad_rodales.png" class="img-fluid"></a></p>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><a href="outputs/figures/lab02/diagnostico_modelo_h.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="outputs/figures/lab02/diagnostico_modelo_h.png" class="img-fluid"></a></p>
-</div>
-</div>
-</div>
-<p><strong>Resultados.</strong> El mejor modelo es el <strong>(h)</strong>: intercepto aleatorio por rodal y pendiente aleatoria por parcela. Su AIC es -35494.7, frente a -15797.8 del modelo sin estructura. La correlación de simetría compuesta no mejoró el ajuste (AIC mayor).</p>
-<p><strong>Conclusión.</strong> Ignorar la jerarquía subestima la variabilidad. Los rodales difieren en la altura media, y las parcelas en la forma de la relación DAP–altura.</p>
-</section>
-<section id="lab3" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> Lab 3 · GLM binomial</h1>
-<p><strong>Contexto.</strong> Predecir la presencia del hongo <em>Cordyceps castedini</em> (Y1 = 1 si hay árboles infectados) en celdas espaciales. El conteo de infectados (MPB) tiene muchos ceros y cola larga, por eso se modeló presencia/ausencia <span class="citation" data-cites="ohara2010">(<a href="#ref-ohara2010" role="doc-biblioref">O’Hara y Kotze 2010</a>)</span>.</p>
-<p><strong>Método.</strong> GLM binomial <span class="citation" data-cites="dunn2018">(<a href="#ref-dunn2018" role="doc-biblioref">Dunn y Smyth 2018</a>)</span> con temperatura máxima, humedad relativa, cobertura de pinos y BP1 (infectados en celdas vecinas). Se eliminó la humedad (p = 0,32; AIC 6180,9 → 6179,9). Validación con partición 70/30. Script: <code>R/03_lab3_glm.R</code>.</p>
-<div class="quarto-layout-panel" data-layout-ncol="2">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><a href="outputs/figures/lab03/pinecover.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="outputs/figures/lab03/pinecover.png" class="img-fluid"></a></p>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><a href="outputs/figures/lab03/curva_roc.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="outputs/figures/lab03/curva_roc.png" class="img-fluid"></a></p>
-</div>
-</div>
-</div>
-<p><strong>Resultados.</strong> Odds ratios: temperatura 0,83 (−17 % por °C), cobertura de pinos 1,02 (+1,9 % por punto) y BP1 1,23 (+23 % por árbol infectado vecino). No hay sobredispersión (0,66). En la muestra de prueba: accuracy = 88 %, AUC = 0,835, pero κ = 0,31 y 294 falsos negativos (sensibilidad 0,24). El informe entregado reportó valores casi iguales (AUC = 0,832; κ = 0,30), calculados con un flujo interactivo levemente distinto.</p>
-<p><strong>Conclusión.</strong> La propagación espacial y la disponibilidad de hospedero dominan la infección. La accuracy alta oculta una sensibilidad baja (clases desbalanceadas). Las celdas se miden repetidamente en el tiempo, por lo que un GLMM sería más adecuado.</p>
-</section>
-<section id="lab4" class="level1" data-number="5">
-<h1 data-number="5"><span class="header-section-number">5</span> Lab 4 · Clasificación supervisada</h1>
-<p><strong>Contexto.</strong> Comparar una regresión logística y un Random Forest para clasificar mujeres con y sin diabetes (65 % / 35 %).</p>
-<p><strong>Método.</strong> Partición 70/30 estratificada con <code>caret</code> <span class="citation" data-cites="kuhn2008">(<a href="#ref-kuhn2008" role="doc-biblioref">Kuhn 2008</a>)</span>. Se usó regresión logística (VIF &lt; 2) y Random Forest con 500 árboles <span class="citation" data-cites="breiman2001rf liaw2002">(<a href="#ref-breiman2001rf" role="doc-biblioref">Breiman 2001a</a>; <a href="#ref-liaw2002" role="doc-biblioref">Liaw y Wiener 2002</a>)</span>. Se compararon en la muestra de prueba por accuracy, sensibilidad, especificidad y AUC <span class="citation" data-cites="robin2011">(<a href="#ref-robin2011" role="doc-biblioref">Robin et&nbsp;al. 2011</a>)</span>. Por indicación del lab, los ceros fisiológicos se mantuvieron sin imputar. Script: <code>R/04_lab4_clasificacion.R</code>.</p>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<caption>Desempeño en la muestra de prueba</caption>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Modelo</th>
-<th style="text-align: left;">Accuracy</th>
-<th style="text-align: left;">Sensibilidad</th>
-<th style="text-align: left;">Especificidad</th>
-<th style="text-align: left;">AUC</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Regresión logística</td>
-<td style="text-align: left;">0.770</td>
-<td style="text-align: left;">0.867</td>
-<td style="text-align: left;">0.588</td>
-<td style="text-align: left;">0.844</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Random Forest</td>
-<td style="text-align: left;">0.778</td>
-<td style="text-align: left;">0.893</td>
-<td style="text-align: left;">0.562</td>
-<td style="text-align: left;">0.825</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="quarto-layout-panel" data-layout-ncol="2">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><a href="outputs/figures/lab04/importancia_rf.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="outputs/figures/lab04/importancia_rf.png" class="img-fluid"></a></p>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><a href="outputs/figures/lab04/curvas_roc.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="outputs/figures/lab04/curvas_roc.png" class="img-fluid"></a></p>
-</div>
-</div>
-</div>
-<p><strong>Resultados.</strong> La glucosa fue el predictor principal en ambos modelos; le siguen IMC, edad y función de pedigrí (OR = 3,2). El error OOB del Random Forest (23,6 %) es similar al reportado por <span class="citation" data-cites="breiman2001rf">Breiman (<a href="#ref-breiman2001rf" role="doc-biblioref">2001a</a>)</span> para esta base.</p>
-<p><strong>Conclusión.</strong> Los dos modelos tienen un desempeño casi igual (el informe reportó accuracy 0,776 para la logística; al recalcular da 0,770, sin cambiar la conclusión). La logística se prefiere por su AUC levemente mayor y porque sus odds ratios se interpretan directamente.</p>
-</section>
-<section id="lab5" class="level1" data-number="6">
-<h1 data-number="6"><span class="header-section-number">6</span> Lab 5 · Aprendizaje no supervisado</h1>
-<p><strong>Contexto.</strong> ¿Hay grupos naturales en 178 vinos descritos por 13 variables químicas?</p>
-<p><strong>Método.</strong> Variables estandarizadas (Z). Se aplicó Ward.D2 con distancia euclidiana <span class="citation" data-cites="murtagh2014">(<a href="#ref-murtagh2014" role="doc-biblioref">Murtagh y Legendre 2014</a>)</span> y K-means <span class="citation" data-cites="hartigan1979">(<a href="#ref-hartigan1979" role="doc-biblioref">Hartigan y Wong 1979</a>)</span>, eligiendo k con el codo y el silhouette. Los grupos se visualizaron con PCA <span class="citation" data-cites="le2008">(<a href="#ref-le2008" role="doc-biblioref">Lê, Josse, y Husson 2008</a>)</span> y se validaron con Random Forest (70/30). El flujo se adaptó de <span class="citation" data-cites="lapenta2022">Lapenta (<a href="#ref-lapenta2022" role="doc-biblioref">2022</a>)</span>. Script: <code>R/05_lab5_no_supervisado.R</code>.</p>
-<div class="quarto-layout-panel" data-layout-ncol="3">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><a href="outputs/figures/lab05/dendrograma.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="outputs/figures/lab05/dendrograma.png" class="img-fluid"></a></p>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><a href="outputs/figures/lab05/pca_kmeans.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="outputs/figures/lab05/pca_kmeans.png" class="img-fluid"></a></p>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><a href="outputs/figures/lab05/importancia_rf.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="outputs/figures/lab05/importancia_rf.png" class="img-fluid"></a></p>
-</div>
-</div>
-</div>
-<p><strong>Resultados.</strong> El codo, el silhouette (máximo ≈ 0,28 en k = 3) y el dendrograma coinciden en tres grupos. Ward y K-means asignan casi igual las muestras. El grupo 1 tiene más alcohol, flavonoides y prolina; el grupo 2, menos alcohol, color y prolina; el grupo 3, más ácido málico e intensidad de color. El Random Forest reconoce los grupos con 94 % de accuracy; las variables más importantes son ALCOH, FLAVON, PROLINA, OD_280 e INT.COL.</p>
-<p><strong>Conclusión.</strong> La estructura de tres grupos es robusta: no depende del algoritmo y un modelo supervisado la reproduce.</p>
-</section>
-<section id="tf" class="level1" data-number="7">
-<h1 data-number="7"><span class="header-section-number">7</span> Trabajo final · Cultivos de cobertura y suelo</h1>
-<p><em>Con Tomás Guajardo Rodríguez. Informe completo: <code>reports/trabajo_final_cultivos_cobertura.pdf</code>.</em></p>
-<section id="contexto" class="level2" data-number="7.1">
-<h2 data-number="7.1" class="anchored" data-anchor-id="contexto"><span class="header-section-number">7.1</span> Contexto</h2>
-<p>Los cultivos de cobertura (CC) pueden mejorar la estructura del suelo, pero su efecto en el corto plazo varía <span class="citation" data-cites="castiglioni2016 wolschick2018 vaneerd2023">(<a href="#ref-castiglioni2016" role="doc-biblioref">Castiglioni et&nbsp;al. 2016</a>; <a href="#ref-wolschick2018" role="doc-biblioref">Wolschick et&nbsp;al. 2018</a>; <a href="#ref-vaneerd2023" role="doc-biblioref">Van Eerd et&nbsp;al. 2023</a>)</span>. <strong>Pregunta:</strong> ¿cómo afectan dos CC a las propiedades físicas del suelo, y se relacionan esas propiedades con el rendimiento del maíz? <strong>Hipótesis:</strong> los CC reducen la compactación y mejoran la estructura del suelo.</p>
-</section>
-<section id="diseño-y-datos" class="level2" data-number="7.2">
-<h2 data-number="7.2" class="anchored" data-anchor-id="diseño-y-datos"><span class="header-section-number">7.2</span> Diseño y datos</h2>
-<p>Bloques completos al azar con 4 bloques. Tres tratamientos: <strong>avena</strong>, <strong>multiespecie</strong> (vicia, avena, centeno, trébol rosado, rábano y arveja) y <strong>barbecho</strong> invernal. En total, 36 parcelas (3 por bloque y tratamiento) de 12 × 25 m, medidas en otoño 2025 y verano 2026 sin incluir 1 m de borde. Variables: densidad aparente (DA), estabilidad de agregados, compactación (8 profundidades, 0–24 cm), contenido gravimétrico de agua y rendimiento de maíz (marzo 2026).</p>
-<p><strong>Procesamiento (crudo → procesado).</strong> La unidad experimental es la parcela; para evitar pseudorreplicación se promediaron sus repeticiones. La compactación se agrupó en dos capas: 0–12 cm y 12–24 cm. Para el agua se usó solo la profundidad común a ambas campañas (10–30 cm). Los valores faltantes se dejaron como <code>NA</code>, no como 0. Resultado: una fila por parcela y temporada (<code>datos_promediados.xlsx</code>, hojas <code>OTONO_FINAL</code> y <code>VERANO_FINAL</code>).</p>
-<p><strong>Validación de los datos.</strong> Antes de modelar, el script comprueba que haya 72 filas, que cada parcela aparezca en ambas temporadas, que el diseño esté balanceado (3 parcelas por bloque y cobertura en cada temporada) y que los rangos sean físicamente posibles (por ejemplo, 0,8 &lt; DA &lt; 1,8 g cm⁻³).</p>
-</section>
-<section id="métodos" class="level2" data-number="7.3">
-<h2 data-number="7.3" class="anchored" data-anchor-id="métodos"><span class="header-section-number">7.3</span> Métodos</h2>
-<p>Modelos lineales mixtos <code>Y ~ COBERTURA × TEMPORADA + (1 | PARCELA)</code> con <code>lmerTest</code> <span class="citation" data-cites="kuznetsova2017">(<a href="#ref-kuznetsova2017" role="doc-biblioref">Kuznetsova, Brockhoff, y Christensen 2017</a>)</span>. Se usaron contrastes de suma y ANOVA tipo III, con comparaciones de Tukey (<code>emmeans</code>). Se revisaron los supuestos con Q-Q y residuos vs.&nbsp;ajustados. También se hicieron una correlación de Pearson y un PCA. La relación con el rendimiento se evaluó con regresión múltiple sobre las variables de otoño y selección por AIC. Por último, un <strong>análisis de sensibilidad</strong> repitió los modelos con las observaciones sin promediar. Scripts: <code>R/06_tf_cultivos_cobertura.R</code> y <code>R/07_tf_sensibilidad.R</code>.</p>
-</section>
-<section id="resultados" class="level2" data-number="7.4">
-<h2 data-number="7.4" class="anchored" data-anchor-id="resultados"><span class="header-section-number">7.4</span> Resultados</h2>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<caption>Propiedades físicas por temporada</caption>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Variable</th>
-<th style="text-align: left;">Otoño (media ± DE)</th>
-<th style="text-align: left;">Verano (media ± DE)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Densidad aparente (g cm⁻³)</td>
-<td style="text-align: left;">1.119 ± 0.064</td>
-<td style="text-align: left;">1.059 ± 0.075</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Estabilidad de agregados</td>
-<td style="text-align: left;">0.426 ± 0.066</td>
-<td style="text-align: left;">0.451 ± 0.045</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Compactación 0–12 cm (psi)</td>
-<td style="text-align: left;">317.541 ± 60.059</td>
-<td style="text-align: left;">399.819 ± 70.135</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Compactación 12–24 cm (psi)</td>
-<td style="text-align: left;">403.345 ± 62.694</td>
-<td style="text-align: left;">434.682 ± 67.218</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Agua gravimétrica (%)</td>
-<td style="text-align: left;">20.082 ± 1.446</td>
-<td style="text-align: left;">20.327 ± 1.840</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p>Entre temporadas, la DA bajó y la compactación subió. Ninguna cobertura se separa en el espacio multivariado: las elipses del PCA se superponen.</p>
-<p><a href="outputs/figures/tf/pca_biplot.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="outputs/figures/tf/pca_biplot.png" class="img-fluid" style="width:75.0%"></a></p>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<caption>ANOVA tipo III de los modelos mixtos (datos promediados por parcela)</caption>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Variable</th>
-<th style="text-align: left;">Efecto</th>
-<th style="text-align: left;">F</th>
-<th style="text-align: left;">p</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Densidad aparente (g cm⁻³)</td>
-<td style="text-align: left;">Cobertura</td>
-<td style="text-align: left;">0.33</td>
-<td style="text-align: left;">0.721</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Densidad aparente (g cm⁻³)</td>
-<td style="text-align: left;">Temporada</td>
-<td style="text-align: left;">12.43</td>
-<td style="text-align: left;">&lt; 0,001</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Densidad aparente (g cm⁻³)</td>
-<td style="text-align: left;">Cobertura × Temporada</td>
-<td style="text-align: left;">0.27</td>
-<td style="text-align: left;">0.763</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Estabilidad de agregados</td>
-<td style="text-align: left;">Cobertura</td>
-<td style="text-align: left;">8.51</td>
-<td style="text-align: left;">0.001</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Estabilidad de agregados</td>
-<td style="text-align: left;">Temporada</td>
-<td style="text-align: left;">6.79</td>
-<td style="text-align: left;">0.014</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Estabilidad de agregados</td>
-<td style="text-align: left;">Cobertura × Temporada</td>
-<td style="text-align: left;">10.38</td>
-<td style="text-align: left;">&lt; 0,001</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Compactación 0–12 cm (psi)</td>
-<td style="text-align: left;">Cobertura</td>
-<td style="text-align: left;">0.27</td>
-<td style="text-align: left;">0.762</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Compactación 0–12 cm (psi)</td>
-<td style="text-align: left;">Temporada</td>
-<td style="text-align: left;">39.08</td>
-<td style="text-align: left;">&lt; 0,001</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Compactación 0–12 cm (psi)</td>
-<td style="text-align: left;">Cobertura × Temporada</td>
-<td style="text-align: left;">2.43</td>
-<td style="text-align: left;">0.103</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Compactación 12–24 cm (psi)</td>
-<td style="text-align: left;">Cobertura</td>
-<td style="text-align: left;">0.28</td>
-<td style="text-align: left;">0.758</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Compactación 12–24 cm (psi)</td>
-<td style="text-align: left;">Temporada</td>
-<td style="text-align: left;">7.81</td>
-<td style="text-align: left;">0.009</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Compactación 12–24 cm (psi)</td>
-<td style="text-align: left;">Cobertura × Temporada</td>
-<td style="text-align: left;">1.50</td>
-<td style="text-align: left;">0.239</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Agua gravimétrica (%)</td>
-<td style="text-align: left;">Cobertura</td>
-<td style="text-align: left;">0.72</td>
-<td style="text-align: left;">0.495</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Agua gravimétrica (%)</td>
-<td style="text-align: left;">Temporada</td>
-<td style="text-align: left;">0.55</td>
-<td style="text-align: left;">0.463</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Agua gravimétrica (%)</td>
-<td style="text-align: left;">Cobertura × Temporada</td>
-<td style="text-align: left;">3.35</td>
-<td style="text-align: left;">0.047</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p><a href="outputs/figures/tf/medias_marginales.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img src="outputs/figures/tf/medias_marginales.png" class="img-fluid" style="width:80.0%"></a></p>
+<section id="conclusiones-generales" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Conclusiones generales</h1>
 <ul>
-<li><strong>Estabilidad de agregados:</strong> fue la única variable con efecto de la cobertura. En otoño, la avena superó al barbecho y a la multiespecie (Tukey, p &lt; 0,001); en verano, las diferencias desaparecieron.</li>
-<li><strong>DA y compactación:</strong> solo hubo efecto de la temporada. La DA fue menor y la compactación mayor en verano.</li>
-<li><strong>Agua:</strong> la interacción fue marginal (p ≈ 0,05), sin diferencias entre coberturas dentro de cada temporada.</li>
-<li><strong>Supuestos:</strong> los residuos no muestran patrones sistemáticos (<code>outputs/figures/tf/residuos_modelos.png</code>).</li>
-</ul>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<caption>Modelos para el rendimiento de maíz</caption>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Modelo (variables de otoño)</th>
-<th style="text-align: left;">AIC</th>
-<th style="text-align: left;">ΔAIC</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">1: DA + AGR + AGUA + COMP_SUP + COMP_SUB</td>
-<td style="text-align: left;">328.5</td>
-<td style="text-align: left;">8.0</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">2: DA + COMP_SUP + COMP_SUB</td>
-<td style="text-align: left;">325.8</td>
-<td style="text-align: left;">5.3</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">3: COMP_SUP + COMP_SUB</td>
-<td style="text-align: left;">324.5</td>
-<td style="text-align: left;">4.0</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">4: nulo</td>
-<td style="text-align: left;">320.5</td>
-<td style="text-align: left;">0.0</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p><strong>Rendimiento.</strong> El modelo nulo es el de menor AIC. Ninguna propiedad física predice el rendimiento, y este tampoco difirió entre coberturas. <em>Nota:</em> al recalcular con la versión final de los datos, los AIC son distintos a los del informe entregado (≈ 209–216), pero el orden de los modelos y la conclusión no cambian.</p>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<caption>Análisis de sensibilidad: modelos con observaciones originales</caption>
-<colgroup>
-<col style="width: 16%">
-<col style="width: 44%">
-<col style="width: 22%">
-<col style="width: 17%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Variable</th>
-<th style="text-align: left;">Efecto</th>
-<th style="text-align: left;">p (sin promediar)</th>
-<th style="text-align: left;">Significativo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">DA</td>
-<td style="text-align: left;">Cobertura</td>
-<td style="text-align: left;">0.299</td>
-<td style="text-align: left;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">DA</td>
-<td style="text-align: left;">Temporada</td>
-<td style="text-align: left;">&lt; 0,001</td>
-<td style="text-align: left;">Sí</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">DA</td>
-<td style="text-align: left;">Cobertura × Temporada</td>
-<td style="text-align: left;">0.628</td>
-<td style="text-align: left;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">AGREGADOS</td>
-<td style="text-align: left;">Cobertura</td>
-<td style="text-align: left;">0.001</td>
-<td style="text-align: left;">Sí</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">AGREGADOS</td>
-<td style="text-align: left;">Temporada</td>
-<td style="text-align: left;">0.001</td>
-<td style="text-align: left;">Sí</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">AGREGADOS</td>
-<td style="text-align: left;">Cobertura × Temporada</td>
-<td style="text-align: left;">&lt; 0,001</td>
-<td style="text-align: left;">Sí</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">AGUA</td>
-<td style="text-align: left;">Cobertura</td>
-<td style="text-align: left;">0.502</td>
-<td style="text-align: left;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">AGUA</td>
-<td style="text-align: left;">Temporada</td>
-<td style="text-align: left;">0.456</td>
-<td style="text-align: left;">No</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">AGUA</td>
-<td style="text-align: left;">Cobertura × Temporada</td>
-<td style="text-align: left;">0.049</td>
-<td style="text-align: left;">Sí</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">COMPACTACION</td>
-<td style="text-align: left;">Cobertura</td>
-<td style="text-align: left;">0.642</td>
-<td style="text-align: left;">No</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">COMPACTACION</td>
-<td style="text-align: left;">Temporada</td>
-<td style="text-align: left;">&lt; 0,001</td>
-<td style="text-align: left;">Sí</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">COMPACTACION</td>
-<td style="text-align: left;">Profundidad</td>
-<td style="text-align: left;">&lt; 0,001</td>
-<td style="text-align: left;">Sí</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">COMPACTACION</td>
-<td style="text-align: left;">Cobertura × Temporada</td>
-<td style="text-align: left;">0.001</td>
-<td style="text-align: left;">Sí</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">COMPACTACION</td>
-<td style="text-align: left;">Cobertura × Profundidad</td>
-<td style="text-align: left;">0.960</td>
-<td style="text-align: left;">No</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">COMPACTACION</td>
-<td style="text-align: left;">Temporada × Profundidad</td>
-<td style="text-align: left;">&lt; 0,001</td>
-<td style="text-align: left;">Sí</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">COMPACTACION</td>
-<td style="text-align: left;">Cobertura × Temporada × Profundidad</td>
-<td style="text-align: left;">0.927</td>
-<td style="text-align: left;">No</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p><strong>Sensibilidad.</strong> Con las observaciones originales, las conclusiones sobre DA, agregados y agua se mantienen. En compactación, conservar las 8 profundidades agrega efectos de la profundidad y de la temporada × profundidad. La cobertura sigue sin efecto propio, aunque aparece una interacción cobertura × temporada. Promediar por parcela no cambió las conclusiones principales.</p>
-</section>
-<section id="conclusiones" class="level2" data-number="7.5">
-<h2 data-number="7.5" class="anchored" data-anchor-id="conclusiones"><span class="header-section-number">7.5</span> Conclusiones</h2>
-<ol type="1">
-<li>La <strong>estabilidad de agregados</strong> fue la propiedad más sensible a los CC: la avena la mejoró en otoño.</li>
-<li>La <strong>DA</strong> y la <strong>compactación</strong> dependieron sobre todo de la temporada, no de la cobertura.</li>
-<li>En una sola temporada, <strong>ninguna propiedad física explicó el rendimiento</strong> del maíz.</li>
-<li>Los resultados se mantienen con datos sin promediar. Los beneficios físicos de los CC probablemente requieren varios ciclos para expresarse <span class="citation" data-cites="vaneerd2023 qin2021">(<a href="#ref-vaneerd2023" role="doc-biblioref">Van Eerd et&nbsp;al. 2023</a>; <a href="#ref-qin2021" role="doc-biblioref">Qin et&nbsp;al. 2021</a>)</span>.</li>
-</ol>
-</section>
-</section>
-<section id="conclusiones-generales" class="level1" data-number="8">
-<h1 data-number="8"><span class="header-section-number">8</span> Conclusiones generales</h1>
-<ul>
-<li><strong>Validar es parte del modelo.</strong> En el Lab 1, un R² de 0,74 convivía con supuestos incumplidos. En el Lab 3, una accuracy de 88 % ocultaba una sensibilidad baja.</li>
-<li><strong>La estructura de los datos manda.</strong> La jerarquía (Lab 2) y las medidas repetidas (trabajo final) se modelan con efectos aleatorios. Ignorarlas infla la significancia.</li>
-<li><strong>Interpretabilidad vs.&nbsp;predicción</strong> <span class="citation" data-cites="breiman2001cultures">(<a href="#ref-breiman2001cultures" role="doc-biblioref">Breiman 2001b</a>)</span>. Cuando el desempeño es similar (Lab 4), conviene el modelo que se puede explicar.</li>
-<li><strong>La consistencia entre métodos da confianza.</strong> Así ocurrió con Ward y K-means más Random Forest (Lab 5), y con los datos promediados frente a los no promediados (trabajo final).</li>
+<li>Validar es parte del modelo. En el Lab 1, un R² de 0,74 convivía con supuestos incumplidos, y en el Lab 3 una accuracy de 88 % ocultaba una sensibilidad baja.</li>
+<li>La estructura de los datos manda. La jerarquía (Lab 2) y las medidas repetidas (trabajo final) se modelan con efectos aleatorios, ya que ignorarlas infla la significancia.</li>
+<li>Interpretabilidad frente a predicción <span class="citation" data-cites="breiman2001cultures">(<a href="#ref-breiman2001cultures" role="doc-biblioref">Breiman 2001</a>)</span>. Cuando el desempeño es similar (Lab 4), conviene el modelo que se puede explicar.</li>
+<li>La consistencia entre métodos da confianza. Así ocurrió con Ward, K-means y Random Forest (Lab 5), y con los datos promediados frente a los no promediados (trabajo final).</li>
 </ul>
 </section>
-<section id="repro" class="level1" data-number="9">
-<h1 data-number="9"><span class="header-section-number">9</span> Reproducibilidad</h1>
-<p>Todo el análisis está hecho en R <span class="citation" data-cites="rcore2026">(<a href="#ref-rcore2026" role="doc-biblioref">R Core Team 2026</a>)</span>, con las versiones de paquetes fijadas en <code>renv</code>:</p>
+<section id="repro" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Reproducibilidad</h1>
+<p>Todo el análisis está hecho en R <span class="citation" data-cites="rcore2026">(<a href="#ref-rcore2026" role="doc-biblioref">R Core Team 2026</a>)</span>, con las versiones de los paquetes fijadas en <code>renv</code>.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>renv<span class="sc">::</span><span class="fu">restore</span>()                  <span class="co"># instala las versiones de renv.lock</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/99_ejecutar_todo.R"</span>)   <span class="co"># corre los scripts y regenera outputs/</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>quarto<span class="sc">::</span><span class="fu">quarto_render</span>()          <span class="co"># regenera este documento en docs/</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Los datos de los cinco laboratorios están en <code>data/raw/</code>. Los del trabajo final no se publican (pertenecen al ensayo de la Fundación AgroUC); sus resultados quedan en <code>outputs/</code>. El archivo original del Lab 5 no se conservó; <code>vinos.xlsx</code> se recuperó del ambiente de R guardado en el semestre (las mismas 178 muestras × 13 variables) y reproduce los resultados del informe.</p>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>quarto<span class="sc">::</span><span class="fu">quarto_render</span>()          <span class="co"># regenera este sitio en docs/</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Los datos de los cinco laboratorios están en <code>data/raw/</code>. Los del trabajo final no se publican, pues pertenecen al ensayo de la Fundación AgroUC, y sus resultados quedan en <code>outputs/</code>. El archivo original del Lab 5 no se conservó, así que <code>vinos.xlsx</code> se recuperó del ambiente de R guardado en el semestre (las mismas 178 muestras y 13 variables) y reproduce los resultados del informe.</p>
 </section>
-<section id="declaración-de-uso-de-inteligencia-artificial" class="level1" data-number="10">
-<h1 data-number="10"><span class="header-section-number">10</span> Declaración de uso de inteligencia artificial</h1>
-<p>Usé Claude (Anthropic) para reorganizar este repositorio en diciembre de 2026. Con él unifiqué los scripts del semestre (rutas relativas, <code>renv</code>, eliminación de código duplicado), reconstruí el script del Lab 1 a partir de las salidas del informe, verifiqué que los cinco labs y el trabajo final reprodujeran los resultados entregados y redacté este documento y el README a partir de mis informes. Los análisis, las decisiones metodológicas y las interpretaciones son los de los informes originales, hechos por mí (y con Tomás Guajardo R. en el trabajo final). Revisé el contenido final.</p>
+<section id="declaración-de-uso-de-inteligencia-artificial" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Declaración de uso de inteligencia artificial</h1>
+<p>Usé Claude (Anthropic) para reorganizar este repositorio en diciembre de 2026. Con él unifiqué los scripts del semestre (rutas relativas, <code>renv</code> y eliminación de código duplicado), reconstruí el script del Lab 1 a partir de las salidas del informe, verifiqué que los cinco laboratorios y el trabajo final reprodujeran los resultados entregados y redacté este sitio y el README a partir de mis informes. Los análisis, las decisiones metodológicas y las interpretaciones son los de los informes originales, hechos por mí (y con Tomás Guajardo R. en el trabajo final). Revisé el contenido final.</p>
 </section>
-<section id="créditos" class="level1" data-number="11">
-<h1 data-number="11"><span class="header-section-number">11</span> Créditos</h1>
+<section id="créditos" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Créditos</h1>
 <ul>
-<li>Curso: Prof.&nbsp;Horacio Gilabert y David Morales, AGP3138, PUC Chile.</li>
-<li>Trabajo final: coautoría con Tomás Guajardo Rodríguez. Datos del ensayo de cultivos de cobertura de la Estación Experimental de Pirque (Fundación AgroUC).</li>
-<li>Figuras: © Mariana dos Santos Moreno (@runaweay). Si las usas, cita la fuente.</li>
+<li>Curso AGP3138 de la PUC Chile, impartido por el Prof.&nbsp;Horacio Gilabert y David Morales.</li>
+<li>Trabajo final en coautoría con Tomás Guajardo Rodríguez, con datos del ensayo de cultivos de cobertura de la Estación Experimental de Pirque (Fundación AgroUC).</li>
+<li>Figuras de Mariana dos Santos Moreno (@runaweay). Si las usas, cita la fuente.</li>
 </ul>
 </section>
-<section id="referencias" class="level1" data-number="12">
-<h1 data-number="12"><span class="header-section-number">12</span> Referencias</h1>
+<section id="referencias" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Referencias</h1>
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-aeberhard1991" class="csl-entry" role="listitem">
 Aeberhard, Stefan, y M. Forina. 1991. <span>«Wine [Dataset]»</span>. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5PC7J">https://doi.org/10.24432/C5PC7J</a>.
 </div>
-<div id="ref-bates2015" class="csl-entry" role="listitem">
-Bates, Douglas, Martin Mächler, Ben Bolker, y Steve Walker. 2015. <span>«Fitting Linear Mixed-Effects Models Using lme4»</span>. <em>Journal of Statistical Software</em> 67 (1): 1-48. <a href="https://doi.org/10.18637/jss.v067.i01">https://doi.org/10.18637/jss.v067.i01</a>.
-</div>
-<div id="ref-breiman2001rf" class="csl-entry" role="listitem">
-Breiman, Leo. 2001a. <span>«Random Forests»</span>. <em>Machine Learning</em> 45: 5-32. <a href="https://doi.org/10.1023/A:1010933404324">https://doi.org/10.1023/A:1010933404324</a>.
-</div>
 <div id="ref-breiman2001cultures" class="csl-entry" role="listitem">
-———. 2001b. <span>«Statistical Modeling: The Two Cultures»</span>. <em>Statistical Science</em> 16 (3): 199-231. <a href="https://doi.org/10.1214/ss/1009213726">https://doi.org/10.1214/ss/1009213726</a>.
-</div>
-<div id="ref-castiglioni2016" class="csl-entry" role="listitem">
-Castiglioni, M., R. Navarro Padilla, M. Eiza, R. Romaniuk, M. Beltran, y F. Mousegne. 2016. <span>«Respuesta en el corto plazo de algunas propiedades f<span>í</span>sicas a la introducci<span>ó</span>n de cultivos de cobertura»</span>. <em>Ciencia del Suelo</em> 34 (2).
-</div>
-<div id="ref-dunn2018" class="csl-entry" role="listitem">
-Dunn, Peter K., y Gordon K. Smyth. 2018. <em>Generalized Linear Models With Examples in R</em>. Springer.
+Breiman, Leo. 2001. <span>«Statistical Modeling: The Two Cultures»</span>. <em>Statistical Science</em> 16 (3): 199-231. <a href="https://doi.org/10.1214/ss/1009213726">https://doi.org/10.1214/ss/1009213726</a>.
 </div>
 <div id="ref-harrison1978" class="csl-entry" role="listitem">
 Harrison, David, y Daniel L. Rubinfeld. 1978. <span>«Hedonic housing prices and the demand for clean air»</span>. <em>Journal of Environmental Economics and Management</em> 5 (1): 81-102.
 </div>
-<div id="ref-hartigan1979" class="csl-entry" role="listitem">
-Hartigan, J. A., y M. A. Wong. 1979. <span>«Algorithm AS 136: A K-means clustering algorithm»</span>. <em>Journal of the Royal Statistical Society: Series C (Applied Statistics)</em> 28 (1): 100-108. <a href="https://doi.org/10.2307/2346830">https://doi.org/10.2307/2346830</a>.
-</div>
-<div id="ref-james2013" class="csl-entry" role="listitem">
-James, Gareth, Daniela Witten, Trevor Hastie, y Robert Tibshirani. 2013. <em>An Introduction to Statistical Learning</em>. Springer.
-</div>
-<div id="ref-kuhn2008" class="csl-entry" role="listitem">
-Kuhn, Max. 2008. <span>«Building Predictive Models in R Using the caret Package»</span>. <em>Journal of Statistical Software</em> 28 (5): 1-26. <a href="https://doi.org/10.18637/jss.v028.i05">https://doi.org/10.18637/jss.v028.i05</a>.
-</div>
-<div id="ref-kutner2005" class="csl-entry" role="listitem">
-Kutner, Michael H., Christopher J. Nachtsheim, John Neter, y William Li. 2005. <em>Applied Linear Statistical Models</em>. 5.ª ed. McGraw-Hill.
-</div>
-<div id="ref-kuznetsova2017" class="csl-entry" role="listitem">
-Kuznetsova, Alexandra, Per B. Brockhoff, y Rune H. B. Christensen. 2017. <span>«lmerTest Package: Tests in Linear Mixed Effects Models»</span>. <em>Journal of Statistical Software</em> 82 (13): 1-26. <a href="https://doi.org/10.18637/jss.v082.i13">https://doi.org/10.18637/jss.v082.i13</a>.
-</div>
-<div id="ref-lapenta2022" class="csl-entry" role="listitem">
-Lapenta, Cristian. 2022. <span>«Wine dataset (sklearn) machine learning project»</span>. Kaggle notebook. <a href="https://www.kaggle.com/code/cristianlapenta/wine-dataset-sklearn-machine-learning-project">https://www.kaggle.com/code/cristianlapenta/wine-dataset-sklearn-machine-learning-project</a>.
-</div>
-<div id="ref-le2008" class="csl-entry" role="listitem">
-Lê, Sébastien, Julie Josse, y François Husson. 2008. <span>«FactoMineR: An R Package for Multivariate Analysis»</span>. <em>Journal of Statistical Software</em> 25 (1): 1-18. <a href="https://doi.org/10.18637/jss.v025.i01">https://doi.org/10.18637/jss.v025.i01</a>.
-</div>
-<div id="ref-liaw2002" class="csl-entry" role="listitem">
-Liaw, Andy, y Matthew Wiener. 2002. <span>«Classification and Regression by randomForest»</span>. <em>R News</em> 2 (3): 18-22.
-</div>
-<div id="ref-murtagh2014" class="csl-entry" role="listitem">
-Murtagh, Fionn, y Pierre Legendre. 2014. <span>«Ward’s hierarchical agglomerative clustering method: which algorithms implement Ward’s criterion?»</span> <em>Journal of Classification</em> 31 (3): 274-95. <a href="https://doi.org/10.1007/s00357-014-9161-z">https://doi.org/10.1007/s00357-014-9161-z</a>.
-</div>
-<div id="ref-ohara2010" class="csl-entry" role="listitem">
-O’Hara, Robert B., y D. Johan Kotze. 2010. <span>«Do not log-transform count data»</span>. <em>Methods in Ecology and Evolution</em> 1 (2): 118-22.
-</div>
-<div id="ref-qin2021" class="csl-entry" role="listitem">
-Qin, Ziqi, Kaiyu Guan, Wang Zhou, Bin Peng, María B. Villamil, et&nbsp;al. 2021. <span>«Assessing the impacts of cover crops on maize and soybean yield in the U.S. Midwestern agroecosystems»</span>. <em>Field Crops Research</em> 273: 108264. <a href="https://doi.org/10.1016/j.fcr.2021.108264">https://doi.org/10.1016/j.fcr.2021.108264</a>.
-</div>
 <div id="ref-rcore2026" class="csl-entry" role="listitem">
 R Core Team. 2026. <em>R: A Language and Environment for Statistical Computing</em>. Vienna, Austria: R Foundation for Statistical Computing. <a href="https://www.R-project.org/">https://www.R-project.org/</a>.
 </div>
-<div id="ref-robin2011" class="csl-entry" role="listitem">
-Robin, Xavier, Natacha Turck, Alexandre Hainard, Natalia Tiberti, Frédérique Lisacek, Jean-Charles Sanchez, y Markus Müller. 2011. <span>«pROC: an open-source package for R and S+ to analyze and compare ROC curves»</span>. <em>BMC Bioinformatics</em> 12: 77. <a href="https://doi.org/10.1186/1471-2105-12-77">https://doi.org/10.1186/1471-2105-12-77</a>.
-</div>
 <div id="ref-smith1988" class="csl-entry" role="listitem">
 Smith, J. W., J. E. Everhart, W. C. Dickson, W. C. Knowler, y R. S. Johannes. 1988. <span>«Using the ADAP learning algorithm to forecast the onset of diabetes mellitus»</span>. En <em>Proceedings of the Annual Symposium on Computer Application in Medical Care</em>, 261-65.
-</div>
-<div id="ref-vaneerd2023" class="csl-entry" role="listitem">
-Van Eerd, Laura L., Inderjot Chahal, Yi Peng, y Jaclyn C. Awrey. 2023. <span>«Influence of cover crops at the four spheres: A review of ecosystem services, potential barriers, and future directions for North America»</span>. <em>Science of The Total Environment</em> 858: 159990. <a href="https://doi.org/10.1016/j.scitotenv.2022.159990">https://doi.org/10.1016/j.scitotenv.2022.159990</a>.
-</div>
-<div id="ref-wolschick2018" class="csl-entry" role="listitem">
-Wolschick, N. H., F. T. Barbosa, I. Bertol, B. Bagio, y K. F. Santos. 2018. <span>«Plantas de cobertura do solo e seus efeitos sobre atributos f<span>í</span>sicos do solo e produtividade do milho e soja»</span>. <em>Scientia Agraria Paranaensis</em> 17 (3): 272-81.
 </div>
 </div>
 
@@ -1362,38 +759,19 @@ Wolschick, N. H., F. T. Barbosa, I. Bertol, B. Bagio, y K. F. Santos. 2018. <spa
   });
   </script>
 </div> <!-- /content -->
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/runaweay/statistics_1st-semester/blob/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Ver el código</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
-(function() {
-  let previousOnload = window.onload;
-  window.onload = () => {
-    if (previousOnload) {
-      previousOnload();
-    }
-    lightboxQuarto.on('slide_before_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      const href = trigger.getAttribute('href');
-      if (href !== null) {
-        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
-        if (imgEl !== null) {
-          const srcAttr = imgEl.getAttribute("src");
-          if (srcAttr && srcAttr.startsWith("data:")) {
-            slideConfig.href = srcAttr;
-          }
-        }
-      } 
-    });
-  
-    lightboxQuarto.on('slide_after_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(slideNode);
-      }
-    });
-  
-  };
-  
-})();
-          </script>
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Mariana dos Santos Moreno (@runaweay) - PUC Chile, 2026</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/runaweay/statistics_1st-semester/blob/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Ver el código</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
 
 
 

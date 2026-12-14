@@ -1,0 +1,2 @@
+/* Número de sección seguido de punto: "1. Contexto" */
+.header-section-number::after { content: "."; }

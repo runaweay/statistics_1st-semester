@@ -1,0 +1,41 @@
+---
+title: "Lab 4 - Clasificación supervisada"
+---
+
+```{r}
+#| include: false
+source(here::here("R", "quarto_helpers.R"))
+```
+
+# Contexto
+
+Se compararon una regresión logística y un Random Forest para clasificar mujeres con y sin diabetes (65 % y 35 % de la muestra, respectivamente).
+
+# Método
+
+Los datos se dividieron en una partición 70/30 estratificada con `caret` [@kuhn2008]. Se ajustaron una regresión logística (VIF < 2) y un Random Forest con 500 árboles [@breiman2001rf; @liaw2002], y se compararon en la muestra de prueba por accuracy, sensibilidad, especificidad y AUC [@robin2011]. Por indicación del lab, los ceros fisiológicos se mantuvieron sin imputar. El código está en `R/04_lab4_clasificacion.R`.
+
+# Resultados
+
+```{r}
+tab("lab04_comparacion_modelos") |> mutate(across(-modelo, ~ f2(.x, 3))) |>
+  kable(col.names = c("Modelo", "Accuracy", "Sensibilidad", "Especificidad", "AUC"),
+        caption = "Desempeño en la muestra de prueba")
+```
+
+::: {layout-ncol=2}
+![](outputs/figures/lab04/importancia_rf.png)
+
+![](outputs/figures/lab04/curvas_roc.png)
+:::
+
+La glucosa fue el predictor principal en ambos modelos, seguida por el IMC, la edad y la función de pedigrí (OR = 3,2). El error OOB del Random Forest (23,6 %) es similar al que reportó @breiman2001rf para esta base.
+
+# Conclusión
+
+Los dos modelos tienen un desempeño casi igual. El informe reportó una accuracy de 0,776 para la logística y al recalcular da 0,770, sin cambiar la conclusión. Se prefiere la logística, visto que su AUC es levemente mayor y sus odds ratios se interpretan directamente.
+
+# Referencias
+
+::: {#refs}
+:::

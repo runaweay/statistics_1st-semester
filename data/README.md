@@ -15,4 +15,4 @@
 
 Los datos crudos no se modifican. Todo procesamiento queda en `processed/`.
 
-Los datos del trabajo final pertenecen al ensayo de la Fundación AgroUC: están en `.gitignore` y no se suben a GitHub.
+Los datos del trabajo final pertenecen al ensayo de la Fundación AgroUC, por eso están en `.gitignore` y no se suben a GitHub.
