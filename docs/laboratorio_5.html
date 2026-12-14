@@ -140,11 +140,11 @@ div.csl-indent {
     <h2 id="toc-title">En esta página</h2>
    
   <ul>
-  <li><a href="#contexto" id="toc-contexto" class="nav-link active" data-scroll-target="#contexto"><span class="header-section-number">1</span> Contexto</a></li>
-  <li><a href="#método" id="toc-método" class="nav-link" data-scroll-target="#método"><span class="header-section-number">2</span> Método</a></li>
-  <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados"><span class="header-section-number">3</span> Resultados</a></li>
-  <li><a href="#conclusión" id="toc-conclusión" class="nav-link" data-scroll-target="#conclusión"><span class="header-section-number">4</span> Conclusión</a></li>
-  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias"><span class="header-section-number">5</span> Referencias</a></li>
+  <li><a href="#contexto" id="toc-contexto" class="nav-link active" data-scroll-target="#contexto">Contexto</a></li>
+  <li><a href="#método" id="toc-método" class="nav-link" data-scroll-target="#método">Método</a></li>
+  <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados">Resultados</a></li>
+  <li><a href="#conclusión" id="toc-conclusión" class="nav-link" data-scroll-target="#conclusión">Conclusión</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">Referencias</a></li>
   </ul>
 </nav>
     </div>
@@ -204,16 +204,16 @@ Pregunta
 <li>Silhouette - índice de cohesión y separación de los grupos.</li>
 <li>FLAVON - flavonoides.</li>
 </ul>
-</div></div><section id="contexto" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Contexto</h1>
+</div></div><section id="contexto" class="level1">
+<h1>Contexto</h1>
 <p>La base Wine de la UCI <span class="citation" data-cites="aeberhard1991">(<a href="#ref-aeberhard1991" role="doc-biblioref">Aeberhard &amp; Forina, 1991</a>)</span> reúne vinos de una misma región de Italia, caracterizados por su composición química.</p>
 </section>
-<section id="método" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Método</h1>
+<section id="método" class="level1">
+<h1>Método</h1>
 <p>Las variables se estandarizaron (Z). Se aplicaron Ward.D2 con distancia euclidiana <span class="citation" data-cites="murtagh2014">(<a href="#ref-murtagh2014" role="doc-biblioref">Murtagh &amp; Legendre, 2014</a>)</span> y K-means <span class="citation" data-cites="hartigan1979">(<a href="#ref-hartigan1979" role="doc-biblioref">Hartigan &amp; Wong, 1979</a>)</span>, y el número de grupos se eligió con el método del codo y el índice de silhouette. Los grupos se visualizaron con PCA <span class="citation" data-cites="le2008">(<a href="#ref-le2008" role="doc-biblioref">Lê et&nbsp;al., 2008</a>)</span> y se validaron con un Random Forest (70/30). El flujo de trabajo se adaptó de <span class="citation" data-cites="lapenta2022">Lapenta (<a href="#ref-lapenta2022" role="doc-biblioref">2022</a>)</span> y el código está en <code>R/05_lab5_no_supervisado.R</code>.</p>
 </section>
-<section id="resultados" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Resultados</h1>
+<section id="resultados" class="level1">
+<h1>Resultados</h1>
 <p>El dendrograma separa las muestras en tres grupos (<a href="#fig-dendrograma" class="quarto-xref">Figura&nbsp;1</a>), lo mismo que indican el codo y el silhouette, cuyo máximo (0,28) ocurre con k = 3.</p>
 <div id="fig-dendrograma" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dendrograma con tres grandes ramas, cada una encerrada en un rectángulo de color.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -248,12 +248,12 @@ Figura&nbsp;3. Importancia de las variables químicas en el Random Forest. Elabo
 </figure>
 </div>
 </section>
-<section id="conclusión" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> Conclusión</h1>
+<section id="conclusión" class="level1">
+<h1>Conclusión</h1>
 <p>La estructura de tres grupos es robusta, puesto que no depende del algoritmo y un modelo supervisado la reproduce.</p>
 </section>
-<section id="referencias" class="level1" data-number="5">
-<h1 data-number="5"><span class="header-section-number">5</span> Referencias</h1>
+<section id="referencias" class="level1">
+<h1>Referencias</h1>
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-aeberhard1991" class="csl-entry" role="listitem">
 Aeberhard, S., &amp; Forina, M. (1991). <em>Wine [Dataset]</em>. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5PC7J">https://doi.org/10.24432/C5PC7J</a>

@@ -172,13 +172,13 @@ div.csl-indent {
     <h2 id="toc-title">En esta página</h2>
    
   <ul>
-  <li><a href="#resumen-del-curso" id="toc-resumen-del-curso" class="nav-link active" data-scroll-target="#resumen-del-curso"><span class="header-section-number">1</span> Resumen del curso</a></li>
-  <li><a href="#origen-de-los-datos" id="toc-origen-de-los-datos" class="nav-link" data-scroll-target="#origen-de-los-datos"><span class="header-section-number">2</span> Origen de los datos</a></li>
-  <li><a href="#conclusiones-generales" id="toc-conclusiones-generales" class="nav-link" data-scroll-target="#conclusiones-generales"><span class="header-section-number">3</span> Conclusiones generales</a></li>
-  <li><a href="#reproducibilidad" id="toc-reproducibilidad" class="nav-link" data-scroll-target="#reproducibilidad"><span class="header-section-number">4</span> Reproducibilidad</a></li>
-  <li><a href="#declaración-de-uso-de-inteligencia-artificial" id="toc-declaración-de-uso-de-inteligencia-artificial" class="nav-link" data-scroll-target="#declaración-de-uso-de-inteligencia-artificial"><span class="header-section-number">5</span> Declaración de uso de inteligencia artificial</a></li>
-  <li><a href="#créditos" id="toc-créditos" class="nav-link" data-scroll-target="#créditos"><span class="header-section-number">6</span> Créditos</a></li>
-  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias"><span class="header-section-number">7</span> Referencias</a></li>
+  <li><a href="#resumen-del-curso" id="toc-resumen-del-curso" class="nav-link active" data-scroll-target="#resumen-del-curso">Resumen del curso</a></li>
+  <li><a href="#origen-de-los-datos" id="toc-origen-de-los-datos" class="nav-link" data-scroll-target="#origen-de-los-datos">Origen de los datos</a></li>
+  <li><a href="#conclusiones-generales" id="toc-conclusiones-generales" class="nav-link" data-scroll-target="#conclusiones-generales">Conclusiones generales</a></li>
+  <li><a href="#reproducibilidad" id="toc-reproducibilidad" class="nav-link" data-scroll-target="#reproducibilidad">Reproducibilidad</a></li>
+  <li><a href="#declaración-de-uso-de-inteligencia-artificial" id="toc-declaración-de-uso-de-inteligencia-artificial" class="nav-link" data-scroll-target="#declaración-de-uso-de-inteligencia-artificial">Declaración de uso de inteligencia artificial</a></li>
+  <li><a href="#créditos" id="toc-créditos" class="nav-link" data-scroll-target="#créditos">Créditos</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">Referencias</a></li>
   </ul>
 </nav>
     </div>
@@ -253,8 +253,8 @@ Datos del trabajo final
 <li>GLM - modelo lineal generalizado.</li>
 <li>PCA - análisis de componentes principales.</li>
 </ul>
-</div></div><section id="resumen-del-curso" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Resumen del curso</h1>
+</div></div><section id="resumen-del-curso" class="level1">
+<h1>Resumen del curso</h1>
 <table class="table-striped caption-top table">
 <thead>
 <tr class="header">
@@ -304,8 +304,8 @@ Datos del trabajo final
 </tbody>
 </table>
 </section>
-<section id="origen-de-los-datos" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Origen de los datos</h1>
+<section id="origen-de-los-datos" class="level1">
+<h1>Origen de los datos</h1>
 <p>Ningún conjunto de datos es simulado. Los laboratorios usan bases reales entregadas por el curso, mientras que el trabajo final usa mediciones de terreno.</p>
 <ul>
 <li>Laboratorio 1, con la base Boston Housing <span class="citation" data-cites="harrison1978">(<a href="#ref-harrison1978" role="doc-biblioref">Harrison &amp; Rubinfeld, 1978</a>)</span>.</li>
@@ -317,8 +317,8 @@ Datos del trabajo final
 </ul>
 <p>Los datos crudos (<code>data/raw/</code>) están separados de los procesados (<code>data/processed/</code>). Las figuras se regeneran con los scripts, salvo la interacción del Laboratorio 1, que viene del informe entregado (<code>reports/</code>).</p>
 </section>
-<section id="conclusiones-generales" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Conclusiones generales</h1>
+<section id="conclusiones-generales" class="level1">
+<h1>Conclusiones generales</h1>
 <ul>
 <li>Validar es parte del modelo. En el Laboratorio 1, un R² de 0,74 convivía con supuestos incumplidos, y en el Laboratorio 3 una accuracy de 88 % ocultaba una sensibilidad baja.</li>
 <li>La estructura de los datos manda. La jerarquía (Laboratorio 2) y las medidas repetidas (trabajo final) se modelan con efectos aleatorios, ya que ignorarlas infla la significancia.</li>
@@ -326,28 +326,28 @@ Datos del trabajo final
 <li>La consistencia entre métodos da confianza. Así ocurrió con Ward, K-means y Random Forest (Laboratorio 5), y con los datos promediados frente a los no promediados (trabajo final).</li>
 </ul>
 </section>
-<section id="reproducibilidad" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> Reproducibilidad</h1>
+<section id="reproducibilidad" class="level1">
+<h1>Reproducibilidad</h1>
 <p>Todo el análisis está hecho en R <span class="citation" data-cites="rcore2026">(<a href="#ref-rcore2026" role="doc-biblioref">R Core Team, 2026</a>)</span>, con las versiones de los paquetes fijadas en <code>renv</code>.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>renv<span class="sc">::</span><span class="fu">restore</span>()                  <span class="co"># instala las versiones de renv.lock</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/99_ejecutar_todo.R"</span>)   <span class="co"># corre los scripts y regenera outputs/</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>quarto<span class="sc">::</span><span class="fu">quarto_render</span>()          <span class="co"># regenera este sitio en docs/</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Los datos de los cinco laboratorios están en <code>data/raw/</code>. El archivo original del Laboratorio 5 no se conservó, así que <code>vinos.xlsx</code> se recuperó del ambiente de R guardado en el semestre (las mismas 178 muestras y 13 variables) y reproduce los resultados del informe.</p>
 </section>
-<section id="declaración-de-uso-de-inteligencia-artificial" class="level1" data-number="5">
-<h1 data-number="5"><span class="header-section-number">5</span> Declaración de uso de inteligencia artificial</h1>
+<section id="declaración-de-uso-de-inteligencia-artificial" class="level1">
+<h1>Declaración de uso de inteligencia artificial</h1>
 <p>Usé Claude (Anthropic) para reorganizar este repositorio en diciembre de 2026. Con él unifiqué los scripts del semestre (rutas relativas, <code>renv</code> y eliminación de código duplicado), reconstruí el script del Laboratorio 1 a partir de las salidas del informe, verifiqué que los cinco laboratorios y el trabajo final reprodujeran los resultados entregados y redacté este sitio y el README a partir de mis informes. Los análisis, las decisiones metodológicas y las interpretaciones son los de los informes originales, hechos por mí (y con Tomás Guajardo R. en el trabajo final). Revisé el contenido final.</p>
 </section>
-<section id="créditos" class="level1" data-number="6">
-<h1 data-number="6"><span class="header-section-number">6</span> Créditos</h1>
+<section id="créditos" class="level1">
+<h1>Créditos</h1>
 <ul>
 <li>Curso AGP3138 de la PUC Chile, impartido por el Prof.&nbsp;Horacio Gilabert y David Morales.</li>
 <li>Trabajo final en coautoría con Tomás Guajardo Rodríguez, con datos del ensayo de cultivos de cobertura de la Estación Experimental de Pirque (Fundación AgroUC).</li>
 <li>Figuras de Mariana dos Santos Moreno (@runaweay). Si las usas, cita la fuente.</li>
 </ul>
 </section>
-<section id="referencias" class="level1" data-number="7">
-<h1 data-number="7"><span class="header-section-number">7</span> Referencias</h1>
+<section id="referencias" class="level1">
+<h1>Referencias</h1>
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-aeberhard1991" class="csl-entry" role="listitem">
 Aeberhard, S., &amp; Forina, M. (1991). <em>Wine [Dataset]</em>. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5PC7J">https://doi.org/10.24432/C5PC7J</a>

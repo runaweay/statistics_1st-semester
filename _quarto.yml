@@ -49,7 +49,7 @@ format:
     lang: es
     css: assets/styles.css
     toc: true
-    number-sections: true
+    number-sections: false
     lightbox: true
     code-fold: true
     code-summary: "Ver código"

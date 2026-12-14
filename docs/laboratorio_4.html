@@ -175,11 +175,11 @@ div.csl-indent {
     <h2 id="toc-title">En esta página</h2>
    
   <ul>
-  <li><a href="#contexto" id="toc-contexto" class="nav-link active" data-scroll-target="#contexto"><span class="header-section-number">1</span> Contexto</a></li>
-  <li><a href="#método" id="toc-método" class="nav-link" data-scroll-target="#método"><span class="header-section-number">2</span> Método</a></li>
-  <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados"><span class="header-section-number">3</span> Resultados</a></li>
-  <li><a href="#conclusión" id="toc-conclusión" class="nav-link" data-scroll-target="#conclusión"><span class="header-section-number">4</span> Conclusión</a></li>
-  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias"><span class="header-section-number">5</span> Referencias</a></li>
+  <li><a href="#contexto" id="toc-contexto" class="nav-link active" data-scroll-target="#contexto">Contexto</a></li>
+  <li><a href="#método" id="toc-método" class="nav-link" data-scroll-target="#método">Método</a></li>
+  <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados">Resultados</a></li>
+  <li><a href="#conclusión" id="toc-conclusión" class="nav-link" data-scroll-target="#conclusión">Conclusión</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">Referencias</a></li>
   </ul>
 </nav>
     </div>
@@ -239,16 +239,16 @@ Pregunta
 <li>DBF - función de pedigrí de diabetes.</li>
 <li>OOB - error <em>out-of-bag</em>.</li>
 </ul>
-</div></div><section id="contexto" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Contexto</h1>
+</div></div><section id="contexto" class="level1">
+<h1>Contexto</h1>
 <p>La base tiene 768 mujeres Pima de Arizona <span class="citation" data-cites="smith1988">(<a href="#ref-smith1988" role="doc-biblioref">Smith et&nbsp;al., 1988</a>)</span>, 65 % sin diabetes y 35 % con diabetes.</p>
 </section>
-<section id="método" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Método</h1>
+<section id="método" class="level1">
+<h1>Método</h1>
 <p>Los datos se dividieron en una partición 70/30 estratificada con <code>caret</code> <span class="citation" data-cites="kuhn2008">(<a href="#ref-kuhn2008" role="doc-biblioref">Kuhn, 2008</a>)</span>. Se ajustaron una regresión logística (VIF &lt; 2) y un Random Forest con 500 árboles <span class="citation" data-cites="breiman2001rf liaw2002">(<a href="#ref-breiman2001rf" role="doc-biblioref">Breiman, 2001</a>; <a href="#ref-liaw2002" role="doc-biblioref">Liaw &amp; Wiener, 2002</a>)</span>, y se compararon en la muestra de prueba por accuracy, sensibilidad, especificidad y AUC <span class="citation" data-cites="robin2011">(<a href="#ref-robin2011" role="doc-biblioref">Robin et&nbsp;al., 2011</a>)</span>. Por indicación del laboratorio, los ceros fisiológicos se mantuvieron sin imputar. El código está en <code>R/04_lab4_clasificacion.R</code>.</p>
 </section>
-<section id="resultados" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Resultados</h1>
+<section id="resultados" class="level1">
+<h1>Resultados</h1>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código</summary>
@@ -317,12 +317,12 @@ Figura&nbsp;2. Curvas ROC de la regresión logística y del Random Forest en la 
 </figure>
 </div>
 </section>
-<section id="conclusión" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> Conclusión</h1>
+<section id="conclusión" class="level1">
+<h1>Conclusión</h1>
 <p>Los dos modelos tienen un desempeño casi igual. El informe reportó una accuracy de 0,776 para la logística y al recalcular da 0,770, sin cambiar la conclusión. Se prefiere la logística, visto que su AUC es levemente mayor y sus odds ratios se interpretan directamente.</p>
 </section>
-<section id="referencias" class="level1" data-number="5">
-<h1 data-number="5"><span class="header-section-number">5</span> Referencias</h1>
+<section id="referencias" class="level1">
+<h1>Referencias</h1>
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-breiman2001rf" class="csl-entry" role="listitem">
 Breiman, L. (2001). Random Forests. <em>Machine Learning</em>, <em>45</em>, 5-32. <a href="https://doi.org/10.1023/A:1010933404324">https://doi.org/10.1023/A:1010933404324</a>

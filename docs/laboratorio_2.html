@@ -175,11 +175,11 @@ div.csl-indent {
     <h2 id="toc-title">En esta página</h2>
    
   <ul>
-  <li><a href="#contexto" id="toc-contexto" class="nav-link active" data-scroll-target="#contexto"><span class="header-section-number">1</span> Contexto</a></li>
-  <li><a href="#método" id="toc-método" class="nav-link" data-scroll-target="#método"><span class="header-section-number">2</span> Método</a></li>
-  <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados"><span class="header-section-number">3</span> Resultados</a></li>
-  <li><a href="#conclusión" id="toc-conclusión" class="nav-link" data-scroll-target="#conclusión"><span class="header-section-number">4</span> Conclusión</a></li>
-  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias"><span class="header-section-number">5</span> Referencias</a></li>
+  <li><a href="#contexto" id="toc-contexto" class="nav-link active" data-scroll-target="#contexto">Contexto</a></li>
+  <li><a href="#método" id="toc-método" class="nav-link" data-scroll-target="#método">Método</a></li>
+  <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados">Resultados</a></li>
+  <li><a href="#conclusión" id="toc-conclusión" class="nav-link" data-scroll-target="#conclusión">Conclusión</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">Referencias</a></li>
   </ul>
 </nav>
     </div>
@@ -239,16 +239,16 @@ Pregunta
 <li>β0 y β1 - intercepto y pendiente.</li>
 <li>REML y ML - métodos de estimación.</li>
 </ul>
-</div></div><section id="contexto" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Contexto</h1>
+</div></div><section id="contexto" class="level1">
+<h1>Contexto</h1>
 <p>La relación entre DAP y altura sirve para estimar la altura en inventarios forestales. Los árboles están anidados en parcelas y las parcelas en rodales, por lo que las observaciones no son independientes.</p>
 </section>
-<section id="método" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Método</h1>
+<section id="método" class="level1">
+<h1>Método</h1>
 <p>El modelo es log(h) = β<sub>0</sub> + β<sub>1</sub> × 1/√d, ajustado con 30 rodales de al menos 5 parcelas elegidos al azar (<code>set.seed(123)</code>). Se ajustaron 9 estructuras de efectos aleatorios con <code>lme4</code> <span class="citation" data-cites="bates2015">(<a href="#ref-bates2015" role="doc-biblioref">Bates et&nbsp;al., 2015</a>)</span> y se compararon por AIC. Como extra, se probó una correlación de simetría compuesta con <code>nlme</code>. El código está en <code>R/02_lab2_modelos_mixtos.R</code>.</p>
 </section>
-<section id="resultados" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Resultados</h1>
+<section id="resultados" class="level1">
+<h1>Resultados</h1>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código</summary>
@@ -370,12 +370,12 @@ Figura&nbsp;2. Diagnóstico de los residuos del modelo (h). Elaboración de @run
 </figure>
 </div>
 </section>
-<section id="conclusión" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> Conclusión</h1>
+<section id="conclusión" class="level1">
+<h1>Conclusión</h1>
 <p>Ignorar la jerarquía subestima la variabilidad. Los rodales difieren en la altura media y las parcelas en la forma de la relación entre DAP y altura.</p>
 </section>
-<section id="referencias" class="level1" data-number="5">
-<h1 data-number="5"><span class="header-section-number">5</span> Referencias</h1>
+<section id="referencias" class="level1">
+<h1>Referencias</h1>
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-bates2015" class="csl-entry" role="listitem">
 Bates, D., Mächler, M., Bolker, B., &amp; Walker, S. (2015). Fitting Linear Mixed-Effects Models Using lme4. <em>Journal of Statistical Software</em>, <em>67</em>(1), 1-48. <a href="https://doi.org/10.18637/jss.v067.i01">https://doi.org/10.18637/jss.v067.i01</a>

@@ -140,11 +140,11 @@ div.csl-indent {
     <h2 id="toc-title">En esta página</h2>
    
   <ul>
-  <li><a href="#contexto" id="toc-contexto" class="nav-link active" data-scroll-target="#contexto"><span class="header-section-number">1</span> Contexto</a></li>
-  <li><a href="#método" id="toc-método" class="nav-link" data-scroll-target="#método"><span class="header-section-number">2</span> Método</a></li>
-  <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados"><span class="header-section-number">3</span> Resultados</a></li>
-  <li><a href="#conclusión" id="toc-conclusión" class="nav-link" data-scroll-target="#conclusión"><span class="header-section-number">4</span> Conclusión</a></li>
-  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias"><span class="header-section-number">5</span> Referencias</a></li>
+  <li><a href="#contexto" id="toc-contexto" class="nav-link active" data-scroll-target="#contexto">Contexto</a></li>
+  <li><a href="#método" id="toc-método" class="nav-link" data-scroll-target="#método">Método</a></li>
+  <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados">Resultados</a></li>
+  <li><a href="#conclusión" id="toc-conclusión" class="nav-link" data-scroll-target="#conclusión">Conclusión</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">Referencias</a></li>
   </ul>
 </nav>
     </div>
@@ -205,16 +205,16 @@ Pregunta
 <li>OR - odds ratio.</li>
 <li>κ - coeficiente Kappa.</li>
 </ul>
-</div></div><section id="contexto" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Contexto</h1>
+</div></div><section id="contexto" class="level1">
+<h1>Contexto</h1>
 <p>La variable respuesta es Y1 = 1 cuando la celda tiene árboles infectados. El conteo de infectados (MPB) tiene muchos ceros y una cola larga, por eso se modeló la presencia o ausencia <span class="citation" data-cites="ohara2010">(<a href="#ref-ohara2010" role="doc-biblioref">O’Hara &amp; Kotze, 2010</a>)</span>.</p>
 </section>
-<section id="método" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Método</h1>
+<section id="método" class="level1">
+<h1>Método</h1>
 <p>Se ajustó un GLM binomial <span class="citation" data-cites="dunn2018">(<a href="#ref-dunn2018" role="doc-biblioref">Dunn &amp; Smyth, 2018</a>)</span> con la temperatura máxima, la humedad relativa, la cobertura de pinos y BP1. La humedad se eliminó, dado que no fue significativa (p = 0,32) y su salida bajó el AIC de 6180,9 a 6179,9. La validación usó una partición 70/30. El código está en <code>R/03_lab3_glm.R</code>.</p>
 </section>
-<section id="resultados" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Resultados</h1>
+<section id="resultados" class="level1">
+<h1>Resultados</h1>
 <p>Las celdas infectadas tienen, en general, más cobertura de pinos (<a href="#fig-pinos" class="quarto-xref">Figura&nbsp;1</a>). En el modelo final, los odds ratios fueron 0,83 para la temperatura (−17 % por °C), 1,02 para la cobertura de pinos (+1,9 % por punto) y 1,23 para BP1 (+23 % por cada árbol infectado vecino). No hubo sobredispersión (0,66).</p>
 <div id="fig-pinos" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dos violines; el de celdas infectadas tiene la mediana de cobertura de pinos más alta que el de celdas no infectadas.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -238,12 +238,12 @@ Figura&nbsp;2. Curva ROC del modelo final en la muestra de prueba. Elaboración 
 </figure>
 </div>
 </section>
-<section id="conclusión" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> Conclusión</h1>
+<section id="conclusión" class="level1">
+<h1>Conclusión</h1>
 <p>La propagación espacial y la disponibilidad de hospedero dominan la infección. La accuracy alta oculta una sensibilidad baja, pues las clases están desbalanceadas. Como las celdas se miden repetidamente en el tiempo, un GLMM sería más adecuado.</p>
 </section>
-<section id="referencias" class="level1" data-number="5">
-<h1 data-number="5"><span class="header-section-number">5</span> Referencias</h1>
+<section id="referencias" class="level1">
+<h1>Referencias</h1>
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-dunn2018" class="csl-entry" role="listitem">
 Dunn, P. K., &amp; Smyth, G. K. (2018). <em>Generalized Linear Models With Examples in R</em>. Springer.
