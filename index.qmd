@@ -32,7 +32,7 @@ Las figuras y sus colores se hicieron antes de que tomara el curso Visualizació
 ## 📂 Laboratorios
 
 |   | Tema | Datos | Validación |
-|-------------------------------|-----------------|-----------------|-----------------|
+|------------------------------------------------|----------------|----------------|----------------|
 | [Laboratorio 1](laboratorio_1.qmd) | Regresión lineal múltiple | Viviendas de Boston (n = 506) | Supuestos (normalidad, homocedasticidad, autocorrelación, VIF, *outliers*) y métricas de error |
 | [Laboratorio 2](laboratorio_2.qmd) | Modelos mixtos | Inventario forestal, 30 rodales | AIC entre 9 estructuras aleatorias y residuos del modelo final |
 | [Laboratorio 3](laboratorio_3.qmd) | GLM binomial | Celdas con y sin infección fúngica | Sobredispersión; partición 70/30, matriz de confusión, κ y ROC |
