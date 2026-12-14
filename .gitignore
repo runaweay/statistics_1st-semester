@@ -17,6 +17,12 @@ index_files/
 # artículos con derechos de autor. Se queda en la copia local, no se publica.
 course_material/
 
-# Datos del ensayo de cultivos de cobertura (Fundación AgroUC): no son públicos
-data/raw/trabajo_final/
-data/processed/trabajo_final/
+# Datos del curso y del ensayo de cultivos de cobertura (Fundación AgroUC): no se publican
+data/raw/
+data/processed/
+
+# Informes entregados: no se publican
+reports/
+
+# Respaldos locales
+_to_delete/
