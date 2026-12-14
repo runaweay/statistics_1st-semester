@@ -14,7 +14,11 @@ project:
     - trabajo_final.qmd
   resources:
     - img/
-    - outputs/figures/
+    - outputs/figures/lab01/
+    - outputs/figures/lab02/
+    - outputs/figures/lab03/
+    - outputs/figures/lab04/
+    - outputs/figures/lab05/
 
 website:
   title: "Métodos Estadísticos en Recursos Naturales - AGP3138"   #título de la pestaña del navegador
