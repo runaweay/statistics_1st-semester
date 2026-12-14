@@ -13,6 +13,7 @@ project:
     - laboratorio_5.qmd
     - trabajo_final.qmd
   resources:
+    - .nojekyll
     - img/
     - outputs/figures/lab01/
     - outputs/figures/lab02/
