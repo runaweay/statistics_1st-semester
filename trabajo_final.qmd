@@ -1,0 +1,49 @@
+---
+title: "Cultivos de cobertura y propiedades físicas del suelo"
+subtitle: "Trabajo final del curso AGP3138 Métodos Estadísticos en Recursos Naturales, impartido por el Prof. Horacio Gilabert"
+author:
+  - name: Mariana dos Santos Moreno
+    url: https://github.com/runaweay
+    affiliation: Doctorado en Ciencias de la Agricultura y la Naturaleza, PUC Chile
+  - name: Tomás Guajardo Rodríguez
+date: last-modified
+---
+
+## 📈 Contexto
+
+Los cultivos de cobertura (CC) pueden mejorar la estructura del suelo, aunque su efecto en el corto plazo varía [@castiglioni2016; @wolschick2018; @vaneerd2023].
+
+::: callout-warning
+## Datos del trabajo final
+
+Los datos pertenecen a un proyecto de investigación y se usaron solo con fines académicos en el curso. No se publican, y esta página resume solo las conclusiones generales del trabajo.
+:::
+
+::: callout-note
+## 🙋🏻 Pregunta
+
+Cómo afectan los cultivos de cobertura a las propiedades físicas del suelo, y se relacionan esas propiedades con el rendimiento del cultivo siguiente?
+:::
+
+::: column-margin
+**Glosario**
+
+- **CC** - cultivo de cobertura.
+- **Modelo mixto** - modelo que considera las mediciones repetidas en una misma unidad.
+:::
+
+## 🧪 Metodología
+
+Se compararon cultivos de cobertura con un barbecho en dos temporadas, con modelos lineales mixtos que consideran las mediciones repetidas en cada parcela [@kuznetsova2017], y la robustez de los resultados se revisó con un análisis de sensibilidad.
+
+## 📝 Conclusiones
+
+- La estabilidad de agregados fue la propiedad más sensible a los CC.
+- Las demás propiedades físicas dependieron sobre todo de la temporada.
+- En una sola temporada, ninguna propiedad física explicó el rendimiento.
+- Los beneficios físicos de los CC probablemente requieren varios ciclos para expresarse [@vaneerd2023; @qin2021].
+
+## 📚 Referencias
+
+::: {#refs}
+:::
