@@ -17,22 +17,22 @@ project:
     - outputs/figures/
 
 website:
-  title: "Métodos Estadísticos en Recursos Naturales"   #título de la pestaña del navegador
+  title: "Métodos Estadísticos en Recursos Naturales - AGP3138"   #título de la pestaña del navegador
   search: false
   navbar:
     background: light
     left:
       - text: "Inicio"
         href: index.qmd
-      - text: "Laboratorio 1"
+      - text: "Lab 1 - Regresión lineal"
         href: laboratorio_1.qmd
-      - text: "Laboratorio 2"
+      - text: "Lab 2 - Modelos mixtos"
         href: laboratorio_2.qmd
-      - text: "Laboratorio 3"
+      - text: "Lab 3 - GLM"
         href: laboratorio_3.qmd
-      - text: "Laboratorio 4"
+      - text: "Lab 4 - Clasificación"
         href: laboratorio_4.qmd
-      - text: "Laboratorio 5"
+      - text: "Lab 5 - Clustering"
         href: laboratorio_5.qmd
       - text: "Trabajo final"
         href: trabajo_final.qmd
