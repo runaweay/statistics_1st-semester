@@ -2,18 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.32">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Mariana dos Santos Moreno">
 
-<title>Laboratorio 1 - Regresión lineal múltiple – Métodos Estadísticos en Recursos Naturales</title>
+<title>Regresión lineal múltiple del precio de las viviendas de Boston – Métodos Estadísticos en Recursos Naturales - AGP3138</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -88,16 +94,16 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-3b887c14be1ff527117c6e50b7e7a3de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-7483f8627d4f1600aaea63c08191c6f4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "language": {
-    "search-no-results-text": "Sin resultados",
+    "search-no-results-text": "No se han encontrado resultados",
     "search-matching-documents-text": "documentos encontrados",
     "search-copy-link-title": "Copiar el enlace en la búsqueda",
     "search-hide-matches-text": "Ocultar resultados adicionales",
@@ -123,7 +129,7 @@ div.csl-indent {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Métodos Estadísticos en Recursos Naturales</span>
+    <span class="navbar-title">Métodos Estadísticos en Recursos Naturales - AGP3138</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -137,23 +143,23 @@ div.csl-indent {
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./laboratorio_1.html" aria-current="page"> 
-<span class="menu-text">Laboratorio 1</span></a>
+<span class="menu-text">Lab 1 - Regresión lineal</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./laboratorio_2.html"> 
-<span class="menu-text">Laboratorio 2</span></a>
+<span class="menu-text">Lab 2 - Modelos mixtos</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./laboratorio_3.html"> 
-<span class="menu-text">Laboratorio 3</span></a>
+<span class="menu-text">Lab 3 - GLM</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./laboratorio_4.html"> 
-<span class="menu-text">Laboratorio 4</span></a>
+<span class="menu-text">Lab 4 - Clasificación</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./laboratorio_5.html"> 
-<span class="menu-text">Laboratorio 5</span></a>
+<span class="menu-text">Lab 5 - Clustering</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./trabajo_final.html"> 
@@ -175,11 +181,15 @@ div.csl-indent {
     <h2 id="toc-title">En esta página</h2>
    
   <ul>
-  <li><a href="#contexto" id="toc-contexto" class="nav-link active" data-scroll-target="#contexto">Contexto</a></li>
-  <li><a href="#método" id="toc-método" class="nav-link" data-scroll-target="#método">Método</a></li>
-  <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados">Resultados</a></li>
-  <li><a href="#conclusión" id="toc-conclusión" class="nav-link" data-scroll-target="#conclusión">Conclusión</a></li>
-  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">Referencias</a></li>
+  <li><a href="#contexto" id="toc-contexto" class="nav-link active" data-scroll-target="#contexto">📈 Contexto</a></li>
+  <li><a href="#metodología" id="toc-metodología" class="nav-link" data-scroll-target="#metodología">🧪 Metodología</a></li>
+  <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados">🔢 Resultados</a>
+  <ul class="collapse">
+  <li><a href="#la-interacción-entre-habitaciones-y-estatus-explica-el-74-del-precio" id="toc-la-interacción-entre-habitaciones-y-estatus-explica-el-74-del-precio" class="nav-link" data-scroll-target="#la-interacción-entre-habitaciones-y-estatus-explica-el-74-del-precio">La interacción entre habitaciones y estatus explica el 74% del precio</a></li>
+  <li><a href="#el-modelo-ajusta-bien-pero-no-cumple-los-supuestos" id="toc-el-modelo-ajusta-bien-pero-no-cumple-los-supuestos" class="nav-link" data-scroll-target="#el-modelo-ajusta-bien-pero-no-cumple-los-supuestos">El modelo ajusta bien, pero no cumple los supuestos</a></li>
+  </ul></li>
+  <li><a href="#conclusiones" id="toc-conclusiones" class="nav-link" data-scroll-target="#conclusiones">📝 Conclusiones</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">📚 Referencias</a></li>
   </ul>
 </nav>
     </div>
@@ -188,21 +198,28 @@ div.csl-indent {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Laboratorio 1 - Regresión lineal múltiple</h1>
-<p class="subtitle lead">Métodos Estadísticos en Recursos Naturales (AGP3138)</p>
+<h1 class="title">Regresión lineal múltiple del precio de las viviendas de Boston</h1>
+<p class="subtitle lead">Laboratorio 1 del curso AGP3138 Métodos Estadísticos en Recursos Naturales</p>
 </div>
 
 
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Autor/a</div>
+  <div class="quarto-title-meta-heading">Afiliación</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author"><a href="https://github.com/runaweay">Mariana dos Santos Moreno</a> </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            Doctorado en Ciencias de la Agricultura y la Naturaleza, PUC Chile
+          </p>
+      </div>
+  </div>
 
 <div class="quarto-title-meta">
 
-    <div>
-    <div class="quarto-title-meta-heading">Autor/a</div>
-    <div class="quarto-title-meta-contents">
-             <p>Mariana dos Santos Moreno </p>
-          </div>
-  </div>
-    
+      
     <div>
     <div class="quarto-title-meta-heading">Fecha de publicación</div>
     <div class="quarto-title-meta-contents">
@@ -218,13 +235,29 @@ div.csl-indent {
 </header>
 
 
+<section id="contexto" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="contexto">📈 Contexto</h2>
+<p>La regresión lineal múltiple explica una variable a partir de varias otras, pero sus conclusiones dependen de que se cumplan los supuestos del modelo, como la normalidad y la homocedasticidad de los residuos <span class="citation" data-cites="kutner2005 james2013">(<a href="#ref-james2013" role="doc-biblioref">James et&nbsp;al., 2013</a>; <a href="#ref-kutner2005" role="doc-biblioref">Kutner et&nbsp;al., 2005</a>)</span>. Este laboratorio aplica el modelo al precio de las viviendas de Boston y revisa esos supuestos.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Datos del curso
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Los datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.</p>
+</div>
+</div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Pregunta
+<span class="screen-reader-only">Nota</span>🙋🏻 Pregunta
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -233,37 +266,39 @@ Pregunta
 </div>
 
 <div class="no-row-height column-margin column-container"><div class="">
-<p>Glosario</p>
+<p><strong>Glosario</strong></p>
 <ul>
-<li>RM - número promedio de habitaciones.</li>
-<li>LSTAT - porcentaje de población de bajo estatus.</li>
-<li>VIF - factor de inflación de la varianza.</li>
+<li><strong>RM</strong> - número promedio de habitaciones.</li>
+<li><strong>LSTAT</strong> - porcentaje de población de bajo estatus.</li>
+<li><strong>VIF</strong> - factor de inflación de la varianza.</li>
 </ul>
-</div></div><section id="contexto" class="level1">
-<h1>Contexto</h1>
-<p>La base tiene 506 viviendas y 14 variables <span class="citation" data-cites="harrison1978">(<a href="#ref-harrison1978" role="doc-biblioref">Harrison &amp; Rubinfeld, 1978</a>)</span>. En la exploración, las variables más asociadas al precio (<code>Price</code>) fueron el número de habitaciones (RM, r ≈ 0,69) y el porcentaje de población de bajo estatus (LSTAT, r ≈ −0,74).</p>
+</div></div></section>
+<section id="metodología" class="level2">
+<h2 class="anchored" data-anchor-id="metodología">🧪 Metodología</h2>
+<p><strong>Datos</strong> - la base tiene 506 viviendas y 14 variables <span class="citation" data-cites="harrison1978">(<a href="#ref-harrison1978" role="doc-biblioref">Harrison &amp; Rubinfeld, 1978</a>)</span>. En la exploración, las variables más asociadas al precio (<code>Price</code>) fueron el número de habitaciones (RM, r ≈ 0,69) y el porcentaje de población de bajo estatus (LSTAT, r ≈ -0,74).</p>
+<p><strong>Análisis</strong> - se ajustaron tres modelos, <code>lm1</code> (RM + LSTAT), <code>lm2</code> (RM + LSTAT + NOX + TAX) y <code>lm3</code> (RM × LSTAT). Se compararon por R² ajustado, AIC, BIC y ANOVA, y luego se diagnosticó el elegido <span class="citation" data-cites="kutner2005 james2013">(<a href="#ref-james2013" role="doc-biblioref">James et&nbsp;al., 2013</a>; <a href="#ref-kutner2005" role="doc-biblioref">Kutner et&nbsp;al., 2005</a>)</span>.</p>
+<p><strong>Herramientas</strong> - R <span class="citation" data-cites="rcore2026">(<a href="#ref-rcore2026" role="doc-biblioref">R Core Team, 2026</a>)</span>, con <code>R/01_lab1_regresion_lineal.R</code>.</p>
 </section>
-<section id="método" class="level1">
-<h1>Método</h1>
-<p>Se ajustaron tres modelos, <code>lm1</code> (RM + LSTAT), <code>lm2</code> (RM + LSTAT + NOX + TAX) y <code>lm3</code> (RM × LSTAT). Se compararon por R² ajustado, AIC, BIC y ANOVA, y luego se diagnosticó el elegido <span class="citation" data-cites="kutner2005 james2013">(<a href="#ref-james2013" role="doc-biblioref">James et&nbsp;al., 2013</a>; <a href="#ref-kutner2005" role="doc-biblioref">Kutner et&nbsp;al., 2005</a>)</span>. El código está en <code>R/01_lab1_regresion_lineal.R</code>.</p>
-</section>
-<section id="resultados" class="level1">
-<h1>Resultados</h1>
+<section id="resultados" class="level2">
+<h2 class="anchored" data-anchor-id="resultados">🔢 Resultados</h2>
+<section id="la-interacción-entre-habitaciones-y-estatus-explica-el-74-del-precio" class="level3">
+<h3 class="anchored" data-anchor-id="la-interacción-entre-habitaciones-y-estatus-explica-el-74-del-precio">La interacción entre habitaciones y estatus explica el 74% del precio</h3>
+<p>Comparar los tres modelos muestra si conviene que el efecto de las habitaciones dependa del estatus del barrio.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código</summary>
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tab</span>(<span class="st">"lab01_comparacion_modelos"</span>) <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tab</span>(<span class="st">"lab01_comparacion_modelos"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(r2, r2_adj), <span class="sc">~</span> <span class="fu">f2</span>(.x, <span class="dv">3</span>)), <span class="fu">across</span>(<span class="fu">c</span>(AIC, BIC), <span class="sc">~</span> <span class="fu">f2</span>(.x, <span class="dv">1</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Modelo"</span>, <span class="st">"R²"</span>, <span class="st">"R² ajustado"</span>, <span class="st">"AIC"</span>, <span class="st">"BIC"</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Modelo"</span>, <span class="st">"R²"</span>, <span class="st">"R² ajustado"</span>, <span class="st">"AIC"</span>, <span class="st">"BIC"</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div id="tbl-modelos" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-modelos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;1. Comparación de los tres modelos
+Tabla&nbsp;1. Comparación de los tres modelos.
 </figcaption>
 <div aria-describedby="tbl-modelos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<table class="cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
 <th style="text-align: left;">Modelo</th>
@@ -302,35 +337,43 @@ Tabla&nbsp;1. Comparación de los tres modelos
 </figure>
 </div>
 </div>
-<p>El modelo <code>lm3</code> explica cerca del 74 % de la variación (<a href="#tbl-modelos" class="quarto-xref">Tabla&nbsp;1</a>), con Price = −29,12 + 9,70 × RM + 2,19 × LSTAT − 0,48 × RM × LSTAT. Sumar habitaciones aumenta más el precio donde LSTAT es bajo (<a href="#fig-interaccion" class="quarto-xref">Figura&nbsp;1</a>).</p>
+<p>El modelo <code>lm3</code> explica cerca del 74% de la variación (<a href="#tbl-modelos" class="quarto-xref">Tabla&nbsp;1</a>), con Price = -29,12 + 9,70 × RM + 2,19 × LSTAT - 0,48 × RM × LSTAT. Sumar habitaciones aumenta más el precio donde LSTAT es bajo (<a href="#fig-interaccion" class="quarto-xref">Figura&nbsp;1</a>).</p>
 <div id="fig-interaccion" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tres rectas del precio en función de RM para valores bajos, medios y altos de LSTAT; la pendiente es mayor cuando LSTAT es bajo.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-interaccion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="img/informes/lab01_interaccion_rm_lstat.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;1. Efecto de la interacción entre RM y LSTAT sobre el precio, figura del informe entregado. Elaboración de @runaweay."><img src="img/informes/lab01_interaccion_rm_lstat.png" class="img-fluid figure-img" style="width:70.0%" alt="Tres rectas del precio en función de RM para valores bajos, medios y altos de LSTAT; la pendiente es mayor cuando LSTAT es bajo."></a>
+<a href="img/informes/lab01_interaccion_rm_lstat.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;1. Efecto de la interacción entre RM y LSTAT sobre el precio. Elaboración: @runaweay."><img src="img/informes/lab01_interaccion_rm_lstat.png" class="img-fluid figure-img" style="width:70.0%" alt="Tres rectas del precio en función de RM para valores bajos, medios y altos de LSTAT; la pendiente es mayor cuando LSTAT es bajo."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-interaccion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;1. Efecto de la interacción entre RM y LSTAT sobre el precio, figura del informe entregado. Elaboración de @runaweay.
+Figura&nbsp;1. Efecto de la interacción entre RM y LSTAT sobre el precio. Elaboración: @runaweay.
 </figcaption>
 </figure>
 </div>
-<p>La validación muestra que los residuos no son normales (Shapiro-Wilk, p &lt; 0,001), son heterocedásticos (ncvTest, p &lt; 0,01) y están autocorrelacionados (Durbin-Watson). El VIF es alto por la interacción, hay <em>outliers</em> y el sesgo es prácticamente cero. Aun así, los valores ajustados siguen de cerca a los observados (<a href="#fig-ajuste" class="quarto-xref">Figura&nbsp;2</a>).</p>
+</section>
+<section id="el-modelo-ajusta-bien-pero-no-cumple-los-supuestos" class="level3">
+<h3 class="anchored" data-anchor-id="el-modelo-ajusta-bien-pero-no-cumple-los-supuestos">El modelo ajusta bien, pero no cumple los supuestos</h3>
+<p>Un buen ajuste no garantiza que la inferencia sea válida, por eso se revisaron los residuos. Los residuos no son normales (Shapiro-Wilk, p &lt; 0,001), son heterocedásticos (ncvTest, p &lt; 0,01) y están autocorrelacionados (Durbin-Watson). El VIF es alto por la interacción, hay <em>outliers</em> y el sesgo es prácticamente cero. Aun así, los valores ajustados siguen de cerca a los observados (<a href="#fig-ajuste" class="quarto-xref">Figura&nbsp;2</a>).</p>
 <div id="fig-ajuste" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Nube de puntos alrededor de la diagonal, con más dispersión en precios altos.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ajuste-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="outputs/figures/lab01/observado_vs_ajustado.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;2. Precio observado frente al precio ajustado por lm3. Elaboración de @runaweay."><img src="outputs/figures/lab01/observado_vs_ajustado.png" class="img-fluid figure-img" style="width:70.0%" alt="Nube de puntos alrededor de la diagonal, con más dispersión en precios altos."></a>
+<a href="outputs/figures/lab01/observado_vs_ajustado.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;2. Precio observado frente al precio ajustado por lm3. Elaboración: @runaweay."><img src="outputs/figures/lab01/observado_vs_ajustado.png" class="img-fluid figure-img" style="width:70.0%" alt="Nube de puntos alrededor de la diagonal, con más dispersión en precios altos."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ajuste-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2. Precio observado frente al precio ajustado por <code>lm3</code>. Elaboración de @runaweay.
+Figura&nbsp;2. Precio observado frente al precio ajustado por <code>lm3</code>. Elaboración: @runaweay.
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="conclusión" class="level1">
-<h1>Conclusión</h1>
-<p>La interacción mejora mucho el ajuste, aunque el incumplimiento de los supuestos limita la inferencia, de modo que convendría transformar <code>Price</code> o usar modelos robustos. <code>CHAS</code> fue significativa (ANOVA, p &lt; 0,001), pero se dejó fuera para mantener un modelo parsimonioso.</p>
 </section>
-<section id="referencias" class="level1">
-<h1>Referencias</h1>
+<section id="conclusiones" class="level2">
+<h2 class="anchored" data-anchor-id="conclusiones">📝 Conclusiones</h2>
+<ul>
+<li>La interacción mejora mucho el ajuste, aunque el incumplimiento de los supuestos limita la inferencia, de modo que convendría transformar <code>Price</code> o usar modelos robustos.</li>
+<li><code>CHAS</code> fue significativa (ANOVA, p &lt; 0,001), pero se dejó fuera para mantener un modelo parsimonioso.</li>
+</ul>
+<p>El código está en el <a href="https://github.com/runaweay/statistics_1st-semester">repositorio</a>.</p>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">📚 Referencias</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-harrison1978" class="csl-entry" role="listitem">
 Harrison, D., &amp; Rubinfeld, D. L. (1978). Hedonic housing prices and the demand for clean air. <em>Journal of Environmental Economics and Management</em>, <em>5</em>(1), 81-102.
@@ -340,6 +383,9 @@ James, G., Witten, D., Hastie, T., &amp; Tibshirani, R. (2013). <em>An Introduct
 </div>
 <div id="ref-kutner2005" class="csl-entry" role="listitem">
 Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5.ª ed.). McGraw-Hill.
+</div>
+<div id="ref-rcore2026" class="csl-entry" role="listitem">
+R Core Team. (2026). <em>R: A Language and Environment for Statistical Computing</em>. R Foundation for Statistical Computing. <a href="https://www.R-project.org/">https://www.R-project.org/</a>
 </div>
 </div>
 
@@ -398,13 +444,14 @@ Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Li
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy

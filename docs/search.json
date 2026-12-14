@@ -1,0 +1,289 @@
+[
+  {
+    "objectID": "trabajo_final.html",
+    "href": "trabajo_final.html",
+    "title": "Cultivos de cobertura y propiedades físicas del suelo",
+    "section": "",
+    "text": "Los cultivos de cobertura (CC) pueden mejorar la estructura del suelo, aunque su efecto en el corto plazo varía (Castiglioni et al., 2016; Van Eerd et al., 2023; Wolschick et al., 2018).\n\n\n\n\n\n\nAdvertenciaDatos del trabajo final\n\n\n\nLos datos pertenecen a un proyecto de investigación y se usaron solo con fines académicos en el curso. No se publican, y esta página resume solo las conclusiones generales del trabajo.\n\n\n\n\n\n\n\n\nNota🙋🏻 Pregunta\n\n\n\nCómo afectan los cultivos de cobertura a las propiedades físicas del suelo, y se relacionan esas propiedades con el rendimiento del cultivo siguiente?\n\n\n\n\nGlosario\n\nCC - cultivo de cobertura.\nModelo mixto - modelo que considera las mediciones repetidas en una misma unidad."
+  },
+  {
+    "objectID": "trabajo_final.html#contexto",
+    "href": "trabajo_final.html#contexto",
+    "title": "Cultivos de cobertura y propiedades físicas del suelo",
+    "section": "",
+    "text": "Los cultivos de cobertura (CC) pueden mejorar la estructura del suelo, aunque su efecto en el corto plazo varía (Castiglioni et al., 2016; Van Eerd et al., 2023; Wolschick et al., 2018).\n\n\n\n\n\n\nAdvertenciaDatos del trabajo final\n\n\n\nLos datos pertenecen a un proyecto de investigación y se usaron solo con fines académicos en el curso. No se publican, y esta página resume solo las conclusiones generales del trabajo.\n\n\n\n\n\n\n\n\nNota🙋🏻 Pregunta\n\n\n\nCómo afectan los cultivos de cobertura a las propiedades físicas del suelo, y se relacionan esas propiedades con el rendimiento del cultivo siguiente?\n\n\n\n\nGlosario\n\nCC - cultivo de cobertura.\nModelo mixto - modelo que considera las mediciones repetidas en una misma unidad."
+  },
+  {
+    "objectID": "trabajo_final.html#metodología",
+    "href": "trabajo_final.html#metodología",
+    "title": "Cultivos de cobertura y propiedades físicas del suelo",
+    "section": "🧪 Metodología",
+    "text": "🧪 Metodología\nSe compararon cultivos de cobertura con un barbecho en dos temporadas, con modelos lineales mixtos que consideran las mediciones repetidas en cada parcela (Kuznetsova et al., 2017), y la robustez de los resultados se revisó con un análisis de sensibilidad."
+  },
+  {
+    "objectID": "trabajo_final.html#conclusiones",
+    "href": "trabajo_final.html#conclusiones",
+    "title": "Cultivos de cobertura y propiedades físicas del suelo",
+    "section": "📝 Conclusiones",
+    "text": "📝 Conclusiones\n\nLa estabilidad de agregados fue la propiedad más sensible a los CC.\nLas demás propiedades físicas dependieron sobre todo de la temporada.\nEn una sola temporada, ninguna propiedad física explicó el rendimiento.\nLos beneficios físicos de los CC probablemente requieren varios ciclos para expresarse (Qin et al., 2021; Van Eerd et al., 2023)."
+  },
+  {
+    "objectID": "trabajo_final.html#referencias",
+    "href": "trabajo_final.html#referencias",
+    "title": "Cultivos de cobertura y propiedades físicas del suelo",
+    "section": "📚 Referencias",
+    "text": "📚 Referencias\n\n\nCastiglioni, M., Navarro Padilla, R., Eiza, M., Romaniuk, R., Beltran, M., & Mousegne, F. (2016). Respuesta en el corto plazo de algunas propiedades físicas a la introducción de cultivos de cobertura. Ciencia del Suelo, 34(2).\n\n\nKuznetsova, A., Brockhoff, P. B., & Christensen, R. H. B. (2017). lmerTest Package: Tests in Linear Mixed Effects Models. Journal of Statistical Software, 82(13), 1-26. https://doi.org/10.18637/jss.v082.i13\n\n\nQin, Z., Guan, K., Zhou, W., Peng, B., Villamil, M. B., et al. (2021). Assessing the impacts of cover crops on maize and soybean yield in the U.S. Midwestern agroecosystems. Field Crops Research, 273, 108264. https://doi.org/10.1016/j.fcr.2021.108264\n\n\nVan Eerd, L. L., Chahal, I., Peng, Y., & Awrey, J. C. (2023). Influence of cover crops at the four spheres: A review of ecosystem services, potential barriers, and future directions for North America. Science of The Total Environment, 858, 159990. https://doi.org/10.1016/j.scitotenv.2022.159990\n\n\nWolschick, N. H., Barbosa, F. T., Bertol, I., Bagio, B., & Santos, K. F. (2018). Plantas de cobertura do solo e seus efeitos sobre atributos físicos do solo e produtividade do milho e soja. Scientia Agraria Paranaensis, 17(3), 272-281."
+  },
+  {
+    "objectID": "laboratorio_4.html",
+    "href": "laboratorio_4.html",
+    "title": "Regresión logística y Random Forest para clasificar diabetes",
+    "section": "",
+    "text": "Clasificar consiste en asignar cada observación a una clase a partir de sus variables. Los modelos interpretables, como la regresión logística, compiten con algoritmos de aprendizaje automático, como el Random Forest, que suelen predecir bien pero se explican peor (Breiman, 2001b). Este laboratorio compara ambos enfoques en un mismo problema.\n\n\n\n\n\n\nAdvertenciaDatos del curso\n\n\n\nLos datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.\n\n\n\n\n\n\n\n\nNota🙋🏻 Pregunta\n\n\n\nQué método clasifica mejor a mujeres con y sin diabetes, una regresión logística o un Random Forest?\n\n\n\n\nGlosario\n\nGLUC - glucosa plasmática.\nDBF - función de pedigrí de diabetes.\nOOB - error out-of-bag."
+  },
+  {
+    "objectID": "laboratorio_4.html#contexto",
+    "href": "laboratorio_4.html#contexto",
+    "title": "Regresión logística y Random Forest para clasificar diabetes",
+    "section": "",
+    "text": "Clasificar consiste en asignar cada observación a una clase a partir de sus variables. Los modelos interpretables, como la regresión logística, compiten con algoritmos de aprendizaje automático, como el Random Forest, que suelen predecir bien pero se explican peor (Breiman, 2001b). Este laboratorio compara ambos enfoques en un mismo problema.\n\n\n\n\n\n\nAdvertenciaDatos del curso\n\n\n\nLos datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.\n\n\n\n\n\n\n\n\nNota🙋🏻 Pregunta\n\n\n\nQué método clasifica mejor a mujeres con y sin diabetes, una regresión logística o un Random Forest?\n\n\n\n\nGlosario\n\nGLUC - glucosa plasmática.\nDBF - función de pedigrí de diabetes.\nOOB - error out-of-bag."
+  },
+  {
+    "objectID": "laboratorio_4.html#metodología",
+    "href": "laboratorio_4.html#metodología",
+    "title": "Regresión logística y Random Forest para clasificar diabetes",
+    "section": "🧪 Metodología",
+    "text": "🧪 Metodología\nDatos - la base tiene 768 mujeres Pima de Arizona (Smith et al., 1988), 65% sin diabetes y 35% con diabetes. Por indicación del laboratorio, los ceros fisiológicos se mantuvieron sin imputar.\nAnálisis - los datos se dividieron en una partición 70/30 estratificada con caret (Kuhn, 2008). Se ajustaron una regresión logística (VIF &lt; 2) y un Random Forest con 500 árboles (Breiman, 2001a; Liaw & Wiener, 2002), y se compararon en la muestra de prueba por accuracy, sensibilidad, especificidad y AUC (Robin et al., 2011).\nHerramientas - R (R Core Team, 2026), con R/04_lab4_clasificacion.R."
+  },
+  {
+    "objectID": "laboratorio_4.html#resultados",
+    "href": "laboratorio_4.html#resultados",
+    "title": "Regresión logística y Random Forest para clasificar diabetes",
+    "section": "🔢 Resultados",
+    "text": "🔢 Resultados\n\nLos dos modelos clasifican casi igual\nLos dos modelos se evaluaron en el 30% de los datos que no usaron para ajustarse.\n\n\nVer código\ntab(\"lab04_comparacion_modelos\") |&gt; mutate(across(-modelo, ~ f2(.x, 3))) |&gt;\n  kable(col.names = c(\"Modelo\", \"Accuracy\", \"Sensibilidad\", \"Especificidad\", \"AUC\"))\n\n\n\n\nTabla 1. Desempeño de los dos modelos en la muestra de prueba.\n\n\n\n\n\n\nModelo\nAccuracy\nSensibilidad\nEspecificidad\nAUC\n\n\n\n\nRegresión logística\n0,770\n0,867\n0,588\n0,844\n\n\nRandom Forest\n0,778\n0,893\n0,562\n0,825\n\n\n\n\n\n\n\n\nLas curvas ROC de los dos modelos casi se superponen (Figura 1 y Tabla 1).\n\n\n\n\n\n\nFigura 1. Curvas ROC de la regresión logística y del Random Forest en la muestra de prueba. Elaboración: @runaweay.\n\n\n\n\n\nLa glucosa es el principal predictor\nLa importancia de las variables indica cuánto aporta cada una a la clasificación. La glucosa fue el predictor principal en ambos modelos, seguida por el IMC, la edad y la función de pedigrí (Figura 2), y en la logística la función de pedigrí tuvo el mayor odds ratio (3,2). El error OOB del Random Forest (23,6%) es similar al que reportó Breiman (2001a) para esta base.\n\n\n\n\n\n\nFigura 2. Importancia de las variables en el Random Forest. Elaboración: @runaweay."
+  },
+  {
+    "objectID": "laboratorio_4.html#conclusiones",
+    "href": "laboratorio_4.html#conclusiones",
+    "title": "Regresión logística y Random Forest para clasificar diabetes",
+    "section": "📝 Conclusiones",
+    "text": "📝 Conclusiones\n\nLos dos modelos tienen un desempeño casi igual. El informe reportó una accuracy de 0,776 para la logística y al recalcular da 0,770, sin cambiar la conclusión.\nSe prefiere la logística, visto que su AUC es levemente mayor y sus odds ratios se interpretan directamente.\n\nEl código está en el repositorio."
+  },
+  {
+    "objectID": "laboratorio_4.html#referencias",
+    "href": "laboratorio_4.html#referencias",
+    "title": "Regresión logística y Random Forest para clasificar diabetes",
+    "section": "📚 Referencias",
+    "text": "📚 Referencias\n\n\nBreiman, L. (2001a). Random Forests. Machine Learning, 45, 5-32. https://doi.org/10.1023/A:1010933404324\n\n\nBreiman, L. (2001b). Statistical Modeling: The Two Cultures. Statistical Science, 16(3), 199-231. https://doi.org/10.1214/ss/1009213726\n\n\nKuhn, M. (2008). Building Predictive Models in R Using the caret Package. Journal of Statistical Software, 28(5), 1-26. https://doi.org/10.18637/jss.v028.i05\n\n\nLiaw, A., & Wiener, M. (2002). Classification and Regression by randomForest. R News, 2(3), 18-22.\n\n\nR Core Team. (2026). R: A Language and Environment for Statistical Computing. R Foundation for Statistical Computing. https://www.R-project.org/\n\n\nRobin, X., Turck, N., Hainard, A., Tiberti, N., Lisacek, F., Sanchez, J.-C., & Müller, M. (2011). pROC: an open-source package for R and S+ to analyze and compare ROC curves. BMC Bioinformatics, 12, 77. https://doi.org/10.1186/1471-2105-12-77\n\n\nSmith, J. W., Everhart, J. E., Dickson, W. C., Knowler, W. C., & Johannes, R. S. (1988). Using the ADAP learning algorithm to forecast the onset of diabetes mellitus. Proceedings of the Annual Symposium on Computer Application in Medical Care, 261-265."
+  },
+  {
+    "objectID": "laboratorio_2.html",
+    "href": "laboratorio_2.html",
+    "title": "Modelos mixtos para la relación entre diámetro y altura en un inventario forestal",
+    "section": "",
+    "text": "La relación entre el diámetro a la altura del pecho (DAP) y la altura sirve para estimar la altura en inventarios forestales. Los árboles están anidados en parcelas y las parcelas en rodales, por lo que las observaciones no son independientes, y los modelos mixtos consideran esa dependencia con efectos aleatorios (Zuur et al., 2009).\n\n\n\n\n\n\nAdvertenciaDatos del curso\n\n\n\nLos datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.\n\n\n\n\n\n\n\n\nNota🙋🏻 Pregunta\n\n\n\nIncorporar la estructura jerárquica del inventario (árboles dentro de parcelas y parcelas dentro de rodales) mejora el modelo entre DAP y altura?\n\n\n\n\nGlosario\n\nDAP - diámetro a la altura del pecho.\nβ0 y β1 - intercepto y pendiente.\nREML y ML - métodos de estimación."
+  },
+  {
+    "objectID": "laboratorio_2.html#contexto",
+    "href": "laboratorio_2.html#contexto",
+    "title": "Modelos mixtos para la relación entre diámetro y altura en un inventario forestal",
+    "section": "",
+    "text": "La relación entre el diámetro a la altura del pecho (DAP) y la altura sirve para estimar la altura en inventarios forestales. Los árboles están anidados en parcelas y las parcelas en rodales, por lo que las observaciones no son independientes, y los modelos mixtos consideran esa dependencia con efectos aleatorios (Zuur et al., 2009).\n\n\n\n\n\n\nAdvertenciaDatos del curso\n\n\n\nLos datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.\n\n\n\n\n\n\n\n\nNota🙋🏻 Pregunta\n\n\n\nIncorporar la estructura jerárquica del inventario (árboles dentro de parcelas y parcelas dentro de rodales) mejora el modelo entre DAP y altura?\n\n\n\n\nGlosario\n\nDAP - diámetro a la altura del pecho.\nβ0 y β1 - intercepto y pendiente.\nREML y ML - métodos de estimación."
+  },
+  {
+    "objectID": "laboratorio_2.html#metodología",
+    "href": "laboratorio_2.html#metodología",
+    "title": "Modelos mixtos para la relación entre diámetro y altura en un inventario forestal",
+    "section": "🧪 Metodología",
+    "text": "🧪 Metodología\nDatos - inventario forestal entregado por el curso, del que se eligieron al azar 30 rodales con al menos 5 parcelas (set.seed(123)).\nControl de calidad - el script comprueba que la muestra tenga exactamente 30 rodales antes de ajustar los modelos.\nAnálisis - el modelo es log(h) = β0 + β1 × 1/√d. Se ajustaron 9 estructuras de efectos aleatorios con lme4 (Bates et al., 2015) y se compararon por AIC. Como extra, se probó una correlación de simetría compuesta con nlme.\nHerramientas - R (R Core Team, 2026), con R/02_lab2_modelos_mixtos.R."
+  },
+  {
+    "objectID": "laboratorio_2.html#resultados",
+    "href": "laboratorio_2.html#resultados",
+    "title": "Modelos mixtos para la relación entre diámetro y altura en un inventario forestal",
+    "section": "🔢 Resultados",
+    "text": "🔢 Resultados\n\nEl mejor modelo tiene efectos aleatorios por rodal y por parcela\nComparar las estructuras por AIC indica en qué nivel de la jerarquía cambian el intercepto y la pendiente.\n\n\nVer código\nestructura &lt;- c(a = \"Sin efectos aleatorios\", b = \"β0 | rodal\", c = \"β1 | rodal\", d = \"β0 + β1 | rodal\",\n                e = \"β0 | parcela\", f = \"β1 | parcela\", g = \"β0 + β1 | parcela\",\n                h = \"β0 | rodal + β1 | parcela\", i = \"β0 | parcela + β1 | rodal\")\naic2 |&gt; mutate(estructura = estructura[modelo], across(c(b0, b1), ~ f2(.x, 3)), AIC = f2(AIC, 1)) |&gt;\n  select(Modelo = modelo, `Efectos aleatorios` = estructura, `β0` = b0, `β1` = b1, AIC) |&gt;\n  kable(align = \"llrrr\")\n\n\n\n\nTabla 1. Modelos ordenados por AIC.\n\n\n\n\n\n\nModelo\nEfectos aleatorios\nβ0\nβ1\nAIC\n\n\n\n\nh\nβ0 | rodal + β1 | parcela\n3,964\n-4,479\n-35494,7\n\n\ng\nβ0 + β1 | parcela\n4,025\n-4,248\n-35436,5\n\n\ni\nβ0 | parcela + β1 | rodal\n4,054\n-4,656\n-34519,9\n\n\ne\nβ0 | parcela\n4,170\n-5,140\n-31612,0\n\n\nf\nβ1 | parcela\n4,187\n-5,210\n-30567,2\n\n\nd\nβ0 + β1 | rodal\n3,917\n-4,161\n-30155,2\n\n\nb\nβ0 | rodal\n4,097\n-5,102\n-28509,7\n\n\nc\nβ1 | rodal\n4,178\n-5,450\n-27590,9\n\n\na\nSin efectos aleatorios\n4,205\n-5,283\n-15797,8\n\n\n\n\n\n\n\n\nEl mejor modelo es el (h), con intercepto aleatorio por rodal y pendiente aleatoria por parcela (Tabla 1). Su AIC es -35494,7, frente a -15797,8 del modelo sin estructura. Las rectas cambian de un rodal a otro (Figura 1), lo que justifica los efectos aleatorios. La correlación de simetría compuesta no mejoró el ajuste, ya que su AIC fue mayor.\n\n\n\n\n\n\nFigura 1. Relación linealizada entre DAP y altura en seis rodales elegidos al azar. Elaboración: @runaweay.\n\n\n\n\n\nLos residuos no muestran patrones, pero sus colas se alejan de la normal\nAntes de usar el modelo (h), se revisaron sus residuos. No muestran patrones claros frente a los valores ajustados, aunque sus colas se apartan de la normal (Figura 2), algo que conviene tener en cuenta al interpretar los errores estándar.\n\n\n\n\n\n\nFigura 2. Diagnóstico de los residuos del modelo (h). Elaboración: @runaweay."
+  },
+  {
+    "objectID": "laboratorio_2.html#conclusiones",
+    "href": "laboratorio_2.html#conclusiones",
+    "title": "Modelos mixtos para la relación entre diámetro y altura en un inventario forestal",
+    "section": "📝 Conclusiones",
+    "text": "📝 Conclusiones\n\nIgnorar la jerarquía subestima la variabilidad.\nLos rodales difieren en la altura media y las parcelas en la forma de la relación entre DAP y altura.\n\nEl código está en el repositorio."
+  },
+  {
+    "objectID": "laboratorio_2.html#referencias",
+    "href": "laboratorio_2.html#referencias",
+    "title": "Modelos mixtos para la relación entre diámetro y altura en un inventario forestal",
+    "section": "📚 Referencias",
+    "text": "📚 Referencias\n\n\nBates, D., Mächler, M., Bolker, B., & Walker, S. (2015). Fitting Linear Mixed-Effects Models Using lme4. Journal of Statistical Software, 67(1), 1-48. https://doi.org/10.18637/jss.v067.i01\n\n\nR Core Team. (2026). R: A Language and Environment for Statistical Computing. R Foundation for Statistical Computing. https://www.R-project.org/\n\n\nZuur, A. F., Ieno, E. N., Walker, N., Saveliev, A. A., & Smith, G. M. (2009). Mixed Effects Models and Extensions in Ecology with R. Springer."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Métodos Estadísticos en Recursos Naturales",
+    "section": "",
+    "text": "Este sitio reúne los cinco laboratorios y el trabajo final del curso Métodos Estadísticos en Recursos Naturales (AGP3138), de la Facultad de Agronomía y Sistemas Naturales de la PUC Chile, impartido por el Prof. Horacio Gilabert con David Morales. La idea central del curso es que ajustar un modelo no basta, pues hay que validarlo (Breiman, 2001). Por eso cada laboratorio termina verificando supuestos o evaluando la predicción en datos que el modelo no vio.\n\n\n\n\n\n\nAdvertenciaDatos del curso\n\n\n\nLos datos fueron entregados por el profesor responsable del curso, y los del trabajo final pertenecen a un proyecto de investigación. No se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.\n\n\n\n\nGlosario\n\nAIC - criterio de información de Akaike.\nAUC - área bajo la curva ROC.\nGLM - modelo lineal generalizado.\nPCA - análisis de componentes principales."
+  },
+  {
+    "objectID": "index.html#contexto",
+    "href": "index.html#contexto",
+    "title": "Métodos Estadísticos en Recursos Naturales",
+    "section": "",
+    "text": "Este sitio reúne los cinco laboratorios y el trabajo final del curso Métodos Estadísticos en Recursos Naturales (AGP3138), de la Facultad de Agronomía y Sistemas Naturales de la PUC Chile, impartido por el Prof. Horacio Gilabert con David Morales. La idea central del curso es que ajustar un modelo no basta, pues hay que validarlo (Breiman, 2001). Por eso cada laboratorio termina verificando supuestos o evaluando la predicción en datos que el modelo no vio.\n\n\n\n\n\n\nAdvertenciaDatos del curso\n\n\n\nLos datos fueron entregados por el profesor responsable del curso, y los del trabajo final pertenecen a un proyecto de investigación. No se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.\n\n\n\n\nGlosario\n\nAIC - criterio de información de Akaike.\nAUC - área bajo la curva ROC.\nGLM - modelo lineal generalizado.\nPCA - análisis de componentes principales."
+  },
+  {
+    "objectID": "index.html#laboratorios",
+    "href": "index.html#laboratorios",
+    "title": "Métodos Estadísticos en Recursos Naturales",
+    "section": "📂 Laboratorios",
+    "text": "📂 Laboratorios\n\n\n\n\nTema\nDatos\nValidación\n\n\n\n\nLaboratorio 1\nRegresión lineal múltiple\nViviendas de Boston (n = 506)\nSupuestos (normalidad, homocedasticidad, autocorrelación, VIF, outliers) y métricas de error\n\n\nLaboratorio 2\nModelos mixtos\nInventario forestal, 30 rodales\nAIC entre 9 estructuras aleatorias y residuos del modelo final\n\n\nLaboratorio 3\nGLM binomial\nCeldas con y sin infección fúngica\nSobredispersión; partición 70/30, matriz de confusión, κ y ROC\n\n\nLaboratorio 4\nClasificación supervisada\nDiabetes en mujeres Pima (n = 768)\nPartición 70/30 estratificada; accuracy, sensibilidad, especificidad y AUC\n\n\nLaboratorio 5\nClustering\nVinos (n = 178, 13 variables)\nCodo y silhouette; concordancia Ward y K-means; Random Forest 70/30\n\n\nTrabajo final\nModelos mixtos\nCultivos de cobertura y suelo\nSupuestos de los residuos y análisis de sensibilidad\n\n\n\nCada página presenta el contexto, la pregunta, la metodología, los resultados, las conclusiones y las referencias."
+  },
+  {
+    "objectID": "index.html#conclusiones",
+    "href": "index.html#conclusiones",
+    "title": "Métodos Estadísticos en Recursos Naturales",
+    "section": "📝 Conclusiones",
+    "text": "📝 Conclusiones\n\nValidar es parte del modelo. En el Laboratorio 1, un R2 de 0,74 convivía con supuestos incumplidos, y en el Laboratorio 3 una accuracy de 88% ocultaba una sensibilidad baja.\nLa estructura de los datos manda. La jerarquía (Laboratorio 2) y las medidas repetidas (trabajo final) se modelan con efectos aleatorios, ya que ignorarlas infla la significancia.\nInterpretabilidad frente a predicción (Breiman, 2001). Cuando el desempeño es similar (Laboratorio 4), conviene el modelo que se puede explicar.\nLa consistencia entre métodos da confianza. Así ocurrió con Ward, K-means y Random Forest (Laboratorio 5), y en el análisis de sensibilidad del trabajo final."
+  },
+  {
+    "objectID": "index.html#código",
+    "href": "index.html#código",
+    "title": "Métodos Estadísticos en Recursos Naturales",
+    "section": "💻 Código",
+    "text": "💻 Código\nEl código, las tablas de resultados y las figuras están en el repositorio, y el README explica cómo reproducir los análisis."
+  },
+  {
+    "objectID": "index.html#referencias",
+    "href": "index.html#referencias",
+    "title": "Métodos Estadísticos en Recursos Naturales",
+    "section": "📚 Referencias",
+    "text": "📚 Referencias\n\n\nBreiman, L. (2001). Statistical Modeling: The Two Cultures. Statistical Science, 16(3), 199-231. https://doi.org/10.1214/ss/1009213726"
+  },
+  {
+    "objectID": "laboratorio_1.html",
+    "href": "laboratorio_1.html",
+    "title": "Regresión lineal múltiple del precio de las viviendas de Boston",
+    "section": "",
+    "text": "La regresión lineal múltiple explica una variable a partir de varias otras, pero sus conclusiones dependen de que se cumplan los supuestos del modelo, como la normalidad y la homocedasticidad de los residuos (James et al., 2013; Kutner et al., 2005). Este laboratorio aplica el modelo al precio de las viviendas de Boston y revisa esos supuestos.\n\n\n\n\n\n\nAdvertenciaDatos del curso\n\n\n\nLos datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.\n\n\n\n\n\n\n\n\nNota🙋🏻 Pregunta\n\n\n\nQué variables explican el precio de una vivienda en Boston?\n\n\n\n\nGlosario\n\nRM - número promedio de habitaciones.\nLSTAT - porcentaje de población de bajo estatus.\nVIF - factor de inflación de la varianza."
+  },
+  {
+    "objectID": "laboratorio_1.html#contexto",
+    "href": "laboratorio_1.html#contexto",
+    "title": "Regresión lineal múltiple del precio de las viviendas de Boston",
+    "section": "",
+    "text": "La regresión lineal múltiple explica una variable a partir de varias otras, pero sus conclusiones dependen de que se cumplan los supuestos del modelo, como la normalidad y la homocedasticidad de los residuos (James et al., 2013; Kutner et al., 2005). Este laboratorio aplica el modelo al precio de las viviendas de Boston y revisa esos supuestos.\n\n\n\n\n\n\nAdvertenciaDatos del curso\n\n\n\nLos datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.\n\n\n\n\n\n\n\n\nNota🙋🏻 Pregunta\n\n\n\nQué variables explican el precio de una vivienda en Boston?\n\n\n\n\nGlosario\n\nRM - número promedio de habitaciones.\nLSTAT - porcentaje de población de bajo estatus.\nVIF - factor de inflación de la varianza."
+  },
+  {
+    "objectID": "laboratorio_1.html#metodología",
+    "href": "laboratorio_1.html#metodología",
+    "title": "Regresión lineal múltiple del precio de las viviendas de Boston",
+    "section": "🧪 Metodología",
+    "text": "🧪 Metodología\nDatos - la base tiene 506 viviendas y 14 variables (Harrison & Rubinfeld, 1978). En la exploración, las variables más asociadas al precio (Price) fueron el número de habitaciones (RM, r ≈ 0,69) y el porcentaje de población de bajo estatus (LSTAT, r ≈ -0,74).\nAnálisis - se ajustaron tres modelos, lm1 (RM + LSTAT), lm2 (RM + LSTAT + NOX + TAX) y lm3 (RM × LSTAT). Se compararon por R² ajustado, AIC, BIC y ANOVA, y luego se diagnosticó el elegido (James et al., 2013; Kutner et al., 2005).\nHerramientas - R (R Core Team, 2026), con R/01_lab1_regresion_lineal.R."
+  },
+  {
+    "objectID": "laboratorio_1.html#resultados",
+    "href": "laboratorio_1.html#resultados",
+    "title": "Regresión lineal múltiple del precio de las viviendas de Boston",
+    "section": "🔢 Resultados",
+    "text": "🔢 Resultados\n\nLa interacción entre habitaciones y estatus explica el 74% del precio\nComparar los tres modelos muestra si conviene que el efecto de las habitaciones dependa del estatus del barrio.\n\n\nVer código\ntab(\"lab01_comparacion_modelos\") |&gt;\n  mutate(across(c(r2, r2_adj), ~ f2(.x, 3)), across(c(AIC, BIC), ~ f2(.x, 1))) |&gt;\n  kable(col.names = c(\"Modelo\", \"R²\", \"R² ajustado\", \"AIC\", \"BIC\"))\n\n\n\n\nTabla 1. Comparación de los tres modelos.\n\n\n\n\n\n\nModelo\nR²\nR² ajustado\nAIC\nBIC\n\n\n\n\nlm1\n0,639\n0,637\n3173,5\n3190,4\n\n\nlm2\n0,650\n0,647\n3161,4\n3186,8\n\n\nlm3\n0,740\n0,739\n3008,4\n3029,5\n\n\n\n\n\n\n\n\nEl modelo lm3 explica cerca del 74% de la variación (Tabla 1), con Price = -29,12 + 9,70 × RM + 2,19 × LSTAT - 0,48 × RM × LSTAT. Sumar habitaciones aumenta más el precio donde LSTAT es bajo (Figura 1).\n\n\n\n\n\n\nFigura 1. Efecto de la interacción entre RM y LSTAT sobre el precio. Elaboración: @runaweay.\n\n\n\n\n\nEl modelo ajusta bien, pero no cumple los supuestos\nUn buen ajuste no garantiza que la inferencia sea válida, por eso se revisaron los residuos. Los residuos no son normales (Shapiro-Wilk, p &lt; 0,001), son heterocedásticos (ncvTest, p &lt; 0,01) y están autocorrelacionados (Durbin-Watson). El VIF es alto por la interacción, hay outliers y el sesgo es prácticamente cero. Aun así, los valores ajustados siguen de cerca a los observados (Figura 2).\n\n\n\n\n\n\nFigura 2. Precio observado frente al precio ajustado por lm3. Elaboración: @runaweay."
+  },
+  {
+    "objectID": "laboratorio_1.html#conclusiones",
+    "href": "laboratorio_1.html#conclusiones",
+    "title": "Regresión lineal múltiple del precio de las viviendas de Boston",
+    "section": "📝 Conclusiones",
+    "text": "📝 Conclusiones\n\nLa interacción mejora mucho el ajuste, aunque el incumplimiento de los supuestos limita la inferencia, de modo que convendría transformar Price o usar modelos robustos.\nCHAS fue significativa (ANOVA, p &lt; 0,001), pero se dejó fuera para mantener un modelo parsimonioso.\n\nEl código está en el repositorio."
+  },
+  {
+    "objectID": "laboratorio_1.html#referencias",
+    "href": "laboratorio_1.html#referencias",
+    "title": "Regresión lineal múltiple del precio de las viviendas de Boston",
+    "section": "📚 Referencias",
+    "text": "📚 Referencias\n\n\nHarrison, D., & Rubinfeld, D. L. (1978). Hedonic housing prices and the demand for clean air. Journal of Environmental Economics and Management, 5(1), 81-102.\n\n\nJames, G., Witten, D., Hastie, T., & Tibshirani, R. (2013). An Introduction to Statistical Learning. Springer.\n\n\nKutner, M. H., Nachtsheim, C. J., Neter, J., & Li, W. (2005). Applied Linear Statistical Models (5.ª ed.). McGraw-Hill.\n\n\nR Core Team. (2026). R: A Language and Environment for Statistical Computing. R Foundation for Statistical Computing. https://www.R-project.org/"
+  },
+  {
+    "objectID": "laboratorio_3.html",
+    "href": "laboratorio_3.html",
+    "title": "GLM binomial para la presencia del hongo Cordyceps castedini",
+    "section": "",
+    "text": "Cuando la respuesta es presencia o ausencia, la regresión lineal no sirve y se usa un modelo lineal generalizado (GLM) binomial (Dunn & Smyth, 2018). Este laboratorio modela la presencia de un hongo que infecta árboles en celdas espaciales, a partir del clima, de la cobertura de pinos y de la infección en las celdas vecinas.\n\n\n\n\n\n\nAdvertenciaDatos del curso\n\n\n\nLos datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.\n\n\n\n\n\n\n\n\nNota🙋🏻 Pregunta\n\n\n\nQué variables predicen la presencia del hongo Cordyceps castedini en celdas espaciales?\n\n\n\n\nGlosario\n\nMPB - número de árboles infectados en la celda.\nBP1 - árboles infectados en celdas vecinas.\nOR - odds ratio.\nκ - coeficiente Kappa."
+  },
+  {
+    "objectID": "laboratorio_3.html#contexto",
+    "href": "laboratorio_3.html#contexto",
+    "title": "GLM binomial para la presencia del hongo Cordyceps castedini",
+    "section": "",
+    "text": "Cuando la respuesta es presencia o ausencia, la regresión lineal no sirve y se usa un modelo lineal generalizado (GLM) binomial (Dunn & Smyth, 2018). Este laboratorio modela la presencia de un hongo que infecta árboles en celdas espaciales, a partir del clima, de la cobertura de pinos y de la infección en las celdas vecinas.\n\n\n\n\n\n\nAdvertenciaDatos del curso\n\n\n\nLos datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.\n\n\n\n\n\n\n\n\nNota🙋🏻 Pregunta\n\n\n\nQué variables predicen la presencia del hongo Cordyceps castedini en celdas espaciales?\n\n\n\n\nGlosario\n\nMPB - número de árboles infectados en la celda.\nBP1 - árboles infectados en celdas vecinas.\nOR - odds ratio.\nκ - coeficiente Kappa."
+  },
+  {
+    "objectID": "laboratorio_3.html#metodología",
+    "href": "laboratorio_3.html#metodología",
+    "title": "GLM binomial para la presencia del hongo Cordyceps castedini",
+    "section": "🧪 Metodología",
+    "text": "🧪 Metodología\nDatos - base espacial entregada por el curso. La variable respuesta es Y1 = 1 cuando la celda tiene árboles infectados. El conteo de infectados (MPB) tiene muchos ceros y una cola larga, por eso se modeló la presencia o ausencia (O’Hara & Kotze, 2010).\nAnálisis - se ajustó un GLM binomial (Dunn & Smyth, 2018) con la temperatura máxima, la humedad relativa, la cobertura de pinos y BP1. La humedad se eliminó, dado que no fue significativa (p = 0,32) y su salida bajó el AIC de 6180,9 a 6179,9. La validación usó una partición 70/30.\nHerramientas - R (R Core Team, 2026), con R/03_lab3_glm.R."
+  },
+  {
+    "objectID": "laboratorio_3.html#resultados",
+    "href": "laboratorio_3.html#resultados",
+    "title": "GLM binomial para la presencia del hongo Cordyceps castedini",
+    "section": "🔢 Resultados",
+    "text": "🔢 Resultados\n\nLa cobertura de pinos y los vecinos infectados aumentan la infección\nLos odds ratios indican cuánto cambia la probabilidad de infección con cada variable. Las celdas infectadas tienen, en general, más cobertura de pinos (Figura 1). En el modelo final, los odds ratios fueron 0,83 para la temperatura (-17% por °C), 1,02 para la cobertura de pinos (+1,9% por punto) y 1,23 para BP1 (+23% por cada árbol infectado vecino). No hubo sobredispersión (0,66).\n\n\n\n\n\n\nFigura 1. Cobertura de pinos según el estado de infección de la celda. Elaboración: @runaweay.\n\n\n\n\n\nLa accuracy alta oculta una sensibilidad baja\nPara saber si el modelo predice bien, se evaluó en el 30% de las celdas que no usó para ajustarse. En la muestra de prueba, la accuracy fue de 88% y el AUC de 0,835 (Figura 2), aunque el κ fue de 0,31 y hubo 294 falsos negativos (sensibilidad de 0,24). El informe entregado reportó valores casi iguales (AUC = 0,832 y κ = 0,30), calculados con un flujo interactivo levemente distinto.\n\n\n\n\n\n\nFigura 2. Curva ROC del modelo final en la muestra de prueba. Elaboración: @runaweay."
+  },
+  {
+    "objectID": "laboratorio_3.html#conclusiones",
+    "href": "laboratorio_3.html#conclusiones",
+    "title": "GLM binomial para la presencia del hongo Cordyceps castedini",
+    "section": "📝 Conclusiones",
+    "text": "📝 Conclusiones\n\nLa propagación espacial y la disponibilidad de hospedero dominan la infección.\nLa accuracy alta oculta una sensibilidad baja, pues las clases están desbalanceadas.\nComo las celdas se miden repetidamente en el tiempo, un GLMM sería más adecuado.\n\nEl código está en el repositorio."
+  },
+  {
+    "objectID": "laboratorio_3.html#referencias",
+    "href": "laboratorio_3.html#referencias",
+    "title": "GLM binomial para la presencia del hongo Cordyceps castedini",
+    "section": "📚 Referencias",
+    "text": "📚 Referencias\n\n\nDunn, P. K., & Smyth, G. K. (2018). Generalized Linear Models With Examples in R. Springer.\n\n\nO’Hara, R. B., & Kotze, D. J. (2010). Do not log-transform count data. Methods in Ecology and Evolution, 1(2), 118-122.\n\n\nR Core Team. (2026). R: A Language and Environment for Statistical Computing. R Foundation for Statistical Computing. https://www.R-project.org/"
+  },
+  {
+    "objectID": "laboratorio_5.html",
+    "href": "laboratorio_5.html",
+    "title": "Agrupamiento no supervisado de vinos según su composición química",
+    "section": "",
+    "text": "En el aprendizaje no supervisado no hay una clase conocida, y el objetivo es encontrar grupos de observaciones parecidas (James et al., 2013). Como cada algoritmo puede producir grupos distintos, conviene comparar varios métodos y comprobar si un modelo supervisado reconoce los mismos grupos.\n\n\n\n\n\n\nAdvertenciaDatos del curso\n\n\n\nLos datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.\n\n\n\n\n\n\n\n\nNota🙋🏻 Pregunta\n\n\n\nExisten grupos naturales entre 178 vinos descritos por 13 variables químicas? Y son consistentes entre métodos?\n\n\n\n\nGlosario\n\nWard.D2 - agrupamiento jerárquico que minimiza la varianza interna.\nSilhouette - índice de cohesión y separación de los grupos.\nFLAVON - flavonoides."
+  },
+  {
+    "objectID": "laboratorio_5.html#contexto",
+    "href": "laboratorio_5.html#contexto",
+    "title": "Agrupamiento no supervisado de vinos según su composición química",
+    "section": "",
+    "text": "En el aprendizaje no supervisado no hay una clase conocida, y el objetivo es encontrar grupos de observaciones parecidas (James et al., 2013). Como cada algoritmo puede producir grupos distintos, conviene comparar varios métodos y comprobar si un modelo supervisado reconoce los mismos grupos.\n\n\n\n\n\n\nAdvertenciaDatos del curso\n\n\n\nLos datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.\n\n\n\n\n\n\n\n\nNota🙋🏻 Pregunta\n\n\n\nExisten grupos naturales entre 178 vinos descritos por 13 variables químicas? Y son consistentes entre métodos?\n\n\n\n\nGlosario\n\nWard.D2 - agrupamiento jerárquico que minimiza la varianza interna.\nSilhouette - índice de cohesión y separación de los grupos.\nFLAVON - flavonoides."
+  },
+  {
+    "objectID": "laboratorio_5.html#metodología",
+    "href": "laboratorio_5.html#metodología",
+    "title": "Agrupamiento no supervisado de vinos según su composición química",
+    "section": "🧪 Metodología",
+    "text": "🧪 Metodología\nDatos - la base Wine de la UCI (Aeberhard & Forina, 1991), con 178 vinos de una misma región de Italia descritos por 13 variables químicas.\nAnálisis - las variables se estandarizaron (Z). Se aplicaron Ward.D2 con distancia euclidiana (Murtagh & Legendre, 2014) y K-means (Hartigan & Wong, 1979), y el número de grupos se eligió con el método del codo y el índice de silhouette. Los grupos se visualizaron con PCA (Lê et al., 2008) y se validaron con un Random Forest (70/30). El flujo de trabajo se adaptó de Lapenta (2022).\nHerramientas - R (R Core Team, 2026), con R/05_lab5_no_supervisado.R."
+  },
+  {
+    "objectID": "laboratorio_5.html#resultados",
+    "href": "laboratorio_5.html#resultados",
+    "title": "Agrupamiento no supervisado de vinos según su composición química",
+    "section": "🔢 Resultados",
+    "text": "🔢 Resultados\n\nLos vinos forman tres grupos\nEl dendrograma muestra cómo se unen las muestras según su parecido. Separa los vinos en tres grupos (Figura 1), lo mismo que indican el codo y el silhouette, cuyo máximo (0,28) ocurre con k = 3.\n\n\n\n\n\n\nFigura 1. Dendrograma de Ward con los tres grupos marcados. Elaboración: @runaweay.\n\n\n\n\n\nWard y K-means coinciden\nSi dos algoritmos distintos encuentran los mismos grupos, la estructura es más confiable. Ward y K-means asignan casi igual las muestras, y en el PCA los tres grupos de K-means quedan bien separados (Figura 2). El grupo 1 tiene más alcohol, flavonoides y prolina; el grupo 2, menos alcohol, color y prolina; el grupo 3, más ácido málico e intensidad de color.\n\n\n\n\n\n\nFigura 2. Muestras de vino en las dos primeras componentes principales, coloreadas según el grupo de K-means. Elaboración: @runaweay.\n\n\n\n\n\nUn Random Forest reconoce los grupos\nUn modelo supervisado entrenado con los grupos permite comprobar si son reproducibles. El Random Forest los reconoce con 94% de accuracy, y las variables más importantes son FLAVON, ALCOH, OD_280, PROLINA e INT.COL (Figura 3).\n\n\n\n\n\n\nFigura 3. Importancia de las variables químicas en el Random Forest. Elaboración: @runaweay."
+  },
+  {
+    "objectID": "laboratorio_5.html#conclusiones",
+    "href": "laboratorio_5.html#conclusiones",
+    "title": "Agrupamiento no supervisado de vinos según su composición química",
+    "section": "📝 Conclusiones",
+    "text": "📝 Conclusiones\n\nLa estructura de tres grupos es robusta, puesto que no depende del algoritmo.\nUn modelo supervisado reproduce los grupos, con los flavonoides y el alcohol como variables principales.\n\nEl código está en el repositorio."
+  },
+  {
+    "objectID": "laboratorio_5.html#referencias",
+    "href": "laboratorio_5.html#referencias",
+    "title": "Agrupamiento no supervisado de vinos según su composición química",
+    "section": "📚 Referencias",
+    "text": "📚 Referencias\n\n\nAeberhard, S., & Forina, M. (1991). Wine [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5PC7J\n\n\nHartigan, J. A., & Wong, M. A. (1979). Algorithm AS 136: A K-means clustering algorithm. Journal of the Royal Statistical Society: Series C (Applied Statistics), 28(1), 100-108. https://doi.org/10.2307/2346830\n\n\nJames, G., Witten, D., Hastie, T., & Tibshirani, R. (2013). An Introduction to Statistical Learning. Springer.\n\n\nLapenta, C. (2022). Wine dataset (sklearn) machine learning project. Kaggle notebook. https://www.kaggle.com/code/cristianlapenta/wine-dataset-sklearn-machine-learning-project\n\n\nLê, S., Josse, J., & Husson, F. (2008). FactoMineR: An R Package for Multivariate Analysis. Journal of Statistical Software, 25(1), 1-18. https://doi.org/10.18637/jss.v025.i01\n\n\nMurtagh, F., & Legendre, P. (2014). Ward’s hierarchical agglomerative clustering method: which algorithms implement Ward’s criterion? Journal of Classification, 31(3), 274-295. https://doi.org/10.1007/s00357-014-9161-z\n\n\nR Core Team. (2026). R: A Language and Environment for Statistical Computing. R Foundation for Statistical Computing. https://www.R-project.org/"
+  }
+]

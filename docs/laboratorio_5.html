@@ -2,18 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.32">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Mariana dos Santos Moreno">
 
-<title>Laboratorio 5 - Aprendizaje no supervisado – Métodos Estadísticos en Recursos Naturales</title>
+<title>Agrupamiento no supervisado de vinos según su composición química – Métodos Estadísticos en Recursos Naturales - AGP3138</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -53,16 +59,16 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-3b887c14be1ff527117c6e50b7e7a3de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-7483f8627d4f1600aaea63c08191c6f4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "language": {
-    "search-no-results-text": "Sin resultados",
+    "search-no-results-text": "No se han encontrado resultados",
     "search-matching-documents-text": "documentos encontrados",
     "search-copy-link-title": "Copiar el enlace en la búsqueda",
     "search-hide-matches-text": "Ocultar resultados adicionales",
@@ -88,7 +94,7 @@ div.csl-indent {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Métodos Estadísticos en Recursos Naturales</span>
+    <span class="navbar-title">Métodos Estadísticos en Recursos Naturales - AGP3138</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -102,23 +108,23 @@ div.csl-indent {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./laboratorio_1.html"> 
-<span class="menu-text">Laboratorio 1</span></a>
+<span class="menu-text">Lab 1 - Regresión lineal</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./laboratorio_2.html"> 
-<span class="menu-text">Laboratorio 2</span></a>
+<span class="menu-text">Lab 2 - Modelos mixtos</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./laboratorio_3.html"> 
-<span class="menu-text">Laboratorio 3</span></a>
+<span class="menu-text">Lab 3 - GLM</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./laboratorio_4.html"> 
-<span class="menu-text">Laboratorio 4</span></a>
+<span class="menu-text">Lab 4 - Clasificación</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./laboratorio_5.html" aria-current="page"> 
-<span class="menu-text">Laboratorio 5</span></a>
+<span class="menu-text">Lab 5 - Clustering</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./trabajo_final.html"> 
@@ -140,11 +146,16 @@ div.csl-indent {
     <h2 id="toc-title">En esta página</h2>
    
   <ul>
-  <li><a href="#contexto" id="toc-contexto" class="nav-link active" data-scroll-target="#contexto">Contexto</a></li>
-  <li><a href="#método" id="toc-método" class="nav-link" data-scroll-target="#método">Método</a></li>
-  <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados">Resultados</a></li>
-  <li><a href="#conclusión" id="toc-conclusión" class="nav-link" data-scroll-target="#conclusión">Conclusión</a></li>
-  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">Referencias</a></li>
+  <li><a href="#contexto" id="toc-contexto" class="nav-link active" data-scroll-target="#contexto">📈 Contexto</a></li>
+  <li><a href="#metodología" id="toc-metodología" class="nav-link" data-scroll-target="#metodología">🧪 Metodología</a></li>
+  <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados">🔢 Resultados</a>
+  <ul class="collapse">
+  <li><a href="#los-vinos-forman-tres-grupos" id="toc-los-vinos-forman-tres-grupos" class="nav-link" data-scroll-target="#los-vinos-forman-tres-grupos">Los vinos forman tres grupos</a></li>
+  <li><a href="#ward-y-k-means-coinciden" id="toc-ward-y-k-means-coinciden" class="nav-link" data-scroll-target="#ward-y-k-means-coinciden">Ward y K-means coinciden</a></li>
+  <li><a href="#un-random-forest-reconoce-los-grupos" id="toc-un-random-forest-reconoce-los-grupos" class="nav-link" data-scroll-target="#un-random-forest-reconoce-los-grupos">Un Random Forest reconoce los grupos</a></li>
+  </ul></li>
+  <li><a href="#conclusiones" id="toc-conclusiones" class="nav-link" data-scroll-target="#conclusiones">📝 Conclusiones</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">📚 Referencias</a></li>
   </ul>
 </nav>
     </div>
@@ -153,21 +164,28 @@ div.csl-indent {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Laboratorio 5 - Aprendizaje no supervisado</h1>
-<p class="subtitle lead">Métodos Estadísticos en Recursos Naturales (AGP3138)</p>
+<h1 class="title">Agrupamiento no supervisado de vinos según su composición química</h1>
+<p class="subtitle lead">Laboratorio 5 del curso AGP3138 Métodos Estadísticos en Recursos Naturales</p>
 </div>
 
 
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Autor/a</div>
+  <div class="quarto-title-meta-heading">Afiliación</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author"><a href="https://github.com/runaweay">Mariana dos Santos Moreno</a> </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            Doctorado en Ciencias de la Agricultura y la Naturaleza, PUC Chile
+          </p>
+      </div>
+  </div>
 
 <div class="quarto-title-meta">
 
-    <div>
-    <div class="quarto-title-meta-heading">Autor/a</div>
-    <div class="quarto-title-meta-contents">
-             <p>Mariana dos Santos Moreno </p>
-          </div>
-  </div>
-    
+      
     <div>
     <div class="quarto-title-meta-heading">Fecha de publicación</div>
     <div class="quarto-title-meta-contents">
@@ -183,13 +201,29 @@ div.csl-indent {
 </header>
 
 
+<section id="contexto" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="contexto">📈 Contexto</h2>
+<p>En el aprendizaje no supervisado no hay una clase conocida, y el objetivo es encontrar grupos de observaciones parecidas <span class="citation" data-cites="james2013">(<a href="#ref-james2013" role="doc-biblioref">James et&nbsp;al., 2013</a>)</span>. Como cada algoritmo puede producir grupos distintos, conviene comparar varios métodos y comprobar si un modelo supervisado reconoce los mismos grupos.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Datos del curso
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Los datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.</p>
+</div>
+</div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Pregunta
+<span class="screen-reader-only">Nota</span>🙋🏻 Pregunta
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -198,68 +232,83 @@ Pregunta
 </div>
 
 <div class="no-row-height column-margin column-container"><div class="">
-<p>Glosario</p>
+<p><strong>Glosario</strong></p>
 <ul>
-<li>Ward.D2 - agrupamiento jerárquico que minimiza la varianza interna.</li>
-<li>Silhouette - índice de cohesión y separación de los grupos.</li>
-<li>FLAVON - flavonoides.</li>
+<li><strong>Ward.D2</strong> - agrupamiento jerárquico que minimiza la varianza interna.</li>
+<li><strong>Silhouette</strong> - índice de cohesión y separación de los grupos.</li>
+<li><strong>FLAVON</strong> - flavonoides.</li>
 </ul>
-</div></div><section id="contexto" class="level1">
-<h1>Contexto</h1>
-<p>La base Wine de la UCI <span class="citation" data-cites="aeberhard1991">(<a href="#ref-aeberhard1991" role="doc-biblioref">Aeberhard &amp; Forina, 1991</a>)</span> reúne vinos de una misma región de Italia, caracterizados por su composición química.</p>
+</div></div></section>
+<section id="metodología" class="level2">
+<h2 class="anchored" data-anchor-id="metodología">🧪 Metodología</h2>
+<p><strong>Datos</strong> - la base Wine de la UCI <span class="citation" data-cites="aeberhard1991">(<a href="#ref-aeberhard1991" role="doc-biblioref">Aeberhard &amp; Forina, 1991</a>)</span>, con 178 vinos de una misma región de Italia descritos por 13 variables químicas.</p>
+<p><strong>Análisis</strong> - las variables se estandarizaron (Z). Se aplicaron Ward.D2 con distancia euclidiana <span class="citation" data-cites="murtagh2014">(<a href="#ref-murtagh2014" role="doc-biblioref">Murtagh &amp; Legendre, 2014</a>)</span> y K-means <span class="citation" data-cites="hartigan1979">(<a href="#ref-hartigan1979" role="doc-biblioref">Hartigan &amp; Wong, 1979</a>)</span>, y el número de grupos se eligió con el método del codo y el índice de silhouette. Los grupos se visualizaron con PCA <span class="citation" data-cites="le2008">(<a href="#ref-le2008" role="doc-biblioref">Lê et&nbsp;al., 2008</a>)</span> y se validaron con un Random Forest (70/30). El flujo de trabajo se adaptó de <span class="citation" data-cites="lapenta2022">Lapenta (<a href="#ref-lapenta2022" role="doc-biblioref">2022</a>)</span>.</p>
+<p><strong>Herramientas</strong> - R <span class="citation" data-cites="rcore2026">(<a href="#ref-rcore2026" role="doc-biblioref">R Core Team, 2026</a>)</span>, con <code>R/05_lab5_no_supervisado.R</code>.</p>
 </section>
-<section id="método" class="level1">
-<h1>Método</h1>
-<p>Las variables se estandarizaron (Z). Se aplicaron Ward.D2 con distancia euclidiana <span class="citation" data-cites="murtagh2014">(<a href="#ref-murtagh2014" role="doc-biblioref">Murtagh &amp; Legendre, 2014</a>)</span> y K-means <span class="citation" data-cites="hartigan1979">(<a href="#ref-hartigan1979" role="doc-biblioref">Hartigan &amp; Wong, 1979</a>)</span>, y el número de grupos se eligió con el método del codo y el índice de silhouette. Los grupos se visualizaron con PCA <span class="citation" data-cites="le2008">(<a href="#ref-le2008" role="doc-biblioref">Lê et&nbsp;al., 2008</a>)</span> y se validaron con un Random Forest (70/30). El flujo de trabajo se adaptó de <span class="citation" data-cites="lapenta2022">Lapenta (<a href="#ref-lapenta2022" role="doc-biblioref">2022</a>)</span> y el código está en <code>R/05_lab5_no_supervisado.R</code>.</p>
-</section>
-<section id="resultados" class="level1">
-<h1>Resultados</h1>
-<p>El dendrograma separa las muestras en tres grupos (<a href="#fig-dendrograma" class="quarto-xref">Figura&nbsp;1</a>), lo mismo que indican el codo y el silhouette, cuyo máximo (0,28) ocurre con k = 3.</p>
+<section id="resultados" class="level2">
+<h2 class="anchored" data-anchor-id="resultados">🔢 Resultados</h2>
+<section id="los-vinos-forman-tres-grupos" class="level3">
+<h3 class="anchored" data-anchor-id="los-vinos-forman-tres-grupos">Los vinos forman tres grupos</h3>
+<p>El dendrograma muestra cómo se unen las muestras según su parecido. Separa los vinos en tres grupos (<a href="#fig-dendrograma" class="quarto-xref">Figura&nbsp;1</a>), lo mismo que indican el codo y el silhouette, cuyo máximo (0,28) ocurre con k = 3.</p>
 <div id="fig-dendrograma" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dendrograma con tres grandes ramas, cada una encerrada en un rectángulo de color.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-dendrograma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="outputs/figures/lab05/dendrograma.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;1. Dendrograma de Ward con los tres grupos marcados. Elaboración de @runaweay."><img src="outputs/figures/lab05/dendrograma.png" class="img-fluid figure-img" style="width:80.0%" alt="Dendrograma con tres grandes ramas, cada una encerrada en un rectángulo de color."></a>
+<a href="outputs/figures/lab05/dendrograma.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;1. Dendrograma de Ward con los tres grupos marcados. Elaboración: @runaweay."><img src="outputs/figures/lab05/dendrograma.png" class="img-fluid figure-img" style="width:80.0%" alt="Dendrograma con tres grandes ramas, cada una encerrada en un rectángulo de color."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dendrograma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;1. Dendrograma de Ward con los tres grupos marcados. Elaboración de @runaweay.
+Figura&nbsp;1. Dendrograma de Ward con los tres grupos marcados. Elaboración: @runaweay.
 </figcaption>
 </figure>
 </div>
-<p>Ward y K-means asignan casi igual las muestras, y en el PCA los tres grupos de K-means quedan bien separados (<a href="#fig-pca" class="quarto-xref">Figura&nbsp;2</a>). El grupo 1 tiene más alcohol, flavonoides y prolina; el grupo 2, menos alcohol, color y prolina; el grupo 3, más ácido málico e intensidad de color.</p>
+</section>
+<section id="ward-y-k-means-coinciden" class="level3">
+<h3 class="anchored" data-anchor-id="ward-y-k-means-coinciden">Ward y K-means coinciden</h3>
+<p>Si dos algoritmos distintos encuentran los mismos grupos, la estructura es más confiable. Ward y K-means asignan casi igual las muestras, y en el PCA los tres grupos de K-means quedan bien separados (<a href="#fig-pca" class="quarto-xref">Figura&nbsp;2</a>). El grupo 1 tiene más alcohol, flavonoides y prolina; el grupo 2, menos alcohol, color y prolina; el grupo 3, más ácido málico e intensidad de color.</p>
 <div id="fig-pca" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tres nubes de puntos con elipses, separadas en las dos primeras componentes principales.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="outputs/figures/lab05/pca_kmeans.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;2. Muestras de vino en las dos primeras componentes principales, coloreadas según el grupo de K-means. Elaboración de @runaweay."><img src="outputs/figures/lab05/pca_kmeans.png" class="img-fluid figure-img" style="width:70.0%" alt="Tres nubes de puntos con elipses, separadas en las dos primeras componentes principales."></a>
+<a href="outputs/figures/lab05/pca_kmeans.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;2. Muestras de vino en las dos primeras componentes principales, coloreadas según el grupo de K-means. Elaboración: @runaweay."><img src="outputs/figures/lab05/pca_kmeans.png" class="img-fluid figure-img" style="width:70.0%" alt="Tres nubes de puntos con elipses, separadas en las dos primeras componentes principales."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2. Muestras de vino en las dos primeras componentes principales, coloreadas según el grupo de K-means. Elaboración de @runaweay.
+Figura&nbsp;2. Muestras de vino en las dos primeras componentes principales, coloreadas según el grupo de K-means. Elaboración: @runaweay.
 </figcaption>
 </figure>
 </div>
-<p>El Random Forest reconoce los grupos con 94 % de accuracy. Las variables más importantes son FLAVON, ALCOH, OD_280, PROLINA e INT.COL (<a href="#fig-importancia5" class="quarto-xref">Figura&nbsp;3</a>).</p>
+</section>
+<section id="un-random-forest-reconoce-los-grupos" class="level3">
+<h3 class="anchored" data-anchor-id="un-random-forest-reconoce-los-grupos">Un Random Forest reconoce los grupos</h3>
+<p>Un modelo supervisado entrenado con los grupos permite comprobar si son reproducibles. El Random Forest los reconoce con 94% de accuracy, y las variables más importantes son FLAVON, ALCOH, OD_280, PROLINA e INT.COL (<a href="#fig-importancia5" class="quarto-xref">Figura&nbsp;3</a>).</p>
 <div id="fig-importancia5" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras horizontales; FLAVON y ALCOH tienen la mayor importancia y CENIZ la menor.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-importancia5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="outputs/figures/lab05/importancia_rf.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;3. Importancia de las variables químicas en el Random Forest. Elaboración de @runaweay."><img src="outputs/figures/lab05/importancia_rf.png" class="img-fluid figure-img" style="width:60.0%" alt="Barras horizontales; FLAVON y ALCOH tienen la mayor importancia y CENIZ la menor."></a>
+<a href="outputs/figures/lab05/importancia_rf.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;3. Importancia de las variables químicas en el Random Forest. Elaboración: @runaweay."><img src="outputs/figures/lab05/importancia_rf.png" class="img-fluid figure-img" style="width:60.0%" alt="Barras horizontales; FLAVON y ALCOH tienen la mayor importancia y CENIZ la menor."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-importancia5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;3. Importancia de las variables químicas en el Random Forest. Elaboración de @runaweay.
+Figura&nbsp;3. Importancia de las variables químicas en el Random Forest. Elaboración: @runaweay.
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="conclusión" class="level1">
-<h1>Conclusión</h1>
-<p>La estructura de tres grupos es robusta, puesto que no depende del algoritmo y un modelo supervisado la reproduce.</p>
 </section>
-<section id="referencias" class="level1">
-<h1>Referencias</h1>
+<section id="conclusiones" class="level2">
+<h2 class="anchored" data-anchor-id="conclusiones">📝 Conclusiones</h2>
+<ul>
+<li>La estructura de tres grupos es robusta, puesto que no depende del algoritmo.</li>
+<li>Un modelo supervisado reproduce los grupos, con los flavonoides y el alcohol como variables principales.</li>
+</ul>
+<p>El código está en el <a href="https://github.com/runaweay/statistics_1st-semester">repositorio</a>.</p>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">📚 Referencias</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-aeberhard1991" class="csl-entry" role="listitem">
 Aeberhard, S., &amp; Forina, M. (1991). <em>Wine [Dataset]</em>. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5PC7J">https://doi.org/10.24432/C5PC7J</a>
 </div>
 <div id="ref-hartigan1979" class="csl-entry" role="listitem">
 Hartigan, J. A., &amp; Wong, M. A. (1979). Algorithm AS 136: A K-means clustering algorithm. <em>Journal of the Royal Statistical Society: Series C (Applied Statistics)</em>, <em>28</em>(1), 100-108. <a href="https://doi.org/10.2307/2346830">https://doi.org/10.2307/2346830</a>
+</div>
+<div id="ref-james2013" class="csl-entry" role="listitem">
+James, G., Witten, D., Hastie, T., &amp; Tibshirani, R. (2013). <em>An Introduction to Statistical Learning</em>. Springer.
 </div>
 <div id="ref-lapenta2022" class="csl-entry" role="listitem">
 Lapenta, C. (2022). <em>Wine dataset (sklearn) machine learning project</em>. Kaggle notebook. <a href="https://www.kaggle.com/code/cristianlapenta/wine-dataset-sklearn-machine-learning-project">https://www.kaggle.com/code/cristianlapenta/wine-dataset-sklearn-machine-learning-project</a>
@@ -269,6 +318,9 @@ Lê, S., Josse, J., &amp; Husson, F. (2008). FactoMineR: An R Package for Multiv
 </div>
 <div id="ref-murtagh2014" class="csl-entry" role="listitem">
 Murtagh, F., &amp; Legendre, P. (2014). Ward’s hierarchical agglomerative clustering method: which algorithms implement Ward’s criterion? <em>Journal of Classification</em>, <em>31</em>(3), 274-295. <a href="https://doi.org/10.1007/s00357-014-9161-z">https://doi.org/10.1007/s00357-014-9161-z</a>
+</div>
+<div id="ref-rcore2026" class="csl-entry" role="listitem">
+R Core Team. (2026). <em>R: A Language and Environment for Statistical Computing</em>. R Foundation for Statistical Computing. <a href="https://www.R-project.org/">https://www.R-project.org/</a>
 </div>
 </div>
 
@@ -327,13 +379,14 @@ Murtagh, F., &amp; Legendre, P. (2014). Ward’s hierarchical agglomerative clus
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
