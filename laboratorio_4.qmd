@@ -1,6 +1,6 @@
 ---
 title: "Regresión logística y Random Forest para clasificar diabetes"
-subtitle: "Laboratorio 4 del curso AGP3138 Métodos Estadísticos en Recursos Naturales, impartido por el Prof. Horacio Gilabert"
+subtitle: "Laboratorio 4 del curso AGP3138 Métodos Estadísticos en Recursos Naturales"
 author:
   - name: Mariana dos Santos Moreno
     url: https://github.com/runaweay
@@ -13,23 +13,23 @@ date: last-modified
 source(here::here("R", "quarto_helpers.R"))
 ```
 
-## 🌄 Contexto
+## 📈 Contexto
 
 Clasificar consiste en asignar cada observación a una clase a partir de sus variables. Los modelos interpretables, como la regresión logística, compiten con algoritmos de aprendizaje automático, como el Random Forest, que suelen predecir bien pero se explican peor [@breiman2001cultures]. Este laboratorio compara ambos enfoques en un mismo problema.
 
-::: {.callout-warning}
+::: callout-warning
 ## Datos del curso
 
 Los datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
 :::
 
-::: {.callout-note}
+::: callout-note
 ## 🙋🏻 Pregunta
 
 Qué método clasifica mejor a mujeres con y sin diabetes, una regresión logística o un Random Forest?
 :::
 
-::: {.column-margin}
+::: column-margin
 **Glosario**
 
 - **GLUC** - glucosa plasmática.

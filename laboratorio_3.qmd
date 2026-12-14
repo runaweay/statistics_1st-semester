@@ -1,6 +1,6 @@
 ---
 title: "GLM binomial para la presencia del hongo *Cordyceps castedini*"
-subtitle: "Laboratorio 3 del curso AGP3138 Métodos Estadísticos en Recursos Naturales, impartido por el Prof. Horacio Gilabert"
+subtitle: "Laboratorio 3 del curso AGP3138 Métodos Estadísticos en Recursos Naturales"
 author:
   - name: Mariana dos Santos Moreno
     url: https://github.com/runaweay
@@ -8,23 +8,23 @@ author:
 date: last-modified
 ---
 
-## 🌄 Contexto
+## 📈 Contexto
 
 Cuando la respuesta es presencia o ausencia, la regresión lineal no sirve y se usa un modelo lineal generalizado (GLM) binomial [@dunn2018]. Este laboratorio modela la presencia de un hongo que infecta árboles en celdas espaciales, a partir del clima, de la cobertura de pinos y de la infección en las celdas vecinas.
 
-::: {.callout-warning}
+::: callout-warning
 ## Datos del curso
 
 Los datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
 :::
 
-::: {.callout-note}
+::: callout-note
 ## 🙋🏻 Pregunta
 
 Qué variables predicen la presencia del hongo *Cordyceps castedini* en celdas espaciales?
 :::
 
-::: {.column-margin}
+::: column-margin
 **Glosario**
 
 - **MPB** - número de árboles infectados en la celda.
@@ -45,7 +45,7 @@ Qué variables predicen la presencia del hongo *Cordyceps castedini* en celdas e
 
 ### La cobertura de pinos y los vecinos infectados aumentan la infección
 
-Los odds ratios indican cuánto cambia la probabilidad de infección con cada variable. Las celdas infectadas tienen, en general, más cobertura de pinos (@fig-pinos). En el modelo final, los odds ratios fueron 0,83 para la temperatura (−17% por °C), 1,02 para la cobertura de pinos (+1,9% por punto) y 1,23 para BP1 (+23% por cada árbol infectado vecino). No hubo sobredispersión (0,66).
+Los odds ratios indican cuánto cambia la probabilidad de infección con cada variable. Las celdas infectadas tienen, en general, más cobertura de pinos (@fig-pinos). En el modelo final, los odds ratios fueron 0,83 para la temperatura (-17% por °C), 1,02 para la cobertura de pinos (+1,9% por punto) y 1,23 para BP1 (+23% por cada árbol infectado vecino). No hubo sobredispersión (0,66).
 
 ![Cobertura de pinos según el estado de infección de la celda. Elaboración: \@runaweay.](outputs/figures/lab03/pinecover.png){#fig-pinos fig-alt="Dos violines; el de celdas infectadas tiene la mediana de cobertura de pinos más alta que el de celdas no infectadas." width="65%"}
 

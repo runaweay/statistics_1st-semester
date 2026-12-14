@@ -1,6 +1,6 @@
 ---
 title: "Regresión lineal múltiple del precio de las viviendas de Boston"
-subtitle: "Laboratorio 1 del curso AGP3138 Métodos Estadísticos en Recursos Naturales, impartido por el Prof. Horacio Gilabert"
+subtitle: "Laboratorio 1 del curso AGP3138 Métodos Estadísticos en Recursos Naturales"
 author:
   - name: Mariana dos Santos Moreno
     url: https://github.com/runaweay
@@ -13,23 +13,23 @@ date: last-modified
 source(here::here("R", "quarto_helpers.R"))
 ```
 
-## 🌄 Contexto
+## 📈 Contexto
 
 La regresión lineal múltiple explica una variable a partir de varias otras, pero sus conclusiones dependen de que se cumplan los supuestos del modelo, como la normalidad y la homocedasticidad de los residuos [@kutner2005; @james2013]. Este laboratorio aplica el modelo al precio de las viviendas de Boston y revisa esos supuestos.
 
-::: {.callout-warning}
+::: callout-warning
 ## Datos del curso
 
 Los datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
 :::
 
-::: {.callout-note}
+::: callout-note
 ## 🙋🏻 Pregunta
 
 Qué variables explican el precio de una vivienda en Boston?
 :::
 
-::: {.column-margin}
+::: column-margin
 **Glosario**
 
 - **RM** - número promedio de habitaciones.
@@ -39,7 +39,7 @@ Qué variables explican el precio de una vivienda en Boston?
 
 ## 🧪 Metodología
 
-**Datos** - la base tiene 506 viviendas y 14 variables [@harrison1978]. En la exploración, las variables más asociadas al precio (`Price`) fueron el número de habitaciones (RM, r ≈ 0,69) y el porcentaje de población de bajo estatus (LSTAT, r ≈ −0,74).
+**Datos** - la base tiene 506 viviendas y 14 variables [@harrison1978]. En la exploración, las variables más asociadas al precio (`Price`) fueron el número de habitaciones (RM, r ≈ 0,69) y el porcentaje de población de bajo estatus (LSTAT, r ≈ -0,74).
 
 **Análisis** - se ajustaron tres modelos, `lm1` (RM + LSTAT), `lm2` (RM + LSTAT + NOX + TAX) y `lm3` (RM × LSTAT). Se compararon por R² ajustado, AIC, BIC y ANOVA, y luego se diagnosticó el elegido [@kutner2005; @james2013].
 
@@ -59,7 +59,7 @@ tab("lab01_comparacion_modelos") |>
   kable(col.names = c("Modelo", "R²", "R² ajustado", "AIC", "BIC"))
 ```
 
-El modelo `lm3` explica cerca del 74% de la variación (@tbl-modelos), con Price = -29,12 + 9,70 × RM + 2,19 × LSTAT − 0,48 × RM × LSTAT. Sumar habitaciones aumenta más el precio donde LSTAT es bajo (@fig-interaccion).
+El modelo `lm3` explica cerca del 74% de la variación (@tbl-modelos), con Price = -29,12 + 9,70 × RM + 2,19 × LSTAT - 0,48 × RM × LSTAT. Sumar habitaciones aumenta más el precio donde LSTAT es bajo (@fig-interaccion).
 
 ![Efecto de la interacción entre RM y LSTAT sobre el precio. Elaboración: \@runaweay.](img/informes/lab01_interaccion_rm_lstat.png){#fig-interaccion fig-alt="Tres rectas del precio en función de RM para valores bajos, medios y altos de LSTAT; la pendiente es mayor cuando LSTAT es bajo." width="70%"}
 

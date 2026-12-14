@@ -1,6 +1,6 @@
 ---
 title: "Modelos mixtos para la relación entre diámetro y altura en un inventario forestal"
-subtitle: "Laboratorio 2 del curso AGP3138 Métodos Estadísticos en Recursos Naturales, impartido por el Prof. Horacio Gilabert"
+subtitle: "Laboratorio 2 del curso AGP3138 Métodos Estadísticos en Recursos Naturales"
 author:
   - name: Mariana dos Santos Moreno
     url: https://github.com/runaweay
@@ -14,23 +14,23 @@ source(here::here("R", "quarto_helpers.R"))
 aic2 <- tab("lab02_aic_modelos")
 ```
 
-## 🌄 Contexto
+## 📈 Contexto
 
 La relación entre el diámetro a la altura del pecho (DAP) y la altura sirve para estimar la altura en inventarios forestales. Los árboles están anidados en parcelas y las parcelas en rodales, por lo que las observaciones no son independientes, y los modelos mixtos consideran esa dependencia con efectos aleatorios [@zuur2009].
 
-::: {.callout-warning}
+::: callout-warning
 ## Datos del curso
 
 Los datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
 :::
 
-::: {.callout-note}
+::: callout-note
 ## 🙋🏻 Pregunta
 
 Incorporar la estructura jerárquica del inventario (árboles dentro de parcelas y parcelas dentro de rodales) mejora el modelo entre DAP y altura?
 :::
 
-::: {.column-margin}
+::: column-margin
 **Glosario**
 
 - **DAP** - diámetro a la altura del pecho.

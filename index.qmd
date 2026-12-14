@@ -8,17 +8,17 @@ author:
 date: last-modified
 ---
 
-## 🌄 Contexto
+## 📈 Contexto
 
 Este sitio reúne los cinco laboratorios y el trabajo final del curso Métodos Estadísticos en Recursos Naturales (AGP3138), de la Facultad de Agronomía y Sistemas Naturales de la PUC Chile, impartido por el Prof. Horacio Gilabert con David Morales. La idea central del curso es que ajustar un modelo no basta, pues hay que validarlo [@breiman2001cultures]. Por eso cada laboratorio termina verificando supuestos o evaluando la predicción en datos que el modelo no vio.
 
-::: {.callout-warning}
+::: callout-warning
 ## Datos del curso
 
 Los datos fueron entregados por el profesor responsable del curso, y los del trabajo final pertenecen al ensayo de la Fundación AgroUC. No se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
 :::
 
-::: {.column-margin}
+::: column-margin
 **Glosario**
 
 - **AIC** - criterio de información de Akaike.
@@ -30,7 +30,7 @@ Los datos fueron entregados por el profesor responsable del curso, y los del tra
 ## 📂 Laboratorios
 
 |   | Tema | Datos | Validación |
-|-------------------------|------------------|------------------|------------------|
+|-------------------------------|-----------------|-----------------|-----------------|
 | [Laboratorio 1](laboratorio_1.qmd) | Regresión lineal múltiple | Viviendas de Boston (n = 506) | Supuestos (normalidad, homocedasticidad, autocorrelación, VIF, *outliers*) y métricas de error |
 | [Laboratorio 2](laboratorio_2.qmd) | Modelos mixtos | Inventario forestal, 30 rodales | AIC entre 9 estructuras aleatorias y residuos del modelo final |
 | [Laboratorio 3](laboratorio_3.qmd) | GLM binomial | Celdas con y sin infección fúngica | Sobredispersión; partición 70/30, matriz de confusión, κ y ROC |

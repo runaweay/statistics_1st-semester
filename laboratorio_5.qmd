@@ -1,6 +1,6 @@
 ---
 title: "Agrupamiento no supervisado de vinos según su composición química"
-subtitle: "Laboratorio 5 del curso AGP3138 Métodos Estadísticos en Recursos Naturales, impartido por el Prof. Horacio Gilabert"
+subtitle: "Laboratorio 5 del curso AGP3138 Métodos Estadísticos en Recursos Naturales"
 author:
   - name: Mariana dos Santos Moreno
     url: https://github.com/runaweay
@@ -8,23 +8,23 @@ author:
 date: last-modified
 ---
 
-## 🌄 Contexto
+## 📈 Contexto
 
 En el aprendizaje no supervisado no hay una clase conocida, y el objetivo es encontrar grupos de observaciones parecidas [@james2013]. Como cada algoritmo puede producir grupos distintos, conviene comparar varios métodos y comprobar si un modelo supervisado reconoce los mismos grupos.
 
-::: {.callout-warning}
+::: callout-warning
 ## Datos del curso
 
 Los datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
 :::
 
-::: {.callout-note}
+::: callout-note
 ## 🙋🏻 Pregunta
 
 Existen grupos naturales entre 178 vinos descritos por 13 variables químicas? Y son consistentes entre métodos?
 :::
 
-::: {.column-margin}
+::: column-margin
 **Glosario**
 
 - **Ward.D2** - agrupamiento jerárquico que minimiza la varianza interna.
