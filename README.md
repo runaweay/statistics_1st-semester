@@ -53,7 +53,7 @@ Los datos crudos (`data/raw/`) no se modifican, y todo procesamiento queda en `d
 
 ## 🔁 Reproducibilidad
 
-Desarrollado con R 4.3.3 y Quarto. Las versiones de los paquetes están en `renv.lock`, y las rutas usan `here()`, sin `setwd()` ni rutas absolutas.
+Desarrollado con R 4.6.2 y Quarto. Las versiones de los paquetes están en `renv.lock`, y las rutas usan `here()`, sin `setwd()` ni rutas absolutas.
 
 1.  Clonar el repositorio y abrir `statistics_1st-semester.Rproj` en RStudio.
 2.  Pedir los datos al profesor del curso y guardarlos en `data/raw/` con los nombres de `data/README.md`. El trabajo final no se puede reproducir, pues sus datos y scripts no son públicos.
