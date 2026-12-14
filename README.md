@@ -1,60 +1,76 @@
-# Métodos Estadísticos en Recursos Naturales (AGP3138)
+# Métodos Estadísticos en Recursos Naturales (AGP3138) - Laboratorios y trabajo final
 
-Laboratorios y trabajo final del curso impartido por el Prof. Horacio Gilabert, con David Morales, en la Facultad de Agronomía y Sistemas Naturales de la PUC Chile (primer semestre de 2026). Autora Mariana dos Santos Moreno ([\@runaweay](https://github.com/runaweay)), con Tomás Guajardo Rodríguez como coautor del trabajo final.
+**Autora:** Mariana dos Santos Moreno (@runaweay); **Profesor:** Prof. Horacio Gilabert, con David Morales; **Coautor del trabajo final:** Tomás Guajardo Rodríguez
 
-Los resultados, el contexto, las figuras y las conclusiones están en https://runaweay.github.io/statistics_1st-semester/, con una pestaña por laboratorio. Este README describe solo el repositorio, así que para más información consulta el HTML.
+Cinco laboratorios y el trabajo final del curso AGP3138 Métodos Estadísticos en Recursos Naturales (Facultad de Agronomía y Sistemas Naturales, PUC Chile, 1.er semestre 2026). Lo cursé al inicio del doctorado y aquí lo reorganicé como proyecto reproducible.
 
-## ℹ️ Índice
+⚠️ **Los datos, los informes y el material del curso no están en este repositorio**, pues los datos fueron entregados por el profesor o pertenecen al ensayo de la Fundación AgroUC. Aquí están solo el código, las tablas de resultados y las figuras que elaboré. ⚠️
 
-1.  [Descripción](#descripción)
-2.  [Estructura](#estructura)
-3.  [Datos y validación](#datos-y-validación)
-4.  [Reproducibilidad](#reproducibilidad)
-5.  [Uso de IA y créditos](#uso-de-ia-y-créditos)
+> Para ver los resultados, ir al sitio <https://runaweay.github.io/statistics_1st-semester/>.
+> Allí están el contexto, los métodos, las figuras, las conclusiones y las referencias de cada laboratorio.
 
-## 📄 Descripción
+## 📂 Contenido
 
-El repositorio contiene cinco laboratorios (regresión lineal, modelos mixtos, GLM, clasificación supervisada y clustering) y un trabajo final sobre el efecto de los cultivos de cobertura en las propiedades físicas del suelo y el rendimiento del maíz (Pirque, AgroUC). En todos, el foco del curso es validar los modelos y no solo ajustarlos.
+- [Preguntas](#-preguntas)
+- [Estructura del repositorio](#-estructura-del-repositorio)
+- [Validación de los datos](#-validación-de-los-datos)
+- [Reproducibilidad](#-reproducibilidad)
+- [Uso de inteligencia artificial](#-uso-de-inteligencia-artificial)
+- [Créditos](#-créditos)
 
-## ⚙️ Estructura
+## ❓ Preguntas
 
-```         
-├── index.qmd               #páginas quarto con la historia completa (docs/)
-├── laboratorio_1–5.qmd
+1. **Laboratorio 1** - Qué variables explican el precio de una vivienda en Boston?
+2. **Laboratorio 2** - Incorporar la jerarquía de un inventario forestal mejora el modelo entre diámetro y altura?
+3. **Laboratorio 3** - Qué variables predicen la presencia de un hongo en celdas espaciales?
+4. **Laboratorio 4** - Qué clasifica mejor la diabetes, una regresión logística o un Random Forest?
+5. **Laboratorio 5** - Existen grupos naturales entre 178 vinos, y son consistentes entre métodos?
+6. **Trabajo final** - Cómo afectan dos cultivos de cobertura a las propiedades físicas del suelo y al rendimiento del maíz?
+
+## 📁 Estructura del repositorio
+
+```
+statistics_1st-semester/
+├── index.qmd, _quarto.yml           #sitio del curso (Quarto)
+├── laboratorio_1.qmd a _5.qmd       #una página por laboratorio
 ├── trabajo_final.qmd
 ├── R/
-│   ├── 00_setup.R          #paquetes, rutas, tema y funciones
-│   ├── 01–05_lab*.R        # n script por laboratorio
-│   ├── 06_tf_*.R           #trabajo final, modelos principales
-│   ├── 07_tf_*.R           #trabajo final, análisis de sensibilidad
-│   └── 99_ejecutar_todo.R
-├── data/
-│   ├── raw/                #datos crudos sin modificar (ver data/README.md)
-│   └── processed/          #datos listos para modelar
-├── outputs/figures|tables  #generados por los scripts
-├── img/informes/           #figura de interacción del Laboratorio 1 (del informe entregado)
-├── reports/                #informes PDF entregados
-├── docs/                   #sitio renderizado (github pages)
+│   ├── 00_setup.R                   #paquetes, rutas, tema y funciones
+│   ├── 01_lab1 a 05_lab5_*.R        #un script por laboratorio
+│   ├── 06_tf_*.R, 07_tf_*.R         #trabajo final y análisis de sensibilidad
+│   ├── 99_ejecutar_todo.R
+│   └── quarto_helpers.R             #funciones que usan las páginas
+├── data/                            #datos (no incluidos), raw/ crudos y processed/ procesados
+├── outputs/figures/, outputs/tables/ #generados por los scripts
+├── img/informes/                    #figura de interacción del laboratorio 1
+├── assets/                          #estilo APA y CSS del sitio
+├── docs/                            #sitio generado (GitHub Pages)
 ├── references.bib
-└── renv.lock
+└── renv/, renv.lock                 #versiones de los paquetes
 ```
 
-`course_material/` (diapositivas, apuntes y artículos) queda solo en la copia local, pues está en `.gitignore`.
+## ✅ Validación de los datos
 
-## 📊 Datos y validación
+Los datos crudos (`data/raw/`) no se modifican, y todo procesamiento queda en `data/processed/`. Antes de modelar, los scripts revisan la estructura de los datos, por ejemplo el número de rodales del laboratorio 2 y, en el trabajo final, las dimensiones, el diseño balanceado, los rangos físicamente posibles y los `NA` sin imputar. El detalle de cada archivo está en `data/README.md`.
 
-Los laboratorios usan bases entregadas por el curso y el trabajo final usa mediciones de terreno, que no se publican. Los datos crudos y los procesados están en carpetas separadas, y los scripts validan la estructura de los datos (dimensiones, diseño balanceado, rangos plausibles y `NA` sin imputar) antes de modelar. El detalle de cada laboratorio está en el HTML.
+## 🔁 Reproducibilidad
 
-## 🔄 Reproducibilidad
+Desarrollado con R 4.3.3 y Quarto. Las versiones de los paquetes están en `renv.lock`, y las rutas usan `here()`, sin `setwd()` ni rutas absolutas.
 
-``` r
-renv::restore()
-source("R/99_ejecutar_todo.R")
-quarto::quarto_render()
-```
+1. Clonar el repositorio y abrir `statistics_1st-semester.Rproj` en RStudio.
+2. Pedir los datos al profesor del curso y guardarlos en `data/raw/` con los nombres de `data/README.md`. Los datos del trabajo final no son públicos.
+3. Instalar los paquetes con las mismas versiones con `renv::restore()`.
+4. Ejecutar `source("R/99_ejecutar_todo.R")`, que corre los scripts y regenera `outputs/`.
+5. En la Terminal, desde la carpeta raíz, ejecutar `quarto render` para actualizar el sitio en `docs/`.
 
-Los cinco laboratorios se reproducen con los datos del repositorio. Los datos del trabajo final no son públicos, por lo que el repositorio incluye los scripts y los resultados (`outputs/`), pero no las planillas.
+## 👾 Uso de inteligencia artificial
 
-## 👾 Uso de IA y créditos
+Usé Claude (Anthropic) para reorganizar este repositorio en diciembre de 2026 y verificar que los cinco laboratorios y el trabajo final reprodujeran los resultados entregados. Los análisis, las decisiones metodológicas y las interpretaciones son los de los informes originales, hechos por mí (y con Tomás Guajardo en el trabajo final). Revisé el contenido final.
 
-La reorganización del repositorio se hizo con ayuda de Claude (Anthropic), y los detalles están en el HTML. Los análisis y las interpretaciones son los de los informes originales. Las figuras son de @runaweay, así que si las usas, cita la fuente. Los datos del trabajo final vienen del ensayo de cultivos de cobertura de la Estación Experimental de Pirque, Chile.
+## 🙌 Créditos
+
+- Prof. Horacio Gilabert y David Morales, por el curso AGP3138 y los datos de los laboratorios.
+- Tomás Guajardo Rodríguez, coautor del trabajo final, con datos del ensayo de cultivos de cobertura de la Estación Experimental de Pirque (Fundación AgroUC), entregados por la Prof. Dr. Leah R.
+- Prof. Sara Acevedo, por las buenas prácticas de organización del curso Visualización de datos medioambientales con R.
+- Paquetes de R tidyverse, lme4, lmerTest, nlme, emmeans, car, caret, randomForest, pROC, cluster, FactoMineR, factoextra y renv; sitio hecho con Quarto.
+- Figuras de elaboración propia (@runaweay). Si las usa, por favor cite este repositorio.
