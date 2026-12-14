@@ -15,7 +15,7 @@ Este sitio reúne los cinco laboratorios y el trabajo final del curso Métodos E
 ::: callout-warning
 ## Datos del curso
 
-Los datos fueron entregados por el profesor responsable del curso, y los del trabajo final pertenecen al ensayo de la Fundación AgroUC. No se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
+Los datos fueron entregados por el profesor responsable del curso, y los del trabajo final pertenecen a un proyecto de investigación. No se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
 :::
 
 ::: column-margin
@@ -36,7 +36,7 @@ Los datos fueron entregados por el profesor responsable del curso, y los del tra
 | [Laboratorio 3](laboratorio_3.qmd) | GLM binomial | Celdas con y sin infección fúngica | Sobredispersión; partición 70/30, matriz de confusión, κ y ROC |
 | [Laboratorio 4](laboratorio_4.qmd) | Clasificación supervisada | Diabetes en mujeres Pima (n = 768) | Partición 70/30 estratificada; accuracy, sensibilidad, especificidad y AUC |
 | [Laboratorio 5](laboratorio_5.qmd) | Clustering | Vinos (n = 178, 13 variables) | Codo y silhouette; concordancia Ward y K-means; Random Forest 70/30 |
-| [Trabajo final](trabajo_final.qmd) | Modelos mixtos, PCA y regresión | Ensayo de cultivos de cobertura en Pirque | Supuestos de los residuos y análisis de sensibilidad con datos sin promediar |
+| [Trabajo final](trabajo_final.qmd) | Modelos mixtos | Cultivos de cobertura y suelo | Supuestos de los residuos y análisis de sensibilidad |
 
 Cada página presenta el contexto, la pregunta, la metodología, los resultados, las conclusiones y las referencias.
 
@@ -45,7 +45,7 @@ Cada página presenta el contexto, la pregunta, la metodología, los resultados,
 - Validar es parte del modelo. En el Laboratorio 1, un R^2^ de 0,74 convivía con supuestos incumplidos, y en el Laboratorio 3 una accuracy de 88% ocultaba una sensibilidad baja.
 - La estructura de los datos manda. La jerarquía (Laboratorio 2) y las medidas repetidas (trabajo final) se modelan con efectos aleatorios, ya que ignorarlas infla la significancia.
 - Interpretabilidad frente a predicción [@breiman2001cultures]. Cuando el desempeño es similar (Laboratorio 4), conviene el modelo que se puede explicar.
-- La consistencia entre métodos da confianza. Así ocurrió con Ward, K-means y Random Forest (Laboratorio 5), y con los datos promediados frente a los no promediados (trabajo final).
+- La consistencia entre métodos da confianza. Así ocurrió con Ward, K-means y Random Forest (Laboratorio 5), y en el análisis de sensibilidad del trabajo final.
 
 ## 💻 Código
 
