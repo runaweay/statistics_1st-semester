@@ -10,13 +10,13 @@ date: last-modified
 source(here::here("R", "quarto_helpers.R"))
 ```
 
-::: {.callout-note}
+::: callout-note
 ## Pregunta
 
 Qué variables explican el precio de una vivienda en Boston?
 :::
 
-::: {.column-margin}
+::: column-margin
 Glosario
 
 - RM - número promedio de habitaciones.
@@ -24,15 +24,15 @@ Glosario
 - VIF - factor de inflación de la varianza.
 :::
 
-# Contexto
+# 📄 Contexto
 
 La base tiene 506 viviendas y 14 variables [@harrison1978]. En la exploración, las variables más asociadas al precio (`Price`) fueron el número de habitaciones (RM, r ≈ 0,69) y el porcentaje de población de bajo estatus (LSTAT, r ≈ −0,74).
 
-# Método
+# 🧪 Método
 
 Se ajustaron tres modelos, `lm1` (RM + LSTAT), `lm2` (RM + LSTAT + NOX + TAX) y `lm3` (RM × LSTAT). Se compararon por R² ajustado, AIC, BIC y ANOVA, y luego se diagnosticó el elegido [@kutner2005; @james2013]. El código está en `R/01_lab1_regresion_lineal.R`.
 
-# Resultados
+# 🔢 Resultados
 
 ```{r}
 #| label: tbl-modelos
@@ -42,19 +42,19 @@ tab("lab01_comparacion_modelos") |>
   kable(col.names = c("Modelo", "R²", "R² ajustado", "AIC", "BIC"))
 ```
 
-El modelo `lm3` explica cerca del 74 % de la variación (@tbl-modelos), con Price = −29,12 + 9,70 × RM + 2,19 × LSTAT − 0,48 × RM × LSTAT. Sumar habitaciones aumenta más el precio donde LSTAT es bajo (@fig-interaccion).
+El modelo `lm3` explica cerca del 74% de la variación (@tbl-modelos), con Price = -29,12 + 9,70 × RM + 2,19 × LSTAT − 0,48 × RM × LSTAT. Sumar habitaciones aumenta más el precio donde LSTAT es bajo (@fig-interaccion).
 
-![Efecto de la interacción entre RM y LSTAT sobre el precio, figura del informe entregado. Elaboración de \@runaweay.](img/informes/lab01_interaccion_rm_lstat.png){#fig-interaccion fig-alt="Tres rectas del precio en función de RM para valores bajos, medios y altos de LSTAT; la pendiente es mayor cuando LSTAT es bajo." width=70%}
+![Efecto de la interacción entre RM y LSTAT sobre el precio, figura del informe entregado. Elaboración de \@runaweay.](img/informes/lab01_interaccion_rm_lstat.png){#fig-interaccion fig-alt="Tres rectas del precio en función de RM para valores bajos, medios y altos de LSTAT; la pendiente es mayor cuando LSTAT es bajo." width="70%"}
 
-La validación muestra que los residuos no son normales (Shapiro-Wilk, p < 0,001), son heterocedásticos (ncvTest, p < 0,01) y están autocorrelacionados (Durbin-Watson). El VIF es alto por la interacción, hay *outliers* y el sesgo es prácticamente cero. Aun así, los valores ajustados siguen de cerca a los observados (@fig-ajuste).
+La validación muestra que los residuos no son normales (Shapiro-Wilk, p \< 0,001), son heterocedásticos (ncvTest, p \< 0,01) y están autocorrelacionados (Durbin-Watson). El VIF es alto por la interacción, hay *outliers* y el sesgo es prácticamente cero. Aun así, los valores ajustados siguen de cerca a los observados (@fig-ajuste).
 
-![Precio observado frente al precio ajustado por `lm3`. Elaboración de \@runaweay.](outputs/figures/lab01/observado_vs_ajustado.png){#fig-ajuste fig-alt="Nube de puntos alrededor de la diagonal, con más dispersión en precios altos." width=70%}
+![Precio observado frente al precio ajustado por `lm3`. Elaboración de \@runaweay.](outputs/figures/lab01/observado_vs_ajustado.png){#fig-ajuste fig-alt="Nube de puntos alrededor de la diagonal, con más dispersión en precios altos." width="70%"}
 
-# Conclusión
+# 📝 Conclusión
 
-La interacción mejora mucho el ajuste, aunque el incumplimiento de los supuestos limita la inferencia, de modo que convendría transformar `Price` o usar modelos robustos. `CHAS` fue significativa (ANOVA, p < 0,001), pero se dejó fuera para mantener un modelo parsimonioso.
+La interacción mejora mucho el ajuste, aunque el incumplimiento de los supuestos limita la inferencia, de modo que convendría transformar `Price` o usar modelos robustos. `CHAS` fue significativa (ANOVA, p \< 0,001), pero se dejó fuera para mantener un modelo parsimonioso.
 
-# Referencias
+# 🗒️ Referencias
 
 ::: {#refs}
 :::
