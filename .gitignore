@@ -26,3 +26,9 @@ reports/
 
 # Respaldos locales
 _to_delete/
+
+# Trabajo final: scripts y resultados no se publican
+R/06_tf_*.R
+R/07_tf_*.R
+outputs/figures/tf/
+outputs/tables/tf_*
