@@ -1,5 +1,5 @@
 # =============================================================================
-# Lab 1 — Regresión lineal múltiple y diagnósticos
+# Laboratorio 1 - Regresión lineal múltiple y diagnósticos
 # Datos: boston.csv (506 viviendas, 14 variables), entregado en el curso
 # Pregunta: ¿qué variables explican el precio de la vivienda (Price)?
 # =============================================================================

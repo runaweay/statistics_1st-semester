@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Mariana dos Santos Moreno">
 
-<title>Lab 5 - Aprendizaje no supervisado – MERN - AGP3138</title>
+<title>Laboratorio 5 - Aprendizaje no supervisado – Métodos Estadísticos en Recursos Naturales</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -46,10 +47,6 @@ div.csl-indent {
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
-<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="site_libs/quarto-search/fuse.min.js"></script>
-<script src="site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -59,23 +56,11 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-7f537555e85d979099ed792706140d7e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-3b887c14be1ff527117c6e50b7e7a3de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "Sin resultados",
     "search-matching-documents-text": "documentos encontrados",
@@ -95,7 +80,7 @@ div.csl-indent {
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 
-<body class="floating nav-fixed quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -103,10 +88,9 @@ div.csl-indent {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">MERN - AGP3138</span>
+    <span class="navbar-title">Métodos Estadísticos en Recursos Naturales</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Buscar"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
@@ -117,24 +101,24 @@ div.csl-indent {
 <span class="menu-text">Inicio</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./lab1.html"> 
-<span class="menu-text">Lab 1</span></a>
+    <a class="nav-link" href="./laboratorio_1.html"> 
+<span class="menu-text">Laboratorio 1</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./lab2.html"> 
-<span class="menu-text">Lab 2</span></a>
+    <a class="nav-link" href="./laboratorio_2.html"> 
+<span class="menu-text">Laboratorio 2</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./lab3.html"> 
-<span class="menu-text">Lab 3</span></a>
+    <a class="nav-link" href="./laboratorio_3.html"> 
+<span class="menu-text">Laboratorio 3</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./lab4.html"> 
-<span class="menu-text">Lab 4</span></a>
+    <a class="nav-link" href="./laboratorio_4.html"> 
+<span class="menu-text">Laboratorio 4</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./lab5.html" aria-current="page"> 
-<span class="menu-text">Lab 5</span></a>
+    <a class="nav-link active" href="./laboratorio_5.html" aria-current="page"> 
+<span class="menu-text">Laboratorio 5</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./trabajo_final.html"> 
@@ -150,36 +134,46 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <nav id="TOC" role="doc-toc" class="toc-active">
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">En esta página</h2>
    
-  <ul class="collapse">
+  <ul>
   <li><a href="#contexto" id="toc-contexto" class="nav-link active" data-scroll-target="#contexto"><span class="header-section-number">1</span> Contexto</a></li>
   <li><a href="#método" id="toc-método" class="nav-link" data-scroll-target="#método"><span class="header-section-number">2</span> Método</a></li>
   <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados"><span class="header-section-number">3</span> Resultados</a></li>
   <li><a href="#conclusión" id="toc-conclusión" class="nav-link" data-scroll-target="#conclusión"><span class="header-section-number">4</span> Conclusión</a></li>
   <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias"><span class="header-section-number">5</span> Referencias</a></li>
   </ul>
-<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/runaweay/statistics_1st-semester/blob/main/lab5.qmd" class="toc-action"><i class="bi bi-github"></i>Ver el código</a></li></ul></div></nav>
 </nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Lab 5 - Aprendizaje no supervisado</h1>
+<h1 class="title">Laboratorio 5 - Aprendizaje no supervisado</h1>
+<p class="subtitle lead">Métodos Estadísticos en Recursos Naturales (AGP3138)</p>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-contents">
+             <p>Mariana dos Santos Moreno </p>
+          </div>
+  </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de publicación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">14 de diciembre de 2026</p>
+    </div>
+  </div>
   
     
   </div>
@@ -189,31 +183,70 @@ div.csl-indent {
 </header>
 
 
-<section id="contexto" class="level1" data-number="1">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Pregunta
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Existen grupos naturales entre 178 vinos descritos por 13 variables químicas? Y son consistentes entre métodos?</p>
+</div>
+</div>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>Glosario</p>
+<ul>
+<li>Ward.D2 - agrupamiento jerárquico que minimiza la varianza interna.</li>
+<li>Silhouette - índice de cohesión y separación de los grupos.</li>
+<li>FLAVON - flavonoides.</li>
+</ul>
+</div></div><section id="contexto" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Contexto</h1>
-<p>La pregunta es si existen grupos naturales en 178 vinos descritos por 13 variables químicas.</p>
+<p>La base Wine de la UCI <span class="citation" data-cites="aeberhard1991">(<a href="#ref-aeberhard1991" role="doc-biblioref">Aeberhard &amp; Forina, 1991</a>)</span> reúne vinos de una misma región de Italia, caracterizados por su composición química.</p>
 </section>
 <section id="método" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Método</h1>
-<p>Las variables se estandarizaron (Z). Se aplicaron Ward.D2 con distancia euclidiana <span class="citation" data-cites="murtagh2014">(<a href="#ref-murtagh2014" role="doc-biblioref">Murtagh y Legendre 2014</a>)</span> y K-means <span class="citation" data-cites="hartigan1979">(<a href="#ref-hartigan1979" role="doc-biblioref">Hartigan y Wong 1979</a>)</span>, y el número de grupos se eligió con el método del codo y el índice de silhouette. Los grupos se visualizaron con PCA <span class="citation" data-cites="le2008">(<a href="#ref-le2008" role="doc-biblioref">Lê, Josse, y Husson 2008</a>)</span> y se validaron con un Random Forest (70/30). El flujo de trabajo se adaptó de <span class="citation" data-cites="lapenta2022">Lapenta (<a href="#ref-lapenta2022" role="doc-biblioref">2022</a>)</span> y el código está en <code>R/05_lab5_no_supervisado.R</code>.</p>
+<p>Las variables se estandarizaron (Z). Se aplicaron Ward.D2 con distancia euclidiana <span class="citation" data-cites="murtagh2014">(<a href="#ref-murtagh2014" role="doc-biblioref">Murtagh &amp; Legendre, 2014</a>)</span> y K-means <span class="citation" data-cites="hartigan1979">(<a href="#ref-hartigan1979" role="doc-biblioref">Hartigan &amp; Wong, 1979</a>)</span>, y el número de grupos se eligió con el método del codo y el índice de silhouette. Los grupos se visualizaron con PCA <span class="citation" data-cites="le2008">(<a href="#ref-le2008" role="doc-biblioref">Lê et&nbsp;al., 2008</a>)</span> y se validaron con un Random Forest (70/30). El flujo de trabajo se adaptó de <span class="citation" data-cites="lapenta2022">Lapenta (<a href="#ref-lapenta2022" role="doc-biblioref">2022</a>)</span> y el código está en <code>R/05_lab5_no_supervisado.R</code>.</p>
 </section>
 <section id="resultados" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Resultados</h1>
-<div class="quarto-layout-panel" data-layout-ncol="3">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><a href="outputs/figures/lab05/dendrograma.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="outputs/figures/lab05/dendrograma.png" class="img-fluid"></a></p>
+<p>El dendrograma separa las muestras en tres grupos (<a href="#fig-dendrograma" class="quarto-xref">Figura&nbsp;1</a>), lo mismo que indican el codo y el silhouette, cuyo máximo (0,28) ocurre con k = 3.</p>
+<div id="fig-dendrograma" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dendrograma con tres grandes ramas, cada una encerrada en un rectángulo de color.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dendrograma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="outputs/figures/lab05/dendrograma.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;1. Dendrograma de Ward con los tres grupos marcados. Elaboración de @runaweay."><img src="outputs/figures/lab05/dendrograma.png" class="img-fluid figure-img" style="width:80.0%" alt="Dendrograma con tres grandes ramas, cada una encerrada en un rectángulo de color."></a>
 </div>
-<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><a href="outputs/figures/lab05/pca_kmeans.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="outputs/figures/lab05/pca_kmeans.png" class="img-fluid"></a></p>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dendrograma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1. Dendrograma de Ward con los tres grupos marcados. Elaboración de @runaweay.
+</figcaption>
+</figure>
 </div>
-<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><a href="outputs/figures/lab05/importancia_rf.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="outputs/figures/lab05/importancia_rf.png" class="img-fluid"></a></p>
+<p>Ward y K-means asignan casi igual las muestras, y en el PCA los tres grupos de K-means quedan bien separados (<a href="#fig-pca" class="quarto-xref">Figura&nbsp;2</a>). El grupo 1 tiene más alcohol, flavonoides y prolina; el grupo 2, menos alcohol, color y prolina; el grupo 3, más ácido málico e intensidad de color.</p>
+<div id="fig-pca" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tres nubes de puntos con elipses, separadas en las dos primeras componentes principales.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="outputs/figures/lab05/pca_kmeans.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;2. Muestras de vino en las dos primeras componentes principales, coloreadas según el grupo de K-means. Elaboración de @runaweay."><img src="outputs/figures/lab05/pca_kmeans.png" class="img-fluid figure-img" style="width:70.0%" alt="Tres nubes de puntos con elipses, separadas en las dos primeras componentes principales."></a>
 </div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2. Muestras de vino en las dos primeras componentes principales, coloreadas según el grupo de K-means. Elaboración de @runaweay.
+</figcaption>
+</figure>
 </div>
+<p>El Random Forest reconoce los grupos con 94 % de accuracy. Las variables más importantes son FLAVON, ALCOH, OD_280, PROLINA e INT.COL (<a href="#fig-importancia5" class="quarto-xref">Figura&nbsp;3</a>).</p>
+<div id="fig-importancia5" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras horizontales; FLAVON y ALCOH tienen la mayor importancia y CENIZ la menor.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-importancia5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="outputs/figures/lab05/importancia_rf.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;3. Importancia de las variables químicas en el Random Forest. Elaboración de @runaweay."><img src="outputs/figures/lab05/importancia_rf.png" class="img-fluid figure-img" style="width:60.0%" alt="Barras horizontales; FLAVON y ALCOH tienen la mayor importancia y CENIZ la menor."></a>
 </div>
-<p>El codo, el silhouette (máximo de 0,28 con k = 3) y el dendrograma coinciden en tres grupos, y Ward y K-means asignan casi igual las muestras. El grupo 1 tiene más alcohol, flavonoides y prolina; el grupo 2, menos alcohol, color y prolina; el grupo 3, más ácido málico e intensidad de color.</p>
-<p>El Random Forest reconoce los grupos con 94 % de accuracy. Las variables más importantes son FLAVON, ALCOH, OD_280, PROLINA e INT.COL.</p>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-importancia5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3. Importancia de las variables químicas en el Random Forest. Elaboración de @runaweay.
+</figcaption>
+</figure>
+</div>
 </section>
 <section id="conclusión" class="level1" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> Conclusión</h1>
@@ -221,18 +254,21 @@ div.csl-indent {
 </section>
 <section id="referencias" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> Referencias</h1>
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-aeberhard1991" class="csl-entry" role="listitem">
+Aeberhard, S., &amp; Forina, M. (1991). <em>Wine [Dataset]</em>. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5PC7J">https://doi.org/10.24432/C5PC7J</a>
+</div>
 <div id="ref-hartigan1979" class="csl-entry" role="listitem">
-Hartigan, J. A., y M. A. Wong. 1979. <span>«Algorithm AS 136: A K-means clustering algorithm»</span>. <em>Journal of the Royal Statistical Society: Series C (Applied Statistics)</em> 28 (1): 100-108. <a href="https://doi.org/10.2307/2346830">https://doi.org/10.2307/2346830</a>.
+Hartigan, J. A., &amp; Wong, M. A. (1979). Algorithm AS 136: A K-means clustering algorithm. <em>Journal of the Royal Statistical Society: Series C (Applied Statistics)</em>, <em>28</em>(1), 100-108. <a href="https://doi.org/10.2307/2346830">https://doi.org/10.2307/2346830</a>
 </div>
 <div id="ref-lapenta2022" class="csl-entry" role="listitem">
-Lapenta, Cristian. 2022. <span>«Wine dataset (sklearn) machine learning project»</span>. Kaggle notebook. <a href="https://www.kaggle.com/code/cristianlapenta/wine-dataset-sklearn-machine-learning-project">https://www.kaggle.com/code/cristianlapenta/wine-dataset-sklearn-machine-learning-project</a>.
+Lapenta, C. (2022). <em>Wine dataset (sklearn) machine learning project</em>. Kaggle notebook. <a href="https://www.kaggle.com/code/cristianlapenta/wine-dataset-sklearn-machine-learning-project">https://www.kaggle.com/code/cristianlapenta/wine-dataset-sklearn-machine-learning-project</a>
 </div>
 <div id="ref-le2008" class="csl-entry" role="listitem">
-Lê, Sébastien, Julie Josse, y François Husson. 2008. <span>«FactoMineR: An R Package for Multivariate Analysis»</span>. <em>Journal of Statistical Software</em> 25 (1): 1-18. <a href="https://doi.org/10.18637/jss.v025.i01">https://doi.org/10.18637/jss.v025.i01</a>.
+Lê, S., Josse, J., &amp; Husson, F. (2008). FactoMineR: An R Package for Multivariate Analysis. <em>Journal of Statistical Software</em>, <em>25</em>(1), 1-18. <a href="https://doi.org/10.18637/jss.v025.i01">https://doi.org/10.18637/jss.v025.i01</a>
 </div>
 <div id="ref-murtagh2014" class="csl-entry" role="listitem">
-Murtagh, Fionn, y Pierre Legendre. 2014. <span>«Ward’s hierarchical agglomerative clustering method: which algorithms implement Ward’s criterion?»</span> <em>Journal of Classification</em> 31 (3): 274-95. <a href="https://doi.org/10.1007/s00357-014-9161-z">https://doi.org/10.1007/s00357-014-9161-z</a>.
+Murtagh, F., &amp; Legendre, P. (2014). Ward’s hierarchical agglomerative clustering method: which algorithms implement Ward’s criterion? <em>Journal of Classification</em>, <em>31</em>(3), 274-295. <a href="https://doi.org/10.1007/s00357-014-9161-z">https://doi.org/10.1007/s00357-014-9161-z</a>
 </div>
 </div>
 
@@ -640,19 +676,6 @@ Murtagh, Fionn, y Pierre Legendre. 2014. <span>«Ward’s hierarchical agglomera
   });
   </script>
 </div> <!-- /content -->
-<footer class="footer">
-  <div class="nav-footer">
-    <div class="nav-footer-left">
-      &nbsp;
-    </div>   
-    <div class="nav-footer-center">
-<p>Mariana dos Santos Moreno (@runaweay) - PUC Chile, 2026</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/runaweay/statistics_1st-semester/blob/main/lab5.qmd" class="toc-action"><i class="bi bi-github"></i>Ver el código</a></li></ul></div></div>
-    <div class="nav-footer-right">
-      &nbsp;
-    </div>
-  </div>
-</footer>
 <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
 (function() {
   let previousOnload = window.onload;

@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Mariana dos Santos Moreno">
 
-<title>Lab 2 - Modelos mixtos – MERN - AGP3138</title>
+<title>Laboratorio 2 - Modelos mixtos – Métodos Estadísticos en Recursos Naturales</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -19,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 /* CSS for citations */
 div.csl-bib-body { }
@@ -46,10 +82,6 @@ div.csl-indent {
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
-<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="site_libs/quarto-search/fuse.min.js"></script>
-<script src="site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -59,23 +91,11 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-7f537555e85d979099ed792706140d7e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-3b887c14be1ff527117c6e50b7e7a3de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "Sin resultados",
     "search-matching-documents-text": "documentos encontrados",
@@ -95,7 +115,7 @@ div.csl-indent {
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 
-<body class="floating nav-fixed quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -103,10 +123,9 @@ div.csl-indent {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">MERN - AGP3138</span>
+    <span class="navbar-title">Métodos Estadísticos en Recursos Naturales</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Buscar"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
@@ -117,24 +136,24 @@ div.csl-indent {
 <span class="menu-text">Inicio</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./lab1.html"> 
-<span class="menu-text">Lab 1</span></a>
+    <a class="nav-link" href="./laboratorio_1.html"> 
+<span class="menu-text">Laboratorio 1</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./lab2.html" aria-current="page"> 
-<span class="menu-text">Lab 2</span></a>
+    <a class="nav-link active" href="./laboratorio_2.html" aria-current="page"> 
+<span class="menu-text">Laboratorio 2</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./lab3.html"> 
-<span class="menu-text">Lab 3</span></a>
+    <a class="nav-link" href="./laboratorio_3.html"> 
+<span class="menu-text">Laboratorio 3</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./lab4.html"> 
-<span class="menu-text">Lab 4</span></a>
+    <a class="nav-link" href="./laboratorio_4.html"> 
+<span class="menu-text">Laboratorio 4</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./lab5.html"> 
-<span class="menu-text">Lab 5</span></a>
+    <a class="nav-link" href="./laboratorio_5.html"> 
+<span class="menu-text">Laboratorio 5</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./trabajo_final.html"> 
@@ -150,36 +169,46 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <nav id="TOC" role="doc-toc" class="toc-active">
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">En esta página</h2>
    
-  <ul class="collapse">
+  <ul>
   <li><a href="#contexto" id="toc-contexto" class="nav-link active" data-scroll-target="#contexto"><span class="header-section-number">1</span> Contexto</a></li>
   <li><a href="#método" id="toc-método" class="nav-link" data-scroll-target="#método"><span class="header-section-number">2</span> Método</a></li>
   <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados"><span class="header-section-number">3</span> Resultados</a></li>
   <li><a href="#conclusión" id="toc-conclusión" class="nav-link" data-scroll-target="#conclusión"><span class="header-section-number">4</span> Conclusión</a></li>
   <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias"><span class="header-section-number">5</span> Referencias</a></li>
   </ul>
-<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/runaweay/statistics_1st-semester/blob/main/lab2.qmd" class="toc-action"><i class="bi bi-github"></i>Ver el código</a></li></ul></div></nav>
 </nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Lab 2 - Modelos mixtos</h1>
+<h1 class="title">Laboratorio 2 - Modelos mixtos</h1>
+<p class="subtitle lead">Métodos Estadísticos en Recursos Naturales (AGP3138)</p>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-contents">
+             <p>Mariana dos Santos Moreno </p>
+          </div>
+  </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de publicación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">14 de diciembre de 2026</p>
+    </div>
+  </div>
   
     
   </div>
@@ -189,20 +218,55 @@ div.csl-indent {
 </header>
 
 
-<section id="contexto" class="level1" data-number="1">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Pregunta
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Incorporar la estructura jerárquica del inventario (árboles dentro de parcelas y parcelas dentro de rodales) mejora el modelo entre DAP y altura?</p>
+</div>
+</div>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>Glosario</p>
+<ul>
+<li>DAP - diámetro a la altura del pecho.</li>
+<li>β0 y β1 - intercepto y pendiente.</li>
+<li>REML y ML - métodos de estimación.</li>
+</ul>
+</div></div><section id="contexto" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Contexto</h1>
 <p>La relación entre DAP y altura sirve para estimar la altura en inventarios forestales. Los árboles están anidados en parcelas y las parcelas en rodales, por lo que las observaciones no son independientes.</p>
 </section>
 <section id="método" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Método</h1>
-<p>El modelo es log(h) = β<sub>0</sub> + β<sub>1</sub> × 1/√d, ajustado con 30 rodales de al menos 5 parcelas elegidos al azar (<code>set.seed(123)</code>). Se ajustaron 9 estructuras de efectos aleatorios con <code>lme4</code> <span class="citation" data-cites="bates2015">(<a href="#ref-bates2015" role="doc-biblioref">Bates et&nbsp;al. 2015</a>)</span> y se compararon por AIC. Como extra, se probó una correlación de simetría compuesta con <code>nlme</code>. El código está en <code>R/02_lab2_modelos_mixtos.R</code>.</p>
+<p>El modelo es log(h) = β<sub>0</sub> + β<sub>1</sub> × 1/√d, ajustado con 30 rodales de al menos 5 parcelas elegidos al azar (<code>set.seed(123)</code>). Se ajustaron 9 estructuras de efectos aleatorios con <code>lme4</code> <span class="citation" data-cites="bates2015">(<a href="#ref-bates2015" role="doc-biblioref">Bates et&nbsp;al., 2015</a>)</span> y se compararon por AIC. Como extra, se probó una correlación de simetría compuesta con <code>nlme</code>. El código está en <code>R/02_lab2_modelos_mixtos.R</code>.</p>
 </section>
 <section id="resultados" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Resultados</h1>
 <div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>estructura <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">a =</span> <span class="st">"Sin efectos aleatorios"</span>, <span class="at">b =</span> <span class="st">"β0 | rodal"</span>, <span class="at">c =</span> <span class="st">"β1 | rodal"</span>, <span class="at">d =</span> <span class="st">"β0 + β1 | rodal"</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>                <span class="at">e =</span> <span class="st">"β0 | parcela"</span>, <span class="at">f =</span> <span class="st">"β1 | parcela"</span>, <span class="at">g =</span> <span class="st">"β0 + β1 | parcela"</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">h =</span> <span class="st">"β0 | rodal + β1 | parcela"</span>, <span class="at">i =</span> <span class="st">"β0 | parcela + β1 | rodal"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>aic2 <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">estructura =</span> estructura[modelo], <span class="fu">across</span>(<span class="fu">c</span>(b0, b1), <span class="sc">~</span> <span class="fu">f2</span>(.x, <span class="dv">3</span>)), <span class="at">AIC =</span> <span class="fu">f2</span>(AIC, <span class="dv">1</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="at">Modelo =</span> modelo, <span class="st">`</span><span class="at">Efectos aleatorios</span><span class="st">`</span> <span class="ot">=</span> estructura, <span class="st">`</span><span class="at">β0</span><span class="st">`</span> <span class="ot">=</span> b0, <span class="st">`</span><span class="at">β1</span><span class="st">`</span> <span class="ot">=</span> b1, AIC) <span class="sc">|&gt;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">align =</span> <span class="st">"llrrr"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div id="tbl-aic" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-aic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;1. Modelos ordenados por AIC
+</figcaption>
+<div aria-describedby="tbl-aic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<caption>Modelos ordenados por AIC</caption>
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
 <th style="text-align: left;">Modelo</th>
@@ -280,17 +344,31 @@ div.csl-indent {
 </table>
 </div>
 </div>
-<div class="quarto-layout-panel" data-layout-ncol="2">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><a href="outputs/figures/lab02/variabilidad_rodales.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="outputs/figures/lab02/variabilidad_rodales.png" class="img-fluid"></a></p>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><a href="outputs/figures/lab02/diagnostico_modelo_h.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="outputs/figures/lab02/diagnostico_modelo_h.png" class="img-fluid"></a></p>
+</figure>
 </div>
 </div>
+<p>El mejor modelo es el (h), con intercepto aleatorio por rodal y pendiente aleatoria por parcela (<a href="#tbl-aic" class="quarto-xref">Tabla&nbsp;1</a>). Su AIC es -35494,7, frente a -15797,8 del modelo sin estructura. Las rectas cambian de un rodal a otro (<a href="#fig-rodales" class="quarto-xref">Figura&nbsp;1</a>), lo que justifica los efectos aleatorios. La correlación de simetría compuesta no mejoró el ajuste, ya que su AIC fue mayor.</p>
+<div id="fig-rodales" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Puntos y rectas de log(altura) en función de 1 sobre raíz de DAP, con una recta de color distinto por rodal y pendientes e interceptos diferentes.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rodales-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="outputs/figures/lab02/variabilidad_rodales.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;1. Relación linealizada entre DAP y altura en seis rodales elegidos al azar. Elaboración de @runaweay."><img src="outputs/figures/lab02/variabilidad_rodales.png" class="img-fluid figure-img" style="width:75.0%" alt="Puntos y rectas de log(altura) en función de 1 sobre raíz de DAP, con una recta de color distinto por rodal y pendientes e interceptos diferentes."></a>
 </div>
-<p>El mejor modelo es el (h), con intercepto aleatorio por rodal y pendiente aleatoria por parcela. Su AIC es -35494,7, frente a -15797,8 del modelo sin estructura. La correlación de simetría compuesta no mejoró el ajuste, ya que su AIC fue mayor.</p>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rodales-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1. Relación linealizada entre DAP y altura en seis rodales elegidos al azar. Elaboración de @runaweay.
+</figcaption>
+</figure>
+</div>
+<p>Los residuos del modelo (h) no muestran patrones claros frente a los valores ajustados, aunque sus colas se apartan de la normal (<a href="#fig-diagnostico" class="quarto-xref">Figura&nbsp;2</a>), algo que conviene tener en cuenta al interpretar los errores estándar.</p>
+<div id="fig-diagnostico" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A la izquierda, gráfico Q-Q con colas que se alejan de la línea; a la derecha, residuos frente a valores ajustados distribuidos alrededor de cero.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-diagnostico-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="outputs/figures/lab02/diagnostico_modelo_h.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;2. Diagnóstico de los residuos del modelo (h). Elaboración de @runaweay."><img src="outputs/figures/lab02/diagnostico_modelo_h.png" class="img-fluid figure-img" style="width:85.0%" alt="A la izquierda, gráfico Q-Q con colas que se alejan de la línea; a la derecha, residuos frente a valores ajustados distribuidos alrededor de cero."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diagnostico-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2. Diagnóstico de los residuos del modelo (h). Elaboración de @runaweay.
+</figcaption>
+</figure>
+</div>
 </section>
 <section id="conclusión" class="level1" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> Conclusión</h1>
@@ -298,9 +376,9 @@ div.csl-indent {
 </section>
 <section id="referencias" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> Referencias</h1>
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-bates2015" class="csl-entry" role="listitem">
-Bates, Douglas, Martin Mächler, Ben Bolker, y Steve Walker. 2015. <span>«Fitting Linear Mixed-Effects Models Using lme4»</span>. <em>Journal of Statistical Software</em> 67 (1): 1-48. <a href="https://doi.org/10.18637/jss.v067.i01">https://doi.org/10.18637/jss.v067.i01</a>.
+Bates, D., Mächler, M., Bolker, B., &amp; Walker, S. (2015). Fitting Linear Mixed-Effects Models Using lme4. <em>Journal of Statistical Software</em>, <em>67</em>(1), 1-48. <a href="https://doi.org/10.18637/jss.v067.i01">https://doi.org/10.18637/jss.v067.i01</a>
 </div>
 </div>
 
@@ -708,19 +786,6 @@ Bates, Douglas, Martin Mächler, Ben Bolker, y Steve Walker. 2015. <span>«Fitti
   });
   </script>
 </div> <!-- /content -->
-<footer class="footer">
-  <div class="nav-footer">
-    <div class="nav-footer-left">
-      &nbsp;
-    </div>   
-    <div class="nav-footer-center">
-<p>Mariana dos Santos Moreno (@runaweay) - PUC Chile, 2026</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/runaweay/statistics_1st-semester/blob/main/lab2.qmd" class="toc-action"><i class="bi bi-github"></i>Ver el código</a></li></ul></div></div>
-    <div class="nav-footer-right">
-      &nbsp;
-    </div>
-  </div>
-</footer>
 <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
 (function() {
   let previousOnload = window.onload;

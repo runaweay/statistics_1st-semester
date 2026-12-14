@@ -1,0 +1,48 @@
+---
+title: "Laboratorio 3 - GLM binomial"
+subtitle: "Métodos Estadísticos en Recursos Naturales (AGP3138)"
+author: "Mariana dos Santos Moreno"
+date: last-modified
+---
+
+::: {.callout-note}
+## Pregunta
+
+Qué variables predicen la presencia del hongo *Cordyceps castedini* en celdas espaciales?
+:::
+
+::: {.column-margin}
+Glosario
+
+- MPB - número de árboles infectados en la celda.
+- BP1 - árboles infectados en celdas vecinas.
+- OR - odds ratio.
+- κ - coeficiente Kappa.
+:::
+
+# Contexto
+
+La variable respuesta es Y1 = 1 cuando la celda tiene árboles infectados. El conteo de infectados (MPB) tiene muchos ceros y una cola larga, por eso se modeló la presencia o ausencia [@ohara2010].
+
+# Método
+
+Se ajustó un GLM binomial [@dunn2018] con la temperatura máxima, la humedad relativa, la cobertura de pinos y BP1. La humedad se eliminó, dado que no fue significativa (p = 0,32) y su salida bajó el AIC de 6180,9 a 6179,9. La validación usó una partición 70/30. El código está en `R/03_lab3_glm.R`.
+
+# Resultados
+
+Las celdas infectadas tienen, en general, más cobertura de pinos (@fig-pinos). En el modelo final, los odds ratios fueron 0,83 para la temperatura (−17 % por °C), 1,02 para la cobertura de pinos (+1,9 % por punto) y 1,23 para BP1 (+23 % por cada árbol infectado vecino). No hubo sobredispersión (0,66).
+
+![Cobertura de pinos según el estado de infección de la celda. Elaboración de \@runaweay.](outputs/figures/lab03/pinecover.png){#fig-pinos fig-alt="Dos violines; el de celdas infectadas tiene la mediana de cobertura de pinos más alta que el de celdas no infectadas." width=65%}
+
+En la muestra de prueba, la accuracy fue de 88 % y el AUC de 0,835 (@fig-roc), aunque el κ fue de 0,31 y hubo 294 falsos negativos (sensibilidad de 0,24). El informe entregado reportó valores casi iguales (AUC = 0,832 y κ = 0,30), calculados con un flujo interactivo levemente distinto.
+
+![Curva ROC del modelo final en la muestra de prueba. Elaboración de \@runaweay.](outputs/figures/lab03/curva_roc.png){#fig-roc fig-alt="Curva ROC muy por encima de la diagonal, con AUC de 0,835." width=65%}
+
+# Conclusión
+
+La propagación espacial y la disponibilidad de hospedero dominan la infección. La accuracy alta oculta una sensibilidad baja, pues las clases están desbalanceadas. Como las celdas se miden repetidamente en el tiempo, un GLMM sería más adecuado.
+
+# Referencias
+
+::: {#refs}
+:::

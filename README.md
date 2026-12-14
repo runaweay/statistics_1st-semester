@@ -19,8 +19,9 @@ El repositorio contiene cinco laboratorios (regresión lineal, modelos mixtos, G
 ## Estructura
 
 ```
-├── index.qmd, lab1–5.qmd,  # páginas Quarto, con la historia completa (→ docs/)
-│   trabajo_final.qmd
+├── index.qmd               # páginas Quarto con la historia completa (→ docs/)
+├── laboratorio_1–5.qmd
+├── trabajo_final.qmd
 ├── R/
 │   ├── 00_setup.R          # paquetes, rutas, tema y funciones
 │   ├── 01–05_lab*.R        # un script por laboratorio
@@ -31,7 +32,7 @@ El repositorio contiene cinco laboratorios (regresión lineal, modelos mixtos, G
 │   ├── raw/                # datos crudos sin modificar (ver data/README.md)
 │   └── processed/          # datos listos para modelar
 ├── outputs/figures|tables  # generados por los scripts
-├── img/informes/           # figura de interacción del Lab 1 (del informe entregado)
+├── img/informes/           # figura de interacción del Laboratorio 1 (del informe entregado)
 ├── reports/                # informes PDF entregados
 ├── docs/                   # sitio renderizado (GitHub Pages)
 ├── references.bib

@@ -1,5 +1,5 @@
 # =============================================================================
-# Lab 5 — Aprendizaje no supervisado: clustering de vinos
+# Laboratorio 5 - Aprendizaje no supervisado: clustering de vinos
 # Datos: vinos.xlsx (178 muestras, 13 variables químicas; entregado en el curso)
 # Pregunta: ¿existen grupos naturales entre las muestras? ¿son consistentes?
 # =============================================================================

@@ -1,5 +1,5 @@
 # =============================================================================
-# Lab 3 — Modelos lineales generalizados (GLM binomial)
+# Laboratorio 3 - Modelos lineales generalizados (GLM binomial)
 # Datos: Dataset2_500x500.xlsx (celdas espaciales; entregado en el curso)
 # Pregunta: ¿qué variables predicen la presencia del hongo Cordyceps castedini?
 # Respuesta: Y1 = 1 si MPB (n.º de árboles infectados) > 0

@@ -1,5 +1,5 @@
 # =============================================================================
-# 00_setup.R — paquetes, rutas, tema y funciones comunes
+# 00_setup.R - paquetes, rutas, tema y funciones comunes
 # Proyecto: Métodos Estadísticos en Recursos Naturales (AGP3138), PUC Chile
 # Autora: Mariana dos Santos Moreno (@runaweay)
 # =============================================================================
@@ -66,8 +66,8 @@ guardar_tab <- function(df, nombre) {
   invisible(df)
 }
 
-# Avisa si falta un archivo crudo (los datos de los labs 1, 3, 4 y 5 los entregó
-# el curso y deben copiarse a data/raw/<lab>/ antes de correr el script).
+# Avisa si falta un archivo crudo (los datos de los laboratorios los entregó el curso
+# y deben estar en data/raw/<laboratorio>/ antes de correr el script).
 leer_crudo <- function(lab, archivo, ...) {
   ruta <- file.path(dir_raw, lab, archivo)
   if (!file.exists(ruta)) {

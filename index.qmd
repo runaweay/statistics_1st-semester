@@ -1,50 +1,67 @@
 ---
 title: "Métodos Estadísticos en Recursos Naturales"
-subtitle: "Laboratorios y trabajo final - AGP3138 - PUC Chile - primer semestre 2026"
-author:
-  - name: Mariana dos Santos Moreno
-    url: https://github.com/runaweay
+subtitle: "Laboratorios y trabajo final del curso AGP3138 de la PUC Chile, impartido por el Prof. Horacio Gilabert"
+author: "Mariana dos Santos Moreno"
 date: last-modified
 ---
 
-# Sobre este proyecto
+Este sitio reúne los cinco laboratorios y el trabajo final del curso Métodos Estadísticos en Recursos Naturales (AGP3138), de la Facultad de Agronomía y Sistemas Naturales de la PUC Chile, impartido por el Prof. Horacio Gilabert con David Morales en el primer semestre de 2026. Lo cursé al inicio de mi doctorado y aquí lo reorganicé como proyecto reproducible. Cada laboratorio tiene su propia pestaña en el menú superior.
 
-Este sitio reúne los cinco laboratorios y el trabajo final del curso Métodos Estadísticos en Recursos Naturales (AGP3138), de la Facultad de Agronomía y Sistemas Naturales de la PUC Chile. El curso lo impartió el Prof. Horacio Gilabert, con David Morales. Lo cursé en el primer semestre de mi doctorado y aquí lo reorganicé como proyecto reproducible.
+::: {.callout-note}
+## Idea central del curso
 
-El hilo del curso es la diferencia entre ajustar un modelo y validarlo [@breiman2001cultures], de modo que cada laboratorio termina verificando supuestos o evaluando la predicción en datos que el modelo no vio. Cada laboratorio tiene su propia pestaña en el menú superior.
+Ajustar un modelo no basta, pues hay que validarlo [@breiman2001cultures]. Por eso cada laboratorio termina verificando supuestos o evaluando la predicción en datos que el modelo no vio.
+:::
+
+::: {.callout-warning}
+## Datos del trabajo final
+
+Los datos del trabajo final pertenecen al ensayo de la Fundación AgroUC y no se publican. El repositorio incluye los scripts y los resultados, pero no las planillas.
+:::
+
+::: {.column-margin}
+Glosario
+
+- AIC - criterio de información de Akaike.
+- AUC - área bajo la curva ROC.
+- GLM - modelo lineal generalizado.
+- PCA - análisis de componentes principales.
+:::
+
+# Resumen del curso
 
 | | Tema | Datos | Validación |
 |---|---|---|---|
-| [Lab 1](lab1.qmd) | Regresión lineal múltiple | Viviendas de Boston (n = 506) | Supuestos (normalidad, homocedasticidad, autocorrelación, VIF, *outliers*) y métricas de error |
-| [Lab 2](lab2.qmd) | Modelos mixtos | Inventario forestal, 30 rodales | AIC entre 9 estructuras aleatorias y residuos del modelo final |
-| [Lab 3](lab3.qmd) | GLM binomial | Celdas con y sin infección fúngica | Sobredispersión; partición 70/30, matriz de confusión, κ y ROC |
-| [Lab 4](lab4.qmd) | Clasificación supervisada | Diabetes en mujeres Pima (n = 768) | Partición 70/30 estratificada; accuracy, sensibilidad, especificidad y AUC |
-| [Lab 5](lab5.qmd) | Clustering | Vinos (n = 178, 13 variables) | Codo y silhouette; concordancia Ward y K-means; Random Forest 70/30 |
+| [Laboratorio 1](laboratorio_1.qmd) | Regresión lineal múltiple | Viviendas de Boston (n = 506) | Supuestos (normalidad, homocedasticidad, autocorrelación, VIF, *outliers*) y métricas de error |
+| [Laboratorio 2](laboratorio_2.qmd) | Modelos mixtos | Inventario forestal, 30 rodales | AIC entre 9 estructuras aleatorias y residuos del modelo final |
+| [Laboratorio 3](laboratorio_3.qmd) | GLM binomial | Celdas con y sin infección fúngica | Sobredispersión; partición 70/30, matriz de confusión, κ y ROC |
+| [Laboratorio 4](laboratorio_4.qmd) | Clasificación supervisada | Diabetes en mujeres Pima (n = 768) | Partición 70/30 estratificada; accuracy, sensibilidad, especificidad y AUC |
+| [Laboratorio 5](laboratorio_5.qmd) | Clustering | Vinos (n = 178, 13 variables) | Codo y silhouette; concordancia Ward y K-means; Random Forest 70/30 |
 | [Trabajo final](trabajo_final.qmd) | Modelos mixtos, PCA y regresión | Ensayo de cultivos de cobertura en Pirque | Supuestos de los residuos y análisis de sensibilidad con datos sin promediar |
 
-: Resumen del curso {.striped}
+: {.striped}
 
-## Origen de los datos
+# Origen de los datos
 
 Ningún conjunto de datos es simulado. Los laboratorios usan bases reales entregadas por el curso, mientras que el trabajo final usa mediciones de terreno.
 
-- Lab 1, con la base Boston Housing [@harrison1978].
-- Lab 2, con un inventario forestal entregado por el curso (`arbolesInventario.xlsx`).
-- Lab 3, con una base espacial entregada por el curso (`Dataset2_500x500.xlsx`) sobre el hongo *Cordyceps castedini*.
-- Lab 4, con la base Pima Indians Diabetes [@smith1988].
-- Lab 5, con la base Wine de la UCI [@aeberhard1991].
-- Trabajo final, con el ensayo del campo Mina Chica, Estación Experimental de Pirque (Fundación AgroUC), entre mayo de 2025 y marzo de 2026. Las mediciones son del equipo del ensayo y el análisis lo hice con Tomás Guajardo Rodríguez. Estos datos no son públicos, por lo que el repositorio incluye los scripts y los resultados, pero no las planillas.
+- Laboratorio 1, con la base Boston Housing [@harrison1978].
+- Laboratorio 2, con un inventario forestal entregado por el curso (`arbolesInventario.xlsx`).
+- Laboratorio 3, con una base espacial entregada por el curso (`Dataset2_500x500.xlsx`) sobre el hongo *Cordyceps castedini*.
+- Laboratorio 4, con la base Pima Indians Diabetes [@smith1988].
+- Laboratorio 5, con la base Wine de la UCI [@aeberhard1991].
+- Trabajo final, con el ensayo del campo Mina Chica, Estación Experimental de Pirque (Fundación AgroUC), entre mayo de 2025 y marzo de 2026. Las mediciones son del equipo del ensayo y el análisis lo hice con Tomás Guajardo Rodríguez.
 
-Los datos crudos (`data/raw/`) están separados de los procesados (`data/processed/`). Las figuras se regeneran con los scripts, salvo la interacción del Lab 1, que viene del informe entregado (`reports/`).
+Los datos crudos (`data/raw/`) están separados de los procesados (`data/processed/`). Las figuras se regeneran con los scripts, salvo la interacción del Laboratorio 1, que viene del informe entregado (`reports/`).
 
 # Conclusiones generales
 
-- Validar es parte del modelo. En el Lab 1, un R² de 0,74 convivía con supuestos incumplidos, y en el Lab 3 una accuracy de 88 % ocultaba una sensibilidad baja.
-- La estructura de los datos manda. La jerarquía (Lab 2) y las medidas repetidas (trabajo final) se modelan con efectos aleatorios, ya que ignorarlas infla la significancia.
-- Interpretabilidad frente a predicción [@breiman2001cultures]. Cuando el desempeño es similar (Lab 4), conviene el modelo que se puede explicar.
-- La consistencia entre métodos da confianza. Así ocurrió con Ward, K-means y Random Forest (Lab 5), y con los datos promediados frente a los no promediados (trabajo final).
+- Validar es parte del modelo. En el Laboratorio 1, un R² de 0,74 convivía con supuestos incumplidos, y en el Laboratorio 3 una accuracy de 88 % ocultaba una sensibilidad baja.
+- La estructura de los datos manda. La jerarquía (Laboratorio 2) y las medidas repetidas (trabajo final) se modelan con efectos aleatorios, ya que ignorarlas infla la significancia.
+- Interpretabilidad frente a predicción [@breiman2001cultures]. Cuando el desempeño es similar (Laboratorio 4), conviene el modelo que se puede explicar.
+- La consistencia entre métodos da confianza. Así ocurrió con Ward, K-means y Random Forest (Laboratorio 5), y con los datos promediados frente a los no promediados (trabajo final).
 
-# Reproducibilidad {#repro}
+# Reproducibilidad
 
 Todo el análisis está hecho en R [@rcore2026], con las versiones de los paquetes fijadas en `renv`.
 
@@ -54,11 +71,11 @@ source("R/99_ejecutar_todo.R")   # corre los scripts y regenera outputs/
 quarto::quarto_render()          # regenera este sitio en docs/
 ```
 
-Los datos de los cinco laboratorios están en `data/raw/`. Los del trabajo final no se publican, pues pertenecen al ensayo de la Fundación AgroUC, y sus resultados quedan en `outputs/`. El archivo original del Lab 5 no se conservó, así que `vinos.xlsx` se recuperó del ambiente de R guardado en el semestre (las mismas 178 muestras y 13 variables) y reproduce los resultados del informe.
+Los datos de los cinco laboratorios están en `data/raw/`. El archivo original del Laboratorio 5 no se conservó, así que `vinos.xlsx` se recuperó del ambiente de R guardado en el semestre (las mismas 178 muestras y 13 variables) y reproduce los resultados del informe.
 
 # Declaración de uso de inteligencia artificial
 
-Usé Claude (Anthropic) para reorganizar este repositorio en diciembre de 2026. Con él unifiqué los scripts del semestre (rutas relativas, `renv` y eliminación de código duplicado), reconstruí el script del Lab 1 a partir de las salidas del informe, verifiqué que los cinco laboratorios y el trabajo final reprodujeran los resultados entregados y redacté este sitio y el README a partir de mis informes. Los análisis, las decisiones metodológicas y las interpretaciones son los de los informes originales, hechos por mí (y con Tomás Guajardo R. en el trabajo final). Revisé el contenido final.
+Usé Claude (Anthropic) para reorganizar este repositorio en diciembre de 2026. Con él unifiqué los scripts del semestre (rutas relativas, `renv` y eliminación de código duplicado), reconstruí el script del Laboratorio 1 a partir de las salidas del informe, verifiqué que los cinco laboratorios y el trabajo final reprodujeran los resultados entregados y redacté este sitio y el README a partir de mis informes. Los análisis, las decisiones metodológicas y las interpretaciones son los de los informes originales, hechos por mí (y con Tomás Guajardo R. en el trabajo final). Revisé el contenido final.
 
 # Créditos
 

@@ -1,56 +1,60 @@
+#Configuración del sitio web del proyecto (Quarto)
+#Al renderizar, todo el HTML queda en docs/, que GitHub Pages publica en
+#https://runaweay.github.io/statistics_1st-semester/
 project:
   type: website
   output-dir: docs
-  render:
+  render:                       #solo estos archivos se renderizan (en este orden)
     - index.qmd
-    - lab1.qmd
-    - lab2.qmd
-    - lab3.qmd
-    - lab4.qmd
-    - lab5.qmd
+    - laboratorio_1.qmd
+    - laboratorio_2.qmd
+    - laboratorio_3.qmd
+    - laboratorio_4.qmd
+    - laboratorio_5.qmd
     - trabajo_final.qmd
   resources:
     - img/
     - outputs/figures/
 
 website:
-  title: "MERN - AGP3138"
-  repo-url: https://github.com/runaweay/statistics_1st-semester
-  repo-actions: [source]
-  page-navigation: true
+  title: "Métodos Estadísticos en Recursos Naturales"   #título de la pestaña del navegador
+  search: false
   navbar:
+    background: light
     left:
       - text: "Inicio"
         href: index.qmd
-      - text: "Lab 1"
-        href: lab1.qmd
-      - text: "Lab 2"
-        href: lab2.qmd
-      - text: "Lab 3"
-        href: lab3.qmd
-      - text: "Lab 4"
-        href: lab4.qmd
-      - text: "Lab 5"
-        href: lab5.qmd
+      - text: "Laboratorio 1"
+        href: laboratorio_1.qmd
+      - text: "Laboratorio 2"
+        href: laboratorio_2.qmd
+      - text: "Laboratorio 3"
+        href: laboratorio_3.qmd
+      - text: "Laboratorio 4"
+        href: laboratorio_4.qmd
+      - text: "Laboratorio 5"
+        href: laboratorio_5.qmd
       - text: "Trabajo final"
         href: trabajo_final.qmd
-  page-footer:
-    center: "Mariana dos Santos Moreno (\\@runaweay) - PUC Chile, 2026"
 
-lang: es
 bibliography: references.bib
+csl: assets/apa.csl             #estilo APA 7 para todas las referencias
+
+crossref:
+  fig-prefix: "Figura"
+  title-delim: "."              #"Figura 1." en vez de "Figura 1:"
 
 format:
   html:
-    theme: cosmo
+    lang: es
     css: assets/styles.css
     toc: true
-    toc-depth: 2
-    toc-location: left
     number-sections: true
     lightbox: true
+    code-fold: true
+    code-summary: "Ver código"
+    date-format: long
 
 execute:
-  echo: false
   warning: false
   message: false

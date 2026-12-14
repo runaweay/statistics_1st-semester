@@ -1,5 +1,5 @@
 # =============================================================================
-# Lab 4 — Aprendizaje supervisado: regresión logística vs. Random Forest
+# Laboratorio 4 - Aprendizaje supervisado: regresión logística vs. Random Forest
 # Datos: diabetes.xlsx (768 mujeres Pima, Arizona; entregado en el curso)
 # Pregunta: ¿qué método clasifica mejor diabéticas / no diabéticas?
 # =============================================================================
