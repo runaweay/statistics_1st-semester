@@ -1,0 +1,285 @@
+---
+title: "Métodos Estadísticos en Recursos Naturales"
+subtitle: "Laboratorios y trabajo final · AGP3138 · PUC Chile · 1.^er^ semestre 2026"
+author:
+  - name: Mariana dos Santos Moreno
+    url: https://github.com/runaweay
+date: last-modified
+lang: es
+bibliography: references.bib
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    toc-location: left
+    number-sections: true
+    code-tools: false
+    lightbox: true
+    theme: cosmo
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(knitr)
+tab <- function(x) read_csv(here::here("outputs", "tables", paste0(x, ".csv")), show_col_types = FALSE)
+fig <- function(...) here::here(...)
+f2 <- function(x, d = 2) formatC(x, format = "f", digits = d)
+pval <- function(p) ifelse(p < 0.001, "< 0,001", f2(p, 3))
+```
+
+# Sobre este proyecto
+
+Reúne los cinco laboratorios y el trabajo final del curso **Métodos Estadísticos en Recursos Naturales (AGP3138)**, Facultad de Agronomía y Sistemas Naturales, PUC Chile, impartido por el **Prof. Horacio Gilabert**, con **David Morales**. Lo cursé en el primer semestre de mi doctorado; aquí lo reorganicé como proyecto reproducible.
+
+El hilo del curso es la diferencia entre **ajustar** un modelo y **validarlo** [@breiman2001cultures]: cada laboratorio termina verificando supuestos o evaluando la predicción en datos que el modelo no vio.
+
+| | Tema | Datos | Validación |
+|---|---|---|---|
+| [Lab 1](#lab1) | Regresión lineal múltiple | Viviendas de Boston (n = 506) | Supuestos (normalidad, homocedasticidad, autocorrelación, VIF, *outliers*) y métricas de error |
+| [Lab 2](#lab2) | Modelos mixtos | Inventario forestal, 30 rodales | AIC entre 9 estructuras aleatorias; residuos del modelo final |
+| [Lab 3](#lab3) | GLM binomial | Celdas con/sin infección fúngica | Sobredispersión; 70/30, matriz de confusión, κ, ROC |
+| [Lab 4](#lab4) | Clasificación supervisada | Diabetes, mujeres Pima (n = 768) | 70/30 estratificado; accuracy, sensibilidad, especificidad, AUC |
+| [Lab 5](#lab5) | Clustering | Vinos (n = 178, 13 variables) | Codo + silhouette; concordancia Ward/K-means; Random Forest 70/30 |
+| [Trabajo final](#tf) | Modelos mixtos, PCA, regresión | Ensayo de cultivos de cobertura, Pirque | Supuestos de residuos; análisis de sensibilidad con datos sin promediar |
+
+: Resumen del curso {.striped}
+
+## Origen de los datos
+
+Ningún conjunto de datos es simulado. Los de los laboratorios son bases de datos reales entregadas por el curso; los del trabajo final se midieron en terreno.
+
+- **Lab 1:** Boston Housing [@harrison1978].
+- **Lab 2:** inventario forestal entregado por el curso (`arbolesInventario.xlsx`).
+- **Lab 3:** base espacial entregada por el curso (`Dataset2_500x500.xlsx`), sobre el hongo *Cordyceps castedini*.
+- **Lab 4:** Pima Indians Diabetes [@smith1988].
+- **Lab 5:** Wine, UCI [@aeberhard1991].
+- **Trabajo final:** ensayo del campo Mina Chica, Estación Experimental de Pirque (Fundación AgroUC), mayo 2025–marzo 2026. Mediciones del equipo del ensayo; análisis en coautoría con **Tomás Guajardo Rodríguez**. Estos datos no son públicos: el repositorio incluye los scripts y los resultados, pero no las planillas.
+
+Los datos crudos (`data/raw/`) están separados de los procesados (`data/processed/`). Las figuras se regeneran con los scripts, salvo la interacción del Lab 1, que viene del informe entregado (`reports/`).
+
+# Lab 1 · Regresión lineal múltiple {#lab1}
+
+**Contexto.** ¿Qué variables explican el precio de una vivienda (`Price`)? En la exploración, las más asociadas fueron el número de habitaciones (`RM`, r ≈ 0,69) y el porcentaje de población de bajo estatus (`LSTAT`, r ≈ −0,74).
+
+**Método.** Tres modelos: `lm1` (RM + LSTAT), `lm2` (+ NOX + TAX) y `lm3` (RM × LSTAT). Se compararon por R² ajustado, AIC, BIC y ANOVA, y se diagnosticó el elegido [@kutner2005; @james2013]. Script: `R/01_lab1_regresion_lineal.R`.
+
+```{r}
+tab("lab01_comparacion_modelos") |>
+  mutate(across(c(r2, r2_adj), ~ f2(.x, 3)), across(c(AIC, BIC), ~ f2(.x, 1))) |>
+  kable(col.names = c("Modelo", "R²", "R² ajustado", "AIC", "BIC"),
+        caption = "Comparación de modelos")
+```
+
+::: {layout-ncol=2}
+![](img/informes/lab01_interaccion_rm_lstat.png)
+
+![](outputs/figures/lab01/observado_vs_ajustado.png)
+:::
+
+**Resultados.** `lm3` explica ≈ 74 % de la variación: Price = −29,12 + 9,70·RM + 2,19·LSTAT − 0,48·RM·LSTAT. El efecto de sumar habitaciones es mayor donde LSTAT es bajo. **Validación:** los residuos no son normales (Shapiro-Wilk, p < 0,001), son heterocedásticos (ncvTest, p < 0,01) y autocorrelacionados (Durbin-Watson). El VIF es alto por la interacción y hay *outliers*. El sesgo es ≈ 0.
+
+**Conclusión.** La interacción mejora mucho el ajuste, pero el incumplimiento de supuestos limita la inferencia; convendría transformar `Price` o usar modelos robustos. `CHAS` fue significativa (ANOVA, p < 0,001) y se dejó fuera para mantener un modelo parsimonioso.
+
+# Lab 2 · Modelos mixtos {#lab2}
+
+**Contexto.** La relación DAP–altura se usa para estimar la altura en inventarios forestales. Los árboles están anidados en parcelas, y las parcelas en rodales: las observaciones no son independientes.
+
+**Método.** Modelo log(h) = β~0~ + β~1~·(1/√d), con 30 rodales de ≥ 5 parcelas elegidos al azar (`set.seed(123)`). Se ajustaron 9 estructuras de efectos aleatorios con `lme4` [@bates2015] y se compararon por AIC. Como extra, se probó una correlación de simetría compuesta con `nlme`. Script: `R/02_lab2_modelos_mixtos.R`.
+
+```{r}
+aic2 <- tab("lab02_aic_modelos")
+estructura <- c(a = "Sin efectos aleatorios", b = "β0 | rodal", c = "β1 | rodal", d = "β0 + β1 | rodal",
+                e = "β0 | parcela", f = "β1 | parcela", g = "β0 + β1 | parcela",
+                h = "β0 | rodal + β1 | parcela", i = "β0 | parcela + β1 | rodal")
+aic2 |> mutate(estructura = estructura[modelo], across(c(b0, b1), ~ f2(.x, 3)), AIC = f2(AIC, 1)) |>
+  select(Modelo = modelo, `Efectos aleatorios` = estructura, `β0` = b0, `β1` = b1, AIC) |>
+  kable(align = "llrrr", caption = "Modelos ordenados por AIC (recalculado con el script)")
+```
+
+::: {layout-ncol=2}
+![](outputs/figures/lab02/variabilidad_rodales.png)
+
+![](outputs/figures/lab02/diagnostico_modelo_h.png)
+:::
+
+**Resultados.** El mejor modelo es el **(h)**: intercepto aleatorio por rodal y pendiente aleatoria por parcela. Su AIC es `r f2(aic2$AIC[1], 1)`, frente a `r f2(aic2$AIC[aic2$modelo == "a"], 1)` del modelo sin estructura. La correlación de simetría compuesta no mejoró el ajuste (AIC mayor).
+
+**Conclusión.** Ignorar la jerarquía subestima la variabilidad. Los rodales difieren en la altura media, y las parcelas en la forma de la relación DAP–altura.
+
+# Lab 3 · GLM binomial {#lab3}
+
+**Contexto.** Predecir la presencia del hongo *Cordyceps castedini* (Y1 = 1 si hay árboles infectados) en celdas espaciales. El conteo de infectados (MPB) tiene muchos ceros y cola larga, por eso se modeló presencia/ausencia [@ohara2010].
+
+**Método.** GLM binomial [@dunn2018] con temperatura máxima, humedad relativa, cobertura de pinos y BP1 (infectados en celdas vecinas). Se eliminó la humedad (p = 0,32; AIC 6180,9 → 6179,9). Validación con partición 70/30. Script: `R/03_lab3_glm.R`.
+
+::: {layout-ncol=2}
+![](outputs/figures/lab03/pinecover.png)
+
+![](outputs/figures/lab03/curva_roc.png)
+:::
+
+**Resultados.** Odds ratios: temperatura 0,83 (−17 % por °C), cobertura de pinos 1,02 (+1,9 % por punto) y BP1 1,23 (+23 % por árbol infectado vecino). No hay sobredispersión (0,66). En la muestra de prueba: accuracy = 88 %, AUC = 0,835, pero κ = 0,31 y 294 falsos negativos (sensibilidad 0,24). El informe entregado reportó valores casi iguales (AUC = 0,832; κ = 0,30), calculados con un flujo interactivo levemente distinto.
+
+**Conclusión.** La propagación espacial y la disponibilidad de hospedero dominan la infección. La accuracy alta oculta una sensibilidad baja (clases desbalanceadas). Las celdas se miden repetidamente en el tiempo, por lo que un GLMM sería más adecuado.
+
+# Lab 4 · Clasificación supervisada {#lab4}
+
+**Contexto.** Comparar una regresión logística y un Random Forest para clasificar mujeres con y sin diabetes (65 % / 35 %).
+
+**Método.** Partición 70/30 estratificada con `caret` [@kuhn2008]. Se usó regresión logística (VIF < 2) y Random Forest con 500 árboles [@breiman2001rf; @liaw2002]. Se compararon en la muestra de prueba por accuracy, sensibilidad, especificidad y AUC [@robin2011]. Por indicación del lab, los ceros fisiológicos se mantuvieron sin imputar. Script: `R/04_lab4_clasificacion.R`.
+
+```{r}
+tab("lab04_comparacion_modelos") |> mutate(across(-modelo, ~ f2(.x, 3))) |>
+  kable(col.names = c("Modelo", "Accuracy", "Sensibilidad", "Especificidad", "AUC"),
+        caption = "Desempeño en la muestra de prueba")
+```
+
+::: {layout-ncol=2}
+![](outputs/figures/lab04/importancia_rf.png)
+
+![](outputs/figures/lab04/curvas_roc.png)
+:::
+
+**Resultados.** La glucosa fue el predictor principal en ambos modelos; le siguen IMC, edad y función de pedigrí (OR = 3,2). El error OOB del Random Forest (23,6 %) es similar al reportado por @breiman2001rf para esta base.
+
+**Conclusión.** Los dos modelos tienen un desempeño casi igual (el informe reportó accuracy 0,776 para la logística; al recalcular da 0,770, sin cambiar la conclusión). La logística se prefiere por su AUC levemente mayor y porque sus odds ratios se interpretan directamente.
+
+# Lab 5 · Aprendizaje no supervisado {#lab5}
+
+**Contexto.** ¿Hay grupos naturales en 178 vinos descritos por 13 variables químicas?
+
+**Método.** Variables estandarizadas (Z). Se aplicó Ward.D2 con distancia euclidiana [@murtagh2014] y K-means [@hartigan1979], eligiendo k con el codo y el silhouette. Los grupos se visualizaron con PCA [@le2008] y se validaron con Random Forest (70/30). El flujo se adaptó de @lapenta2022. Script: `R/05_lab5_no_supervisado.R`.
+
+::: {layout-ncol=3}
+![](outputs/figures/lab05/dendrograma.png)
+
+![](outputs/figures/lab05/pca_kmeans.png)
+
+![](outputs/figures/lab05/importancia_rf.png)
+:::
+
+**Resultados.** El codo, el silhouette (máximo ≈ 0,28 en k = 3) y el dendrograma coinciden en tres grupos. Ward y K-means asignan casi igual las muestras. El grupo 1 tiene más alcohol, flavonoides y prolina; el grupo 2, menos alcohol, color y prolina; el grupo 3, más ácido málico e intensidad de color. El Random Forest reconoce los grupos con 94 % de accuracy; las variables más importantes son ALCOH, FLAVON, PROLINA, OD_280 e INT.COL.
+
+**Conclusión.** La estructura de tres grupos es robusta: no depende del algoritmo y un modelo supervisado la reproduce.
+
+# Trabajo final · Cultivos de cobertura y suelo {#tf}
+
+*Con Tomás Guajardo Rodríguez. Informe completo: `reports/trabajo_final_cultivos_cobertura.pdf`.*
+
+## Contexto
+
+Los cultivos de cobertura (CC) pueden mejorar la estructura del suelo, pero su efecto en el corto plazo varía [@castiglioni2016; @wolschick2018; @vaneerd2023]. **Pregunta:** ¿cómo afectan dos CC a las propiedades físicas del suelo, y se relacionan esas propiedades con el rendimiento del maíz? **Hipótesis:** los CC reducen la compactación y mejoran la estructura del suelo.
+
+## Diseño y datos
+
+Bloques completos al azar con 4 bloques. Tres tratamientos: **avena**, **multiespecie** (vicia, avena, centeno, trébol rosado, rábano y arveja) y **barbecho** invernal. En total, 36 parcelas (3 por bloque y tratamiento) de 12 × 25 m, medidas en otoño 2025 y verano 2026 sin incluir 1 m de borde. Variables: densidad aparente (DA), estabilidad de agregados, compactación (8 profundidades, 0–24 cm), contenido gravimétrico de agua y rendimiento de maíz (marzo 2026).
+
+**Procesamiento (crudo → procesado).** La unidad experimental es la parcela; para evitar pseudorreplicación se promediaron sus repeticiones. La compactación se agrupó en dos capas: 0–12 cm y 12–24 cm. Para el agua se usó solo la profundidad común a ambas campañas (10–30 cm). Los valores faltantes se dejaron como `NA`, no como 0. Resultado: una fila por parcela y temporada (`datos_promediados.xlsx`, hojas `OTONO_FINAL` y `VERANO_FINAL`).
+
+**Validación de los datos.** Antes de modelar, el script comprueba que haya 72 filas, que cada parcela aparezca en ambas temporadas, que el diseño esté balanceado (3 parcelas por bloque y cobertura en cada temporada) y que los rangos sean físicamente posibles (por ejemplo, 0,8 < DA < 1,8 g cm⁻³).
+
+## Métodos
+
+Modelos lineales mixtos `Y ~ COBERTURA × TEMPORADA + (1 | PARCELA)` con `lmerTest` [@kuznetsova2017]. Se usaron contrastes de suma y ANOVA tipo III, con comparaciones de Tukey (`emmeans`). Se revisaron los supuestos con Q-Q y residuos vs. ajustados. También se hicieron una correlación de Pearson y un PCA. La relación con el rendimiento se evaluó con regresión múltiple sobre las variables de otoño y selección por AIC. Por último, un **análisis de sensibilidad** repitió los modelos con las observaciones sin promediar. Scripts: `R/06_tf_cultivos_cobertura.R` y `R/07_tf_sensibilidad.R`.
+
+## Resultados
+
+```{r}
+desc <- tab("tf_descriptiva")
+nombres <- c(DA = "Densidad aparente (g cm⁻³)", AGREGADOS = "Estabilidad de agregados",
+             COMPACT_SUP = "Compactación 0–12 cm (psi)", COMPACT_SUB = "Compactación 12–24 cm (psi)",
+             AGUA_PORC = "Agua gravimétrica (%)")
+desc |> mutate(v = sprintf("%s ± %s", f2(media, 3), f2(de, 3))) |>
+  select(variable, TEMPORADA, v) |> pivot_wider(names_from = TEMPORADA, values_from = v) |>
+  mutate(variable = nombres[variable]) |>
+  kable(col.names = c("Variable", "Otoño (media ± DE)", "Verano (media ± DE)"),
+        caption = "Propiedades físicas por temporada")
+```
+
+Entre temporadas, la DA bajó y la compactación subió. Ninguna cobertura se separa en el espacio multivariado: las elipses del PCA se superponen.
+
+![](outputs/figures/tf/pca_biplot.png){width=75%}
+
+```{r}
+an <- tab("tf_anova_lmm")
+an |> mutate(variable = nombres[variable],
+             efecto = recode(efecto, COBERTURA = "Cobertura", TEMPORADA = "Temporada",
+                             `COBERTURA:TEMPORADA` = "Cobertura × Temporada"),
+             F = f2(`F value`), p = pval(`Pr(>F)`)) |>
+  select(Variable = variable, Efecto = efecto, F, p) |>
+  kable(caption = "ANOVA tipo III de los modelos mixtos (datos promediados por parcela)")
+```
+
+![](outputs/figures/tf/medias_marginales.png){width=80%}
+
+- **Estabilidad de agregados:** fue la única variable con efecto de la cobertura. En otoño, la avena superó al barbecho y a la multiespecie (Tukey, p < 0,001); en verano, las diferencias desaparecieron.
+- **DA y compactación:** solo hubo efecto de la temporada. La DA fue menor y la compactación mayor en verano.
+- **Agua:** la interacción fue marginal (p ≈ 0,05), sin diferencias entre coberturas dentro de cada temporada.
+- **Supuestos:** los residuos no muestran patrones sistemáticos (`outputs/figures/tf/residuos_modelos.png`).
+
+```{r}
+ar <- tab("tf_aic_rendimiento")
+ar |> mutate(AIC = f2(AIC, 1), dAIC = f2(dAIC, 1)) |>
+  kable(col.names = c("Modelo (variables de otoño)", "AIC", "ΔAIC"),
+        caption = "Modelos para el rendimiento de maíz")
+```
+
+**Rendimiento.** El modelo nulo es el de menor AIC. Ninguna propiedad física predice el rendimiento, y este tampoco difirió entre coberturas. *Nota:* al recalcular con la versión final de los datos, los AIC son distintos a los del informe entregado (≈ 209–216), pero el orden de los modelos y la conclusión no cambian.
+
+```{r}
+sp <- tab("tf_anova_sin_promediar")
+sp |> filter(variable != "RENDIMIENTO") |>
+  mutate(efecto = str_replace_all(efecto, c(TRATAMIENTO = "Cobertura", TEMPORADA = "Temporada",
+                                            PROFUNDIDAD = "Profundidad", ":" = " × ")),
+         `p (sin promediar)` = pval(`Pr(>F)`), Significativo = if_else(significativo, "Sí", "No")) |>
+  select(Variable = variable, Efecto = efecto, `p (sin promediar)`, Significativo) |>
+  kable(caption = "Análisis de sensibilidad: modelos con observaciones originales")
+```
+
+**Sensibilidad.** Con las observaciones originales, las conclusiones sobre DA, agregados y agua se mantienen. En compactación, conservar las 8 profundidades agrega efectos de la profundidad y de la temporada × profundidad. La cobertura sigue sin efecto propio, aunque aparece una interacción cobertura × temporada. Promediar por parcela no cambió las conclusiones principales.
+
+## Conclusiones
+
+1. La **estabilidad de agregados** fue la propiedad más sensible a los CC: la avena la mejoró en otoño.
+2. La **DA** y la **compactación** dependieron sobre todo de la temporada, no de la cobertura.
+3. En una sola temporada, **ninguna propiedad física explicó el rendimiento** del maíz.
+4. Los resultados se mantienen con datos sin promediar. Los beneficios físicos de los CC probablemente requieren varios ciclos para expresarse [@vaneerd2023; @qin2021].
+
+# Conclusiones generales
+
+- **Validar es parte del modelo.** En el Lab 1, un R² de 0,74 convivía con supuestos incumplidos. En el Lab 3, una accuracy de 88 % ocultaba una sensibilidad baja.
+- **La estructura de los datos manda.** La jerarquía (Lab 2) y las medidas repetidas (trabajo final) se modelan con efectos aleatorios. Ignorarlas infla la significancia.
+- **Interpretabilidad vs. predicción** [@breiman2001cultures]. Cuando el desempeño es similar (Lab 4), conviene el modelo que se puede explicar.
+- **La consistencia entre métodos da confianza.** Así ocurrió con Ward y K-means más Random Forest (Lab 5), y con los datos promediados frente a los no promediados (trabajo final).
+
+# Reproducibilidad {#repro}
+
+Todo el análisis está hecho en R [@rcore2026], con las versiones de paquetes fijadas en `renv`:
+
+```r
+renv::restore()                  # instala las versiones de renv.lock
+source("R/99_ejecutar_todo.R")   # corre los scripts y regenera outputs/
+quarto::quarto_render()          # regenera este documento en docs/
+```
+
+Los datos de los cinco laboratorios están en `data/raw/`. Los del trabajo final no se publican (pertenecen al ensayo de la Fundación AgroUC); sus resultados quedan en `outputs/`. El archivo original del Lab 5 no se conservó; `vinos.xlsx` se recuperó del ambiente de R guardado en el semestre (las mismas 178 muestras × 13 variables) y reproduce los resultados del informe.
+
+# Declaración de uso de inteligencia artificial
+
+Usé Claude (Anthropic) para reorganizar este repositorio en diciembre de 2026. Con él unifiqué los scripts del semestre (rutas relativas, `renv`, eliminación de código duplicado), reconstruí el script del Lab 1 a partir de las salidas del informe, verifiqué que los cinco labs y el trabajo final reprodujeran los resultados entregados y redacté este documento y el README a partir de mis informes. Los análisis, las decisiones metodológicas y las interpretaciones son los de los informes originales, hechos por mí (y con Tomás Guajardo R. en el trabajo final). Revisé el contenido final.
+
+# Créditos
+
+- Curso: Prof. Horacio Gilabert y David Morales, AGP3138, PUC Chile.
+- Trabajo final: coautoría con Tomás Guajardo Rodríguez. Datos del ensayo de cultivos de cobertura de la Estación Experimental de Pirque (Fundación AgroUC).
+- Figuras: © Mariana dos Santos Moreno (\@runaweay). Si las usas, cita la fuente.
+
+# Referencias
+
+::: {#refs}
+:::

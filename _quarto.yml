@@ -1,0 +1,13 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+  resources:
+    - img/
+    - outputs/figures/
+
+website:
+  title: "MERN · AGP3138"
+  repo-url: https://github.com/runaweay/statistics_1st-semester
+  repo-actions: [source]

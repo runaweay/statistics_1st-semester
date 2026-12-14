@@ -1,0 +1,22 @@
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.positai
+
+# Quarto
+/.quarto/
+index_files/
+
+# Sistema
+.DS_Store
+~$*
+
+# Material del curso: diapositivas del profesor, apuntes con imágenes de clase y
+# artículos con derechos de autor. Se queda en la copia local, no se publica.
+course_material/
+
+# Datos del ensayo de cultivos de cobertura (Fundación AgroUC): no son públicos
+data/raw/trabajo_final/
+data/processed/trabajo_final/
