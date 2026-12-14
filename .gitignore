@@ -33,3 +33,5 @@ R/07_tf_*.R
 outputs/figures/tf/
 outputs/tables/tf_*
 docs/outputs/figures/tf/
+
+**/*.quarto_ipynb
