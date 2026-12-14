@@ -22,6 +22,8 @@ La relación entre el diámetro a la altura del pecho (DAP) y la altura sirve pa
 ## Datos del curso
 
 Los datos fueron entregados por el profesor responsable del curso y no se publican en el repositorio. Este sitio muestra solo los resultados, las figuras y el código de elaboración propia.
+
+Las figuras y sus colores se hicieron antes de que tomara el curso Visualización de Datos Medioambientales con R, por lo que pueden tener, por ejemplo, colores no aptos para personas con daltonismo. En mis trabajos más recientes estos aspectos se toman en cuenta.
 :::
 
 ::: callout-note

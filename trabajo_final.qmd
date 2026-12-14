@@ -17,6 +17,8 @@ Los cultivos de cobertura (CC) pueden mejorar la estructura del suelo, aunque su
 ## Datos del trabajo final
 
 Los datos pertenecen a un proyecto de investigación y se usaron solo con fines académicos en el curso. No se publican, y esta página resume solo las conclusiones generales del trabajo.
+
+Las figuras y sus colores se hicieron antes de que tomara el curso Visualización de Datos Medioambientales con R, por lo que pueden tener, por ejemplo, colores no aptos para personas con daltonismo. En mis trabajos más recientes estos aspectos se toman en cuenta.
 :::
 
 ::: callout-note
